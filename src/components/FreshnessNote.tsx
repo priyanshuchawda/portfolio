@@ -12,7 +12,7 @@ export function FreshnessNote({
   date?: string;
 }) {
   return (
-    <p className="text-muted-foreground text-sm">
+    <p className="text-sm text-muted-foreground">
       Last updated:{' '}
       <time dateTime={date}>{dateFormatter.format(new Date(date))}</time>
     </p>

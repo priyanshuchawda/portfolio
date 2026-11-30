@@ -30,7 +30,7 @@ export default function AchievementsPage() {
         />
 
         <section
-          className="bg-muted/10 border-border/50 space-y-8 rounded-lg border px-6 py-12"
+          className="space-y-8 rounded-lg border border-border/50 bg-muted/10 px-6 py-12"
           aria-label="Achievement metrics"
         >
           <StatsGrid stats={achievementStats} />
@@ -45,10 +45,10 @@ export default function AchievementsPage() {
             {achievements.map((achievement) => (
               <div
                 key={achievement.title}
-                className="border-border bg-muted/20 rounded-lg border px-6 py-5"
+                className="rounded-lg border border-border bg-muted/20 px-6 py-5"
               >
                 <h3 className="text-lg font-semibold">{achievement.title}</h3>
-                <p className="text-muted-foreground mt-2">
+                <p className="mt-2 text-muted-foreground">
                   {achievement.description}
                 </p>
               </div>

@@ -97,11 +97,11 @@ export default function RootLayout({
         <StructuredData data={baseStructuredData} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground flex min-h-screen flex-col antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col bg-background text-foreground antialiased`}
       >
         <a
           href="#main-content"
-          className="bg-accent text-background fixed top-0 left-1/2 z-[100] -translate-x-1/2 -translate-y-full rounded-b-md px-4 py-2 font-medium transition-transform focus:translate-y-0"
+          className="fixed top-0 left-1/2 z-[100] -translate-x-1/2 -translate-y-full rounded-b-md bg-accent px-4 py-2 font-medium text-background transition-transform focus:translate-y-0"
         >
           Skip to main content
         </a>

@@ -48,19 +48,19 @@ export default function ServicesPage() {
               <article
                 id={service.slug}
                 key={service.slug}
-                className="border-border bg-muted/15 scroll-mt-24 space-y-5 rounded-lg border p-6"
+                className="scroll-mt-24 space-y-5 rounded-lg border border-border bg-muted/15 p-6"
               >
                 <div className="space-y-3">
                   <h2 className="text-xl font-bold text-pretty">
                     {service.name}
                   </h2>
-                  <p className="text-muted-foreground leading-relaxed text-pretty">
+                  <p className="leading-relaxed text-pretty text-muted-foreground">
                     {service.description}
                   </p>
                 </div>
                 <div className="space-y-3">
                   <h3 className="font-semibold">Expected Outcomes</h3>
-                  <ul className="text-muted-foreground list-disc space-y-2 pl-5 text-sm">
+                  <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
                     {service.outcomes.map((outcome) => (
                       <li key={outcome}>{outcome}</li>
                     ))}
@@ -70,13 +70,13 @@ export default function ServicesPage() {
                   {service.keywords.map((keyword) => (
                     <span
                       key={keyword}
-                      className="bg-background text-muted-foreground rounded-full px-3 py-1 text-xs"
+                      className="rounded-full bg-background px-3 py-1 text-xs text-muted-foreground"
                     >
                       {keyword}
                     </span>
                   ))}
                 </div>
-                <div className="border-border/70 border-t pt-4">
+                <div className="border-t border-border/70 pt-4">
                   <h3 className="text-sm font-semibold">Related work</h3>
                   <ul className="mt-3 space-y-2 text-sm">
                     {service.relatedWork.map((item) => (
@@ -101,7 +101,7 @@ export default function ServicesPage() {
             title="Build Process"
             description="A lightweight delivery path for turning AI ideas into reliable software."
           />
-          <ol className="text-muted-foreground grid gap-4 md:grid-cols-4">
+          <ol className="grid gap-4 text-muted-foreground md:grid-cols-4">
             {[
               'Define the user workflow, data boundaries, and success criteria.',
               'Prototype the model, prompt, tool, or MCP integration with typed interfaces.',
@@ -110,9 +110,9 @@ export default function ServicesPage() {
             ].map((step, index) => (
               <li
                 key={step}
-                className="border-border bg-muted/15 rounded-lg border p-5"
+                className="rounded-lg border border-border bg-muted/15 p-5"
               >
-                <span className="text-accent font-mono text-sm">
+                <span className="font-mono text-sm text-accent">
                   Step {index + 1}
                 </span>
                 <p className="mt-3 leading-relaxed text-pretty">{step}</p>

@@ -78,7 +78,7 @@ export default async function WritingPostPage({
         />
 
         <header className="space-y-5">
-          <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-sm">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <time dateTime={post.publishedAt}>
               Published {post.publishedAt}
             </time>
@@ -90,14 +90,14 @@ export default async function WritingPostPage({
           <h1 className="text-4xl font-bold text-balance md:text-5xl">
             {post.title}
           </h1>
-          <p className="text-muted-foreground text-lg leading-relaxed">
+          <p className="text-lg leading-relaxed text-muted-foreground">
             {post.summary}
           </p>
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="border-border text-muted-foreground rounded-full border px-3 py-1 text-xs"
+                className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
               >
                 {tag}
               </span>
@@ -112,20 +112,20 @@ export default async function WritingPostPage({
               {section.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="text-muted-foreground leading-relaxed"
+                  className="leading-relaxed text-muted-foreground"
                 >
                   {paragraph}
                 </p>
               ))}
               {section.bullets ? (
-                <ul className="text-muted-foreground list-disc space-y-2 pl-6 leading-relaxed">
+                <ul className="list-disc space-y-2 pl-6 leading-relaxed text-muted-foreground">
                   {section.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
               ) : null}
               {section.code ? (
-                <pre className="border-border bg-muted/20 overflow-x-auto rounded-lg border p-4 text-sm leading-relaxed">
+                <pre className="overflow-x-auto rounded-lg border border-border bg-muted/20 p-4 text-sm leading-relaxed">
                   <code>{section.code}</code>
                 </pre>
               ) : null}

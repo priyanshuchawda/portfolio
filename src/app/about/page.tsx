@@ -21,9 +21,9 @@ import {
 export const metadata: Metadata = buildMetadata(pageMetadata.about);
 
 const capabilityIcons = {
-  ai: <Cpu className="text-accent h-8 w-8" aria-hidden="true" />,
-  fullstack: <Code className="text-accent h-8 w-8" aria-hidden="true" />,
-  systems: <Activity className="text-accent h-8 w-8" aria-hidden="true" />,
+  ai: <Cpu className="h-8 w-8 text-accent" aria-hidden="true" />,
+  fullstack: <Code className="h-8 w-8 text-accent" aria-hidden="true" />,
+  systems: <Activity className="h-8 w-8 text-accent" aria-hidden="true" />,
 } as const;
 
 export default function AboutPage() {
@@ -51,7 +51,7 @@ export default function AboutPage() {
             title="Identity"
             description="AI-focused software engineer building practical LLM products, MCP tools, and full-stack systems."
           />
-          <div className="text-muted-foreground space-y-4 text-lg leading-relaxed">
+          <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
             <p>
               I am a B.Tech Computer Science student in {profile.location}{' '}
               focused on AI engineering, developer tools, and full-stack
@@ -73,9 +73,9 @@ export default function AboutPage() {
             title="Current focus"
             description="What I am working on right now."
           />
-          <ul className="text-muted-foreground grid gap-3 md:grid-cols-2">
+          <ul className="grid gap-3 text-muted-foreground md:grid-cols-2">
             {profile.currentFocus.map((item) => (
-              <li key={item} className="bg-muted rounded-lg px-4 py-3">
+              <li key={item} className="rounded-lg bg-muted px-4 py-3">
                 {item}
               </li>
             ))}
@@ -107,7 +107,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="text-muted-foreground space-y-4">
+        <section className="space-y-4 text-muted-foreground">
           <p>
             Explore the{' '}
             <Link

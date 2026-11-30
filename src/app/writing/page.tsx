@@ -38,7 +38,7 @@ export default function WritingPage() {
               <Link
                 key={post.slug}
                 href={getWritingPath(post.slug)}
-                className="border-border bg-muted/10 hover:border-accent/60 group rounded-lg border p-6 transition-colors"
+                className="group rounded-lg border border-border bg-muted/10 p-6 transition-colors hover:border-accent/60"
               >
                 <article className="space-y-4">
                   <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -54,10 +54,10 @@ export default function WritingPage() {
                     </span>
                   </div>
                   <div className="space-y-2">
-                    <h2 className="group-hover:text-accent text-2xl font-semibold transition-colors">
+                    <h2 className="text-2xl font-semibold transition-colors group-hover:text-accent">
                       {post.title}
                     </h2>
-                    <p className="text-muted-foreground leading-relaxed">
+                    <p className="leading-relaxed text-muted-foreground">
                       {post.summary}
                     </p>
                   </div>
@@ -65,7 +65,7 @@ export default function WritingPage() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="border-border text-muted-foreground rounded-full border px-3 py-1 text-xs"
+                        className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
                       >
                         {tag}
                       </span>
@@ -86,7 +86,7 @@ export default function WritingPage() {
             {writingIdeas.map((idea) => (
               <li
                 key={idea}
-                className="border-border bg-muted/10 rounded-lg border px-5 py-4 font-medium"
+                className="rounded-lg border border-border bg-muted/10 px-5 py-4 font-medium"
               >
                 {idea}
               </li>

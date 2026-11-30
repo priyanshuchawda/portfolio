@@ -25,16 +25,16 @@ import { GithubIcon, LinkedinIcon } from '@/components/SocialIcons';
 export const metadata: Metadata = buildMetadata(pageMetadata.home);
 
 const capabilityIcons = {
-  ai: <Cpu className="text-accent h-8 w-8" aria-hidden="true" />,
-  fullstack: <Code className="text-accent h-8 w-8" aria-hidden="true" />,
-  systems: <Activity className="text-accent h-8 w-8" aria-hidden="true" />,
+  ai: <Cpu className="h-8 w-8 text-accent" aria-hidden="true" />,
+  fullstack: <Code className="h-8 w-8 text-accent" aria-hidden="true" />,
+  systems: <Activity className="h-8 w-8 text-accent" aria-hidden="true" />,
 } as const;
 
 export default function Home() {
   return (
     <main
       id="main-content"
-      className="bg-background text-foreground selection:bg-accent min-h-screen selection:text-white"
+      className="min-h-screen bg-background text-foreground selection:bg-accent selection:text-white"
     >
       <StructuredData
         data={getWebPageStructuredData({
@@ -56,31 +56,31 @@ export default function Home() {
               <h1 className="text-5xl font-bold text-balance md:text-7xl">
                 {profile.name}
               </h1>
-              <p className="text-muted-foreground text-xl font-semibold md:text-3xl">
+              <p className="text-xl font-semibold text-muted-foreground md:text-3xl">
                 {profile.headline}
               </p>
             </div>
-            <p className="text-muted-foreground max-w-2xl text-lg leading-relaxed">
+            <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
               {profile.intro}
             </p>
-            <div className="text-muted-foreground flex flex-wrap gap-3 text-sm font-medium">
-              <span className="bg-muted rounded-full px-4 py-2">
+            <div className="flex flex-wrap gap-3 text-sm font-medium text-muted-foreground">
+              <span className="rounded-full bg-muted px-4 py-2">
                 {profile.location}
               </span>
-              <span className="bg-muted rounded-full px-4 py-2">
+              <span className="rounded-full bg-muted px-4 py-2">
                 {profile.education}
               </span>
             </div>
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/projects"
-                className="bg-foreground text-background hover:bg-foreground/90 focus-visible:ring-accent flex items-center gap-2 rounded-full px-6 py-3 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="flex items-center gap-2 rounded-full bg-foreground px-6 py-3 font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
               >
                 View Projects <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/about"
-                className="border-border hover:bg-muted focus-visible:ring-accent flex items-center gap-2 rounded-full border bg-transparent px-6 py-3 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="flex items-center gap-2 rounded-full border border-border bg-transparent px-6 py-3 font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
               >
                 About Me
               </Link>
@@ -88,7 +88,7 @@ export default function Home() {
                 href={siteConfig.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-border hover:bg-muted focus-visible:ring-accent flex items-center gap-2 rounded-full border bg-transparent px-6 py-3 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="flex items-center gap-2 rounded-full border border-border bg-transparent px-6 py-3 font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
               >
                 <GithubIcon className="h-4 w-4" /> GitHub
               </a>
@@ -96,19 +96,19 @@ export default function Home() {
                 href={siteConfig.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-border hover:bg-muted focus-visible:ring-accent flex items-center gap-2 rounded-full border bg-transparent px-6 py-3 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="flex items-center gap-2 rounded-full border border-border bg-transparent px-6 py-3 font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
               >
                 <LinkedinIcon className="h-4 w-4" /> LinkedIn
               </a>
               <Link
                 href="/contact"
-                className="border-border hover:bg-muted focus-visible:ring-accent flex items-center gap-2 rounded-full border bg-transparent px-6 py-3 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="flex items-center gap-2 rounded-full border border-border bg-transparent px-6 py-3 font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
               >
                 Contact
               </Link>
             </div>
-            <div className="border-border/70 bg-muted/20 text-muted-foreground max-w-3xl rounded-lg border px-4 py-3 text-sm leading-relaxed">
-              <span className="text-foreground font-semibold">
+            <div className="max-w-3xl rounded-lg border border-border/70 bg-muted/20 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">
                 Highlights:{' '}
               </span>
               <Link href="/projects" className="hover:text-foreground">
@@ -136,7 +136,7 @@ export default function Home() {
                 production Cloud Run / Vercel deployments
               </Link>
             </div>
-            <div className="text-muted-foreground flex flex-wrap gap-4 text-sm font-medium">
+            <div className="flex flex-wrap gap-4 text-sm font-medium text-muted-foreground">
               <Link href="/about" className="hover:text-foreground">
                 About
               </Link>
@@ -160,20 +160,20 @@ export default function Home() {
         </section>
 
         <section
-          className="border-border/50 border-y py-10"
+          className="border-y border-border/50 py-10"
           aria-label="Current focus"
         >
           <div className="flex flex-col items-start gap-8 md:flex-row md:items-center">
-            <div className="text-accent flex items-center gap-3 font-mono text-sm whitespace-nowrap">
+            <div className="flex items-center gap-3 font-mono text-sm whitespace-nowrap text-accent">
               <span className="relative flex h-3 w-3" aria-hidden="true">
-                <span className="bg-accent absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"></span>
-                <span className="bg-accent relative inline-flex h-3 w-3 rounded-full"></span>
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
+                <span className="relative inline-flex h-3 w-3 rounded-full bg-accent"></span>
               </span>
               Now Building
             </div>
-            <div className="text-muted-foreground flex flex-wrap gap-4 text-sm font-medium">
+            <div className="flex flex-wrap gap-4 text-sm font-medium text-muted-foreground">
               {profile.nowBuilding.map((item) => (
-                <span key={item} className="bg-muted rounded-md px-4 py-2">
+                <span key={item} className="rounded-md bg-muted px-4 py-2">
                   {item}
                 </span>
               ))}
@@ -190,14 +190,14 @@ export default function Home() {
             {profile.skillEvidence.map((item) => (
               <article
                 key={item.title}
-                className="border-border bg-muted/15 space-y-4 rounded-lg border p-6"
+                className="space-y-4 rounded-lg border border-border bg-muted/15 p-6"
               >
                 <ShieldCheck
-                  className="text-accent h-7 w-7"
+                  className="h-7 w-7 text-accent"
                   aria-hidden="true"
                 />
                 <h3 className="text-xl font-bold">{item.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
               </article>
@@ -235,7 +235,7 @@ export default function Home() {
         </section>
 
         <section
-          className="bg-muted/10 border-border/50 -mx-6 space-y-10 rounded-lg border px-6 py-16"
+          className="-mx-6 space-y-10 rounded-lg border border-border/50 bg-muted/10 px-6 py-16"
           aria-label="Track record metrics"
         >
           <div className="mx-auto max-w-2xl space-y-4 text-center">

@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-30",
+  "environment": {
+    "os": "Windows",
+    "node": "v26.13.1",
+    "pnpm": "12.25.0",
+    "framework": "Next.js 16.4.6",
+    "react": "19.3.1",
+    "typescript": "7.0.2",
+    "oxlint": "1.96.0",
+    "oxlintTsgolint": "7.0.2009",
+    "oxfmt": "0.81.0"
+  },
+  "checks": [
+    {
+      "command": "pnpm install --frozen-lockfile",
+      "exitCode": 0,
+      "result": "PASS",
+      "durationSeconds": 0.255,
+      "detail": "Lockfile up to date; pnpm supply-chain policy passed."
+    },
+    {
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "result": "PASS",
+      "durationSeconds": 6.702,
+      "detail": "Oxlint type-aware, deny-warnings."
+    },
+    {
+      "command": "pnpm exec oxlint . --type-aware --type-check",
+      "exitCode": 0,
+      "result": "PASS",
+      "durationSeconds": 7.125
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "result": "PASS",
+      "durationSeconds": 6.977,
+      "detail": "TypeScript CLI, no diagnostics."
+    },
+    {
+      "command": "pnpm test",
+      "exitCode": 0,
+      "result": "PASS",
+      "durationSeconds": 3.33,
+      "detail": "5 test files; 45 tests passed."
+    },
+    {
+      "command": "pnpm format:check",
+      "exitCode": 0,
+      "result": "PASS",
+      "durationSeconds": 0.563,
+      "detail": "101 files checked."
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "result": "PASS",
+      "detail": "Next.js 16.4.6 with Turbopack; TypeScript stage passed; 37 routes generated."
+    },
+    {
+      "command": "pnpm audit",
+      "exitCode": 0,
+      "result": "PASS",
+      "detail": "0 known advisories across the audited graph; 687 total dependencies reported."
+    },
+    {
+      "command": "pnpm audit --prod",
+      "exitCode": 0,
+      "result": "PASS",
+      "detail": "0 known advisories across 111 production/optional dependencies reported."
+    }
+  ],
+  "toolchainFixtures": {
+    "mdxPackageFixture": "PASS: MDX, GFM, heading IDs/autolinks compiled; Shiki highlighted TypeScript; Zod accepted validated metadata.",
+    "nextMdxFixture": "PASS: basic @next/mdx App Router page built statically with Turbopack and TypeScript 7.",
+    "nextMdxPluginCaveat": "Imported Remark/Rehype plugin functions triggered Turbopack loader-option serialization failure; the full configured MDX pipeline is deferred to M3 until a compatible approach is selected."
+  },
+  "localSiteCheck": {
+    "routesChecked": 18,
+    "viewport": "390x844",
+    "validRouteStatus": 200,
+    "checks": "one h1 and canonical per route; no horizontal overflow or browser errors",
+    "knownIssue": "Unknown /missing path returned 404 with plain Not Found body instead of custom not-found UI."
+  },
+  "hostingGate": {
+    "githubActionsEnabled": false,
+    "vercelProject": "portfolio",
+    "vercelProjectNodeSetting": "24.x",
+    "packageEngineRequirement": ">=26.13.1 <27",
+    "githubDeploymentRecords": [
+      {
+        "environment": "Production",
+        "createdAt": "2026-11-30T14:09:38Z",
+        "commit": "07839bb94d65bfa7605bda72f6d07b3353cfa8c6"
+      },
+      {
+        "environment": "Preview",
+        "createdAt": "2026-06-02T19:29:12Z",
+        "commit": "2c465034cc366c2594de3c844cdce51bcb660604"
+      }
+    ],
+    "decision": "No push made: GitHub Actions is disabled, but Vercel Git deployments can create branch previews. User instructed no deployment."
+  }
+}

@@ -10,10 +10,10 @@ export function CapabilityCard({
   description: string;
 }) {
   return (
-    <div className="border-border bg-muted/20 space-y-4 rounded-lg border p-6">
+    <div className="space-y-4 rounded-lg border border-border bg-muted/20 p-6">
       {icon}
       <h3 className="text-xl font-bold">{title}</h3>
-      <p className="text-muted-foreground leading-relaxed">{description}</p>
+      <p className="leading-relaxed text-muted-foreground">{description}</p>
     </div>
   );
 }

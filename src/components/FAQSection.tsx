@@ -20,18 +20,18 @@ export function FAQSection({
           {title}
         </h2>
         {description ? (
-          <p className="text-muted-foreground max-w-2xl text-pretty">
+          <p className="max-w-2xl text-pretty text-muted-foreground">
             {description}
           </p>
         ) : null}
       </div>
-      <dl className="divide-border divide-y">
+      <dl className="divide-y divide-border">
         {items.map((item) => (
           <div key={item.question} className="grid gap-3 py-6 md:grid-cols-3">
-            <dt className="text-foreground font-semibold text-pretty">
+            <dt className="font-semibold text-pretty text-foreground">
               {item.question}
             </dt>
-            <dd className="text-muted-foreground leading-relaxed text-pretty md:col-span-2">
+            <dd className="leading-relaxed text-pretty text-muted-foreground md:col-span-2">
               {item.answer}
             </dd>
           </div>

@@ -10,57 +10,67 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --max-warnings 0",
-    "lint:fix": "eslint . --fix",
-    "format": "prettier --write .",
+    "lint": "oxlint . --type-aware --deny-warnings",
+    "lint:fix": "oxlint . --type-aware --fix",
+    "typecheck": "tsc --noEmit",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
     "seo:indexnow": "node scripts/submit-indexnow.mjs",
     "test": "vitest run",
     "prepare": "husky"
   },
   "dependencies": {
+    "@mdx-js/react": "3.1.1",
+    "@next/mdx": "16.4.6",
     "cmdk": "^1.1.1",
     "framer-motion": "^12.38.0",
     "lucide-react": "1.84.0",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@mdx-js/loader": "3.1.1",
+    "@mdx-js/mdx": "3.1.1",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.13",
+    "@types/mdx": "2.0.14",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
     "@vitest/coverage-v8": "5.1.2",
-    "eslint": "9.39.5",
-    "eslint-config-next": "16.4.6",
-    "eslint-config-prettier": "10.1.9",
     "husky": "^9.1.7",
     "jsdom": "31.0.1",
     "knip": "6.49.0",
     "lighthouse": "13.6.0",
     "lint-staged": "^16.4.0",
-    "prettier": "3.10.1",
-    "prettier-plugin-tailwindcss": "0.8.1",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "rehype-autolink-headings": "7.1.0",
+    "rehype-slug": "6.0.0",
+    "remark-gfm": "4.0.1",
     "schema-dts": "2.1.0",
+    "shiki": "4.6.0",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
+    "typescript": "7.0.2",
     "vite": "8.4.0",
     "vitest": "5.1.2"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
-      "prettier --write",
-      "eslint --fix"
+      "oxfmt --write",
+      "oxlint --fix --type-aware"
     ],
     "*.{json,md,css}": [
-      "prettier --write"
+      "oxfmt --write"
     ]
   }
 }

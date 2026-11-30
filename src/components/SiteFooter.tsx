@@ -8,7 +8,7 @@ const copyrightYear = new Intl.DateTimeFormat('en-US', {
 
 export function SiteFooter() {
   return (
-    <footer className="border-border text-muted-foreground border-t py-10 text-sm">
+    <footer className="border-t border-border py-10 text-sm text-muted-foreground">
       <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-6 md:flex-row">
         <div className="text-center md:text-left">
           <p>
@@ -21,7 +21,7 @@ export function SiteFooter() {
             <Link
               key={item.href}
               href={item.href}
-              className="hover:text-foreground focus-visible:ring-accent transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               {item.label}
             </Link>

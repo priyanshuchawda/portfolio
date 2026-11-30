@@ -25,6 +25,9 @@ const cspHeader = `
 `;
 
 const nextConfig: NextConfig = {
+  experimental: {
+    useTypeScriptCli: true,
+  },
   turbopack: {
     root: __dirname,
   },

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "C-001",
+    "claim": "B.Tech Computer Engineering, expected graduation 2028",
+    "status": "user-provided",
+    "source": "User instruction in this project conversation",
+    "safeUse": "Use exact wording; never imply completed degree."
+  },
+  {
+    "id": "C-002",
+    "claim": "Screen Recorder sustained 60 FPS",
+    "status": "unsupported",
+    "source": "Screen Recorder repository reports a five-minute 1080p60 run averaging about 39.5 FPS",
+    "safeUse": "Do not claim sustained 60 FPS; report the specific test, machine, codec, duration and result if source evidence is retained."
+  },
+  {
+    "id": "C-003",
+    "claim": "Screen Recorder is battery-efficient",
+    "status": "unsupported/open limitation",
+    "source": "Battery motion reliability issue remains unresolved; no energy benchmark",
+    "safeUse": "Do not claim battery efficiency or resolved battery performance."
+  },
+  {
+    "id": "C-004",
+    "claim": "SaafSky has 95.53% coverage and 138 tests",
+    "status": "repository-reported; not rerun",
+    "source": "SaafSky repository testing documentation",
+    "safeUse": "Attribute as reported and include commit/date if used; preferably rerun before publication."
+  },
+  {
+    "id": "C-005",
+    "claim": "CodeAudit is a complete security scanner",
+    "status": "unsupported",
+    "source": "Public implementation uses heuristic code analysis",
+    "safeUse": "Describe as an MCP code-audit helper; state that it is not comprehensive SAST."
+  },
+  {
+    "id": "C-006",
+    "claim": "Google Health MCP is deployed on Cloudflare",
+    "status": "unverified",
+    "source": "Repository supports local stdio and a private authenticated Worker configuration; no live Worker verified",
+    "safeUse": "Describe implementation/deployment capability, not active production hosting."
+  },
+  {
+    "id": "C-007",
+    "claim": "GemmaControl keeps all data offline",
+    "status": "overbroad",
+    "source": "Repository documents local processing plus explicit model downloads/network scope",
+    "safeUse": "Explain local storage/inference and describe network exceptions precisely."
+  },
+  {
+    "id": "C-008",
+    "claim": "AgriRover hardware safety behavior is verified",
+    "status": "unsupported",
+    "source": "Firmware compiled and simulations/tests are reported; firmware was not flashed",
+    "safeUse": "Label as simulation/bench prototype; physical behavior remains unverified."
+  },
+  {
+    "id": "C-009",
+    "claim": "Medicine reminder confirms medication was taken",
+    "status": "false implication",
+    "source": "Reminder device signals a schedule; no ingestion sensor or clinical validation",
+    "safeUse": "Call it a reminder prototype only."
+  },
+  {
+    "id": "C-010",
+    "claim": "Long-context benchmark evaluates coding models generally",
+    "status": "overbroad",
+    "source": "Three-task commit-locked pilot",
+    "safeUse": "Call it a small PR-grounded benchmark pilot."
+  },
+  {
+    "id": "C-011",
+    "claim": "Any private repository is portfolio-ready/publicly disclosable",
+    "status": "not approved",
+    "source": "No publication approval for private repo material",
+    "safeUse": "Exclude private repository details and seek review before disclosure."
+  },
+  {
+    "id": "C-012",
+    "claim": "Retenqo v0.1.4 passed 114 JVM tests, 6 instrumentation tests, and signed upgrade validation",
+    "status": "repository-reported, date-scoped",
+    "source": "Retenqo docs/TESTING.md and release v0.1.4, dated 2026-11-25",
+    "safeUse": "Attribute evidence to the recorded development/release revision; note Android 16/API 36 for device checks; do not imply freshly rerun here or universal device coverage."
+  }
+]

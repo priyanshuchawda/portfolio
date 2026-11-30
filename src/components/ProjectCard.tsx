@@ -8,13 +8,13 @@ export function ProjectCard({ project }: { project: Project }) {
   const projectPath = getProjectPath(project.slug);
 
   return (
-    <article className="group border-border bg-background hover:bg-muted/10 relative flex h-full flex-col rounded-lg border p-6 transition-colors md:p-8">
+    <article className="group relative flex h-full flex-col rounded-lg border border-border bg-background p-6 transition-colors hover:bg-muted/10 md:p-8">
       <div className="mb-6 flex items-start justify-between">
         <div>
-          <h3 className="group-hover:text-accent text-2xl font-bold transition-colors">
+          <h3 className="text-2xl font-bold transition-colors group-hover:text-accent">
             {project.title}
           </h3>
-          <p className="text-muted-foreground mt-2 text-sm">
+          <p className="mt-2 text-sm text-muted-foreground">
             {project.subtitle}
           </p>
         </div>
@@ -25,7 +25,7 @@ export function ProjectCard({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${project.title} source on GitHub`}
-              className="text-muted-foreground hover:text-foreground focus-visible:ring-accent transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <GithubIcon className="h-5 w-5" />
             </a>
@@ -36,7 +36,7 @@ export function ProjectCard({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit ${project.title} live site`}
-              className="text-muted-foreground hover:text-foreground focus-visible:ring-accent transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <ExternalLink className="h-5 w-5" />
             </a>
@@ -47,7 +47,7 @@ export function ProjectCard({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${project.title} package on npm`}
-              className="text-muted-foreground hover:text-foreground focus-visible:ring-accent transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <Package className="h-5 w-5" />
             </a>
@@ -58,7 +58,7 @@ export function ProjectCard({ project }: { project: Project }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${project.title} skill on skills.sh`}
-              className="text-muted-foreground hover:text-foreground focus-visible:ring-accent transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <Sparkles className="h-5 w-5" />
             </a>
@@ -69,16 +69,16 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="grow space-y-4 text-sm">
         <p className="text-muted-foreground">{project.summary}</p>
         <div>
-          <span className="text-foreground font-semibold">Problem: </span>
+          <span className="font-semibold text-foreground">Problem: </span>
           <span className="text-muted-foreground">{project.problem}</span>
         </div>
         <div>
-          <span className="text-foreground font-semibold">Solution: </span>
+          <span className="font-semibold text-foreground">Solution: </span>
           <span className="text-muted-foreground">{project.solution}</span>
         </div>
         <div>
-          <span className="text-foreground font-semibold">Tech: </span>
-          <span className="text-muted-foreground font-mono text-xs">
+          <span className="font-semibold text-foreground">Tech: </span>
+          <span className="font-mono text-xs text-muted-foreground">
             {project.tech.join(', ')}
           </span>
         </div>
@@ -86,7 +86,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.artifacts.slice(0, 4).map((item) => (
             <span
               key={item}
-              className="border-border text-muted-foreground rounded-full border px-3 py-1 text-xs"
+              className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
             >
               {item}
             </span>
@@ -94,16 +94,16 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="border-border mt-6 space-y-4 border-t pt-6">
+      <div className="mt-6 space-y-4 border-t border-border pt-6">
         <div>
-          <span className="text-accent font-semibold">Impact: </span>
-          <span className="text-muted-foreground text-sm font-medium">
+          <span className="font-semibold text-accent">Impact: </span>
+          <span className="text-sm font-medium text-muted-foreground">
             {project.impact}
           </span>
         </div>
         <Link
           href={projectPath}
-          className="text-foreground hover:text-accent focus-visible:ring-accent inline-flex items-center gap-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
         >
           View case study
           <span aria-hidden="true">→</span>

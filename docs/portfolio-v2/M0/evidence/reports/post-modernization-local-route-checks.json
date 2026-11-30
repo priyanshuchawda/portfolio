@@ -1,0 +1,176 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "validRoutes": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Priyanshu Chawda | AI Software Engineer",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "title": "About Priyanshu Chawda",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/about",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "title": "Projects by Priyanshu Chawda",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/projects",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/projects/gemma-control",
+      "status": 200,
+      "title": "GemmaControl | Private WhatsApp AI Agent",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/projects/gemma-control",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/projects/screen-recorder",
+      "status": 200,
+      "title": "Screen Recorder | Native Windows C++ Capture App",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/projects/screen-recorder",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/projects/codeaudit",
+      "status": 200,
+      "title": "CodeAudit MCP | AI Code Audit Server",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/projects/codeaudit",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/projects/workaudit-ai",
+      "status": 200,
+      "title": "WorkAudit AI | Local-First Work Timeline",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/projects/workaudit-ai",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/projects/youtube-flashcards",
+      "status": 200,
+      "title": "YouTube Flashcards | Priyanshu Chawda",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/projects/youtube-flashcards",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/projects/ghfind",
+      "status": 200,
+      "title": "ghfind | AI GitHub Search Tool",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/projects/ghfind",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/projects/browser4all",
+      "status": 200,
+      "title": "Browser4All | AI Secure Browser",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/projects/browser4all",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/projects/smart-crowd-navigator",
+      "status": 200,
+      "title": "Smart Crowd Navigator | AI Crowd Tool",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/projects/smart-crowd-navigator",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "title": "AI Engineering Work | Priyanshu Chawda",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/services",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/writing",
+      "status": 200,
+      "title": "Writing by Priyanshu Chawda",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/writing",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/writing/what-are-mcp-servers",
+      "status": 200,
+      "title": "What are MCP servers? | Priyanshu Chawda",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/writing/what-are-mcp-servers",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/writing/how-llm-orchestration-works",
+      "status": 200,
+      "title": "How LLM orchestration works | Priyanshu Chawda",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/writing/how-llm-orchestration-works",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/writing/gemini-vs-openai-for-developer-tools",
+      "status": 200,
+      "title": "Gemini vs OpenAI for developer tools",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/writing/gemini-vs-openai-for-developer-tools",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/achievements",
+      "status": 200,
+      "title": "Achievements | Priyanshu Chawda",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/achievements",
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "title": "Contact Priyanshu Chawda",
+      "h1Count": 1,
+      "canonical": "https://priyanshuworks.tech/contact",
+      "horizontalOverflow": false,
+      "errors": []
+    }
+  ],
+  "notFoundDiagnostic": {
+    "path": "/missing",
+    "status": 404,
+    "body": "Not Found",
+    "customNotFoundRendered": false
+  }
+}

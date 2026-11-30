@@ -10,10 +10,10 @@ export function StatsGrid({
       {stats.map((stat) => {
         const content = (
           <>
-            <div className="text-foreground text-4xl font-black">
+            <div className="text-4xl font-black text-foreground">
               {stat.value}
             </div>
-            <div className="text-muted-foreground text-sm font-medium tracking-wider uppercase">
+            <div className="text-sm font-medium tracking-wider text-muted-foreground uppercase">
               {stat.label}
             </div>
           </>
