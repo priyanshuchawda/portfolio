@@ -16,10 +16,9 @@ kept separate from later M0.5 tooling changes so results remain comparable.
 - **Production:** `https://priyanshuworks.tech/`; observed deployment is behind
   Cloudflare and served by Vercel.
 - **No deployment, indexing submission, webmaster setting change, CI activation,
-  or workflow creation was performed.** GitHub Actions is disabled. Vercel has a
-  Git integration with historical Preview and Production deployments, so a
-  branch push can deploy and is withheld until preview behavior is disabled or
-  explicitly authorized.
+  or workflow creation was performed.** GitHub Actions is disabled. The repo now
+  sets Vercel `git.deploymentEnabled: false` to block automatic branch and
+  production deployments; post-push deployment records will be checked.
 - **Environment:** Node `v26.13.1`; pnpm was updated from `12.21.0` to `12.25.0`
   at the user's request. This changed the machine tool only; no project
   dependency versions changed in M0.

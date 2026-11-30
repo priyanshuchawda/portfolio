@@ -104,7 +104,7 @@
       "endTime": 1796044949734.0586,
       "status": "passed",
       "message": "",
-      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/data.test.ts"
+      "name": "src/__tests__/data.test.ts"
     },
     {
       "assertionResults": [
@@ -133,7 +133,7 @@
       "endTime": 1796044951987.548,
       "status": "passed",
       "message": "",
-      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/header.test.tsx"
+      "name": "src/__tests__/header.test.tsx"
     },
     {
       "assertionResults": [
@@ -232,7 +232,7 @@
       "endTime": 1796044953329.548,
       "status": "passed",
       "message": "",
-      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/page.test.tsx"
+      "name": "src/__tests__/page.test.tsx"
     },
     {
       "assertionResults": [
@@ -251,7 +251,7 @@
       "endTime": 1796044949458.3438,
       "status": "passed",
       "message": "",
-      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/quality.test.ts"
+      "name": "src/__tests__/quality.test.ts"
     },
     {
       "assertionResults": [
@@ -520,7 +520,7 @@
       "endTime": 1796044950892.3306,
       "status": "passed",
       "message": "",
-      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/seo.test.ts"
+      "name": "src/__tests__/seo.test.ts"
     }
   ]
 }

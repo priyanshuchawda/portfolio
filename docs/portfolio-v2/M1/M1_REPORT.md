@@ -70,8 +70,9 @@ non-flagship repositories.
 
 Search Console, Bing Webmaster, analytics and hosting dashboard reports were not
 available for this review. Production deployment source parity is unverified.
-The local modernization passes but Vercel is configured for Git deployments; do
-not push until branch preview behavior is disabled or approved. M2 should start
-with three prototypes: editorial engineering, modern Swiss, and engineering
-notebook. The user should choose the direction and the public project set before
-the full rebuild.
+Vercel Git deployments are disabled in repository config with
+`git.deploymentEnabled: false`; this policy is statically verified and will be
+checked against deployment records after pushing the M1 branch. No manual
+deployment will be run. M2 starts with three prototypes: editorial engineering,
+modern Swiss, and engineering notebook. The user should choose the direction and
+public project set before the full rebuild.

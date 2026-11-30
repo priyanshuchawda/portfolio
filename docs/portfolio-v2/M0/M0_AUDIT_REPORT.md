@@ -1,12 +1,11 @@
 # M0 comprehensive audit report
 
-**Audit date:** 2026-11-30 (Asia/Kolkata) **Repository:**
-`C:\Users\Admin\Desktop\portfolio` **Production:**
-`https://priyanshuworks.tech/` **Baseline branch / commit:** `main` /
-`27152f76490f6bc8cbdb0bef7502d06185d3904c` **Scope:** Read-only repository and
-production audit, local dependency restoration, local checks and diagnostic
-evidence. No application source/configuration was changed. The user-authorized
-global pnpm self-update is recorded separately.
+**Audit date:** 2026-11-30 (Asia/Kolkata) **Repository:** local Windows
+workspace **Production:** `https://priyanshuworks.tech/` **Baseline branch /
+commit:** `main` / `27152f76490f6bc8cbdb0bef7502d06185d3904c` **Scope:**
+Read-only repository and production audit, local dependency restoration, local
+checks and diagnostic evidence. No application source/configuration was changed.
+The user-authorized global pnpm self-update is recorded separately.
 
 ## Executive summary
 
