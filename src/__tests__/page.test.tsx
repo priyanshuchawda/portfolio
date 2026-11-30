@@ -7,21 +7,31 @@ import { getPortfolioStudy } from '@/data/project-studies';
 import { getProjectBySlug } from '@/data/projects';
 
 describe('Home Page', () => {
-  test('introduces Priyanshu with the confirmed degree and graduation year', () => {
+  test('introduces Priyanshu with his confirmed degree and graduation year', () => {
     render(<Home />);
     expect(
       screen.getByRole('heading', { name: /Priyanshu Chawda/i }),
     ).toBeDefined();
-    expect(screen.getByText(/B\.Tech Computer Engineering/i)).toBeDefined();
-    expect(screen.getByText(/Expected graduation · 2028/i)).toBeDefined();
+    expect(screen.getByText(/Computer Engineering student/i)).toBeDefined();
+    expect(screen.getByText(/B\.Tech, expected 2028/i)).toBeDefined();
   });
 
-  test('shows the public-safe selected project set with evidence limits', () => {
+  test('shows the six flagship projects in the requested priority order', () => {
     render(<Home />);
-    expect(screen.getByText('Screen Recorder')).toBeDefined();
-    expect(screen.getByText('Retenqo')).toBeDefined();
-    expect(screen.getByText('Google Health MCP')).toBeDefined();
-    expect(screen.getByText('CodeAudit')).toBeDefined();
+    const featuredNames = [
+      'ScreenRecorder',
+      'Portfolio',
+      'Nimbule',
+      'Google Health MCP',
+      'VeloxCamera',
+      'GemmaControl',
+    ];
+    const headings = screen
+      .getAllByRole('heading')
+      .map((heading) => heading.textContent?.trim());
+    const positions = featuredNames.map((name) => headings.indexOf(name));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
     expect(screen.getByText(/39\.5 FPS/i)).toBeDefined();
   });
 
@@ -32,12 +42,12 @@ describe('Home Page', () => {
     ).toBeGreaterThan(0);
     expect(
       screen
-        .getByRole('link', { name: /A little about me/i })
+        .getByRole('link', { name: /Background and interests/i })
         .getAttribute('href'),
     ).toBe('/about');
     expect(
       screen
-        .getByRole('link', { name: /Visit the notebook/i })
+        .getByRole('link', { name: /all technical notes/i })
         .getAttribute('href'),
     ).toBe('/writing');
   });

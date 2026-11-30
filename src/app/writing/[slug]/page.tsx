@@ -9,6 +9,7 @@ import {
 } from '@/data/writing';
 import { buildMetadata } from '@/lib/metadata';
 import { mdxArticles } from '@/data/mdx-articles';
+import { ReadingProgress } from '@/components/portfolio/ReadingProgress';
 import {
   getArticleStructuredData,
   getBreadcrumbStructuredData,
@@ -70,6 +71,7 @@ export default async function WritingPostPage({
       />
 
       <article className="article-page">
+        <ReadingProgress />
         <nav aria-label="Breadcrumb" className="eyebrow article-breadcrumb">
           <Link href="/">Home</Link> / <Link href="/writing">Notes</Link> /{' '}
           {post.title}

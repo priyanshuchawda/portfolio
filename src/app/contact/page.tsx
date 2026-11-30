@@ -22,7 +22,7 @@ export default function ContactPage() {
       />
       <header className="page-intro">
         <p className="eyebrow">Contact · Pune, India</p>
-        <h1 className="display">A thoughtful note is always welcome.</h1>
+        <h1 className="display">Get in touch</h1>
         <p>
           If something here overlaps with a problem you’re working on, feel free
           to say hello. A little context about what caught your interest helps

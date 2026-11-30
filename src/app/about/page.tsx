@@ -23,21 +23,19 @@ export default function AboutPage() {
         })}
       />
       <header className="page-intro">
-        <p className="eyebrow">A little context · Pune, India</p>
-        <h1 className="display">
-          I’m curious about what happens under the surface.
-        </h1>
+        <p className="eyebrow">About · Pune, India</p>
+        <h1 className="display">About me</h1>
         <p>
-          I’m Priyanshu, a B.Tech Computer Engineering student expected to
-          graduate in 2028. I like building software, then following the
-          questions that appear once it meets real constraints.
+          I’m Priyanshu, a Computer Engineering student studying for a B.Tech
+          degree, with graduation expected in 2028. I build native software,
+          explore on-device AI and learn by testing systems on real hardware.
         </p>
       </header>
       <section className="split-note">
         <div>
-          <p className="eyebrow">The through-line</p>
+          <p className="eyebrow">My engineering focus</p>
           <h2 className="display">
-            Making useful things—and learning how they behave.
+            Native systems · On-device AI · Performance.
           </h2>
         </div>
         <div className="split-note-body">
@@ -47,10 +45,10 @@ export default function AboutPage() {
             and small experiments in evaluation and embedded systems.
           </p>
           <p>
-            I’m less interested in a technology label than in the boundaries
-            around it: what it can safely do, how it fails, and what evidence
-            tells me it is working. Some of that evidence is promising; some of
-            it is a note to keep investigating.
+            I like working close to the constraints: how work is scheduled, what
+            a device exposes, where data goes and how to tell whether an
+            optimization helped. I try to keep measurements and open questions
+            visible alongside the implementation.
           </p>
           <div className="interest-list">
             <span>Systems</span>

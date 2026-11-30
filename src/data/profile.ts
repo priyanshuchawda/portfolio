@@ -5,10 +5,10 @@ export const profile = {
   role: 'Computer Engineering student',
   location: 'Pune, India',
   education: 'B.Tech Computer Engineering, expected 2028',
-  headline:
-    'Computer Engineering student interested in software, systems, machine learning, mathematics and hardware.',
+  headline: 'Native systems · On-device AI · Performance engineering',
+  philosophy: 'Build. Measure. Improve.',
   intro:
-    'I build AI products with Next.js, TypeScript, Python, Gemini, typed APIs, evals, and deployment-focused engineering. My work focuses on turning AI demos into usable tools with clear UX, safety boundaries, and measurable behavior.',
+    'I build software and explore how it works, from native applications and Android tools to machine-learning evaluation and embedded experiments.',
   trackRecordLine:
     'Selected project evidence, release notes and reported test results are linked to their sources throughout this site.',
   bio: 'Priyanshu Chawda is pursuing a B.Tech in Computer Engineering, with expected graduation in 2028. He is interested in native systems, Android software, developer tools, machine learning evaluation, mathematics and hardware experiments.',

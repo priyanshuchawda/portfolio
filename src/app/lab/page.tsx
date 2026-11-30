@@ -55,14 +55,11 @@ export default function LabPage() {
         })}
       />
       <header className="page-intro">
-        <p className="eyebrow">The lab · prototypes with open questions</p>
-        <h1 className="display">
-          Some things are worth testing before they are finished.
-        </h1>
+        <p className="eyebrow">Hardware · experiments · research</p>
+        <h1 className="display">Lab</h1>
         <p>
-          Hardware projects and evaluation pilots belong here with their rough
-          edges intact. I’ll be explicit about what was simulated, compiled,
-          tested or physically verified.
+          Early hardware projects and evaluation work. Each entry says what I
+          actually tested and what still needs a real-world check.
         </p>
       </header>
       <section className="work-list" aria-label="Experiments">

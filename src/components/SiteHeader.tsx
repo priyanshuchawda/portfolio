@@ -6,14 +6,14 @@ export function SiteHeader() {
     <header className="site-header">
       <nav className="site-header-inner" aria-label="Main navigation">
         <Link href="/" className="wordmark" aria-label="Priyanshu Chawda home">
-          priyanshu<span className="wordmark-dot">.</span>
+          priyanshu chawda<span className="wordmark-dot">.</span>
         </Link>
         <div className="nav-links">
           <Link href="/projects">Work</Link>
           <Link href="/lab">Lab</Link>
           <Link href="/writing">Notes</Link>
           <Link href="/about">About</Link>
-          <Link href="/resume">Résumé</Link>
+          <Link href="/now">Now</Link>
         </div>
         <details className="mobile-menu">
           <summary>
@@ -30,6 +30,9 @@ export function SiteHeader() {
           </div>
         </details>
         <ThemeSelect />
+        <Link href="/contact" className="nav-contact">
+          Contact
+        </Link>
       </nav>
     </header>
   );

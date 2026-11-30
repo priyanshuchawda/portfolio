@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StructuredData } from '@/components/StructuredData';
-import { portfolioProjects } from '@/data/project-studies';
+import { ProjectFeature } from '@/components/portfolio/ProjectFeature';
+import {
+  archivedStudies,
+  featuredProjects,
+  projectStudies,
+} from '@/data/project-studies';
 import { projects as legacyProjects } from '@/data/projects';
 import { pageMetadata } from '@/data/seo';
 import { buildMetadata } from '@/lib/metadata';
@@ -35,55 +40,24 @@ export default function ProjectsPage() {
       />
       <header className="page-intro">
         <p className="eyebrow">Projects · 2024—2026</p>
-        <h1 className="display">Software I’ve built and studied.</h1>
+        <h1 className="display">Projects</h1>
         <p>
           A selection of work across native systems, Android, developer tools
           and machine learning. Each case study links to its source and marks
           what has and has not been verified.
         </p>
       </header>
-      <section className="work-list" aria-label="Selected projects">
-        {portfolioProjects.map((project) => (
-          <article key={project.number} className="work-row">
-            <span className="work-number">{project.number}</span>
-            <div>
-              <span className="work-field">{project.field}</span>
-              <h2 className="display" style={{ marginTop: 9 }}>
-                {project.href.startsWith('https://') ? (
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {project.name}
-                  </a>
-                ) : (
-                  <Link href={project.href}>{project.name}</Link>
-                )}
-              </h2>
-              <p>{project.summary}</p>
-              <p>{project.evidence}</p>
-            </div>
-            {project.href.startsWith('https://') ? (
-              <a
-                className="work-out"
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open ${project.name}: ${project.linkLabel}`}
-              >
-                Open ↗
-              </a>
-            ) : (
-              <Link
-                className="work-out"
-                href={project.href}
-                aria-label={`Open ${project.name}: ${project.linkLabel}`}
-              >
-                Open ↗
-              </Link>
-            )}
-          </article>
+      <section
+        className="projects-exhibition flagship-exhibition"
+        aria-label="Six flagship projects"
+      >
+        {featuredProjects.map((project, index) => (
+          <ProjectFeature
+            key={project.slug}
+            project={project}
+            index={index}
+            headingLevel={2}
+          />
         ))}
       </section>
       <section className="archive-section" aria-labelledby="archive-title">
@@ -96,10 +70,19 @@ export default function ProjectsPage() {
           while the evidence and write-ups are reviewed.
         </p>
         <div className="archive-grid">
+          {archivedStudies.map((study) => (
+            <article key={study.slug} className="archive-item">
+              <span className="eyebrow">{study.field}</span>
+              <h3 className="display">
+                <Link href={`/projects/${study.slug}`}>{study.name}</Link>
+              </h3>
+              <p>{study.summary}</p>
+            </article>
+          ))}
           {legacyProjects
             .filter(
               (project) =>
-                !portfolioProjects.some(
+                !projectStudies.some(
                   (selected) => selected.slug === project.slug,
                 ),
             )

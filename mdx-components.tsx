@@ -1,8 +1,10 @@
 import Image from 'next/image';
 import type { ImageProps } from 'next/image';
 import type { MDXComponents } from 'mdx/types';
+import { CodeBlock } from './src/components/portfolio/CodeBlock';
 
 const components: MDXComponents = {
+  pre: (props) => <CodeBlock>{props.children}</CodeBlock>,
   img: (props) => {
     const source = props.src;
     if (!source || typeof source !== 'string') return null;

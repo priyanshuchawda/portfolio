@@ -27,6 +27,17 @@ function applyTheme(theme: Theme) {
 export function ThemeSelect() {
   const selectRef = useRef<HTMLSelectElement>(null);
 
+  function transitionTheme(theme: Theme) {
+    const transitionDocument = document as Document & {
+      startViewTransition?: (callback: () => void) => unknown;
+    };
+    if (transitionDocument.startViewTransition) {
+      transitionDocument.startViewTransition(() => applyTheme(theme));
+    } else {
+      applyTheme(theme);
+    }
+  }
+
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(storageKey);
@@ -48,7 +59,7 @@ export function ThemeSelect() {
         defaultValue="system"
         onChange={(event) => {
           const nextTheme = event.currentTarget.value as Theme;
-          applyTheme(nextTheme);
+          transitionTheme(nextTheme);
         }}
       >
         <option value="system">System</option>

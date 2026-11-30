@@ -8,20 +8,25 @@ type PortfolioProject = (typeof portfolioProjects)[number];
 export function ProjectFeature({
   project,
   index,
+  headingLevel = 3,
 }: {
   project: PortfolioProject;
   index: number;
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <article className={`project-feature project-feature-${index + 1}`}>
+    <article
+      className={`project-feature project-feature-${index + 1} project-feature-${project.slug}`}
+    >
       <div className="project-art">
         {project.image ? (
           <figure className="project-photo">
             <Image
               src={project.image.src}
               alt={project.image.alt}
-              width={1200}
-              height={760}
+              width={project.image.width}
+              height={project.image.height}
               sizes="(max-width: 760px) 100vw, 60vw"
               priority={index === 0}
             />
@@ -36,25 +41,45 @@ export function ProjectFeature({
           <span>{project.field}</span>
           <span>{project.number}</span>
         </div>
-        <h3>{project.name}</h3>
+        <Heading>
+          <Link href={project.href}>{project.name}</Link>
+        </Heading>
         <p>{project.description}</p>
         <p className="project-proof">{project.proof}</p>
-        {project.href.startsWith('https://') ? (
+        <p className="project-status">{project.status}</p>
+        <div className="project-feature-actions">
+          <Link className="project-link" href={project.href}>
+            View project <span aria-hidden="true">↗</span>
+          </Link>
           <a
-            className="project-link"
-            href={project.href}
+            className="project-link project-source-link"
+            href={project.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {project.linkLabel}
-            <span aria-hidden="true">↗</span>
+            Source code <span aria-hidden="true">↗</span>
           </a>
-        ) : (
-          <Link className="project-link" href={project.href}>
-            {project.linkLabel}
-            <span aria-hidden="true">↗</span>
-          </Link>
-        )}
+          {project.websiteUrl ? (
+            <a
+              className="project-link project-website-link"
+              href={project.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit site <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+          {project.releaseUrl ? (
+            <a
+              className="project-link project-release-link"
+              href={project.releaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Releases <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+        </div>
       </div>
     </article>
   );

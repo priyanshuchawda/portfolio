@@ -21,8 +21,8 @@ const geistMono = Geist_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f1e9' },
-    { media: '(prefers-color-scheme: dark)', color: '#181c1a' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f8fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#101116' },
   ],
   width: 'device-width',
   initialScale: 1,

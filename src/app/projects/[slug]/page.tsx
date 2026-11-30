@@ -69,16 +69,16 @@ export async function generateMetadata({
 
   if (slug === 'screen-recorder') {
     return buildMetadata({
-      title: 'Inside a Native Windows Screen Recorder | Priyanshu Chawda',
+      title: 'ScreenRecorder · Native Windows Capture | Priyanshu Chawda',
       description:
         'An engineering case study of a native Windows capture and recording pipeline, its timing boundaries and the limits of one documented performance run.',
       path: '/projects/screen-recorder',
       type: 'article',
       imagePath: '/projects/screen-recorder/opengraph-image',
       imageAlt:
-        'Screen Recorder case study: native capture, encoding and writing pipeline',
+        'ScreenRecorder case study: native capture, hardware encoding and writing pipeline',
       keywords: [
-        'Screen Recorder',
+        'ScreenRecorder',
         'C++20',
         'Windows Graphics Capture',
         'D3D11',
@@ -141,7 +141,7 @@ export default async function ProjectPage({
           data={getBreadcrumbStructuredData([
             { name: 'Home', path: '/' },
             { name: 'Work', path: '/projects' },
-            { name: 'Screen Recorder', path: '/projects/screen-recorder' },
+            { name: 'ScreenRecorder', path: '/projects/screen-recorder' },
           ])}
         />
         <RecorderCaseStudy />

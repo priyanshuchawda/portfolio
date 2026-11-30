@@ -24,12 +24,11 @@ export default function WritingPage() {
         })}
       />
       <header className="page-intro">
-        <p className="eyebrow">Notes from the workbench</p>
-        <h1 className="display">A slower place to explain the why.</h1>
+        <p className="eyebrow">Writing · technical notes</p>
+        <h1 className="display">Technical notes</h1>
         <p>
-          These notes make room for examples and context. Over time, I want them
-          to grow from projects and experiments I can show, with sources and
-          limitations close to the claims.
+          Explanations and lessons from software projects, experiments and the
+          systems behind them.
         </p>
       </header>
       <section className="work-list" aria-label="Published writing">

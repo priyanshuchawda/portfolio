@@ -1,3 +1,5 @@
+import { RecorderArchitecture } from './RecorderArchitecture';
+
 export function ProjectArtwork({
   kind,
 }: {
@@ -7,44 +9,81 @@ export function ProjectArtwork({
     | 'protocol'
     | 'audit'
     | 'environment'
-    | 'assistant';
+    | 'assistant'
+    | 'portfolio'
+    | 'widgets'
+    | 'camera';
 }) {
-  if (kind === 'recorder') {
+  if (kind === 'portfolio') {
     return (
       <div
-        className="art-recorder"
+        className="art-portfolio"
         role="img"
-        aria-label="Illustration: capture, encode and write; bounded queues"
+        aria-label="Portfolio architecture diagram: typed content passes through validation into statically rendered pages, metadata, RSS and structured data."
       >
-        <div className="art-frame">
-          <div className="art-window">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="art-wave">
-            <svg viewBox="0 0 520 110" fill="none" aria-hidden="true">
-              <path
-                d="M0 62 C25 62 25 38 50 38 S75 82 100 82 125 20 150 20 175 70 200 70 225 44 250 44 275 91 300 91 325 30 350 30 375 75 400 75 425 48 450 48 475 65 520 65"
-                stroke="var(--green)"
-                strokeWidth="2"
-              />
-              <path
-                d="M0 77 C26 77 26 71 52 71 S78 55 104 55 130 68 156 68 182 39 208 39 234 76 260 76 286 58 312 58 338 82 364 82 390 46 416 46 442 68 468 68 494 60 520 60"
-                stroke="var(--gold)"
-                strokeWidth="1.5"
-                opacity=".75"
-              />
-              <path d="M260 0V110" stroke="var(--line)" strokeDasharray="4 5" />
-            </svg>
-          </div>
-          <div className="art-labels">
-            <span>Capture / encode / write</span>
-            <span>bounded queues</span>
-          </div>
+        <p className="eyebrow">Portfolio · build path</p>
+        <div className="portfolio-flow">
+          <span>Typed content</span>
+          <i>→</i>
+          <span>Validation</span>
+          <i>→</i>
+          <span>Static pages</span>
         </div>
+        <div className="portfolio-output">
+          <span>Metadata</span>
+          <span>RSS</span>
+          <span>Structured data</span>
+        </div>
+        <small>Diagram · generated from the website architecture</small>
       </div>
     );
+  }
+
+  if (kind === 'widgets') {
+    return (
+      <div
+        className="art-widgets"
+        role="img"
+        aria-label="Nimbule engineering diagram: device events feed widget updates, rendering and Android home-screen surfaces."
+      >
+        <p className="eyebrow">Nimbule · widget lifecycle</p>
+        <div className="widget-flow">
+          <span>Device events</span>
+          <i>→</i>
+          <span>Widget updates</span>
+          <i>→</i>
+          <span>Bitmap rendering</span>
+          <i>→</i>
+          <span>Home screen</span>
+        </div>
+        <small>Engineering diagram · not an application screenshot</small>
+      </div>
+    );
+  }
+
+  if (kind === 'camera') {
+    return (
+      <div
+        className="art-camera"
+        role="img"
+        aria-label="VeloxCamera research diagram: Camera2 device capabilities inform a planned CameraX capture path. GPU image processing is future work."
+      >
+        <p className="eyebrow">VeloxCamera · device research</p>
+        <div className="camera-lens" aria-hidden="true">
+          <i />
+        </div>
+        <div className="camera-flow">
+          <span>Camera2 audit</span>
+          <i>→</i>
+          <span>Planned CameraX app</span>
+        </div>
+        <small>GPU image processing · future work</small>
+      </div>
+    );
+  }
+
+  if (kind === 'recorder') {
+    return <RecorderArchitecture />;
   }
 
   if (kind === 'memory') {
@@ -74,25 +113,26 @@ export function ProjectArtwork({
   if (kind === 'audit') {
     return (
       <div
-        className="art-protocol"
+        className="art-codeaudit"
         role="img"
-        aria-label="Conceptual flow: Workspace, read-only scope, Review tools, typed inputs, Heuristic findings and human review still matters"
+        aria-label="Three CodeAudit MCP tool names documented in the public README: detect_project, scan_repo and audit_docs_claims. These are names only, not captured tool output."
       >
-        <div className="protocol-node">
-          <strong>Workspace</strong>
-          <small>read-only scope</small>
+        <div className="art-codeaudit-head">
+          <span>DOCUMENTED MCP TOOLS</span>
+          <span>READ-ONLY REVIEW</span>
         </div>
-        <div className="protocol-arrow" aria-hidden="true">
-          →
-        </div>
-        <div className="protocol-node">
-          <strong>Review tools</strong>
-          <small>typed inputs</small>
-        </div>
-        <div className="protocol-node protocol-wide">
-          <strong>Heuristic findings</strong>
-          <small>human review still matters · conceptual flow</small>
-        </div>
+        <code>
+          <span>01</span> detect_project
+        </code>
+        <code>
+          <span>02</span> scan_repo
+        </code>
+        <code>
+          <span>03</span> audit_docs_claims
+        </code>
+        <small>
+          Tool names from the public README · no sample output shown
+        </small>
       </div>
     );
   }
@@ -156,25 +196,35 @@ export function ProjectArtwork({
 
   return (
     <div
-      className="art-protocol"
+      className="art-health"
       role="img"
-      aria-label="Conceptual flow: Health API, permissioned data, MCP tools, typed operations, Local client and user-controlled access"
+      aria-label="Documented Google Health MCP paths: a local MCP client connects over stdio using Desktop OAuth, or a remote MCP client connects through a Cloudflare Worker using MCP OAuth; Google Health access uses a separate Google OAuth authorization."
     >
-      <div className="protocol-node">
-        <strong>Health API</strong>
-        <small>permissioned data</small>
+      <div className="art-health-head">
+        <span>DOCUMENTED CONNECTION MODES</span>
+        <span>NO HEALTH RECORDS</span>
       </div>
-      <div className="protocol-arrow" aria-hidden="true">
-        ↔
+      <div className="art-health-row">
+        <span>MCP client</span>
+        <i>→</i>
+        <span>
+          Local stdio<small>Desktop OAuth</small>
+        </span>
+        <i>→</i>
+        <span>Google Health API</span>
       </div>
-      <div className="protocol-node">
-        <strong>MCP tools</strong>
-        <small>typed operations</small>
+      <div className="art-health-row">
+        <span>MCP client</span>
+        <i>→</i>
+        <span>
+          Cloudflare Worker<small>MCP OAuth</small>
+        </span>
+        <i>→</i>
+        <span>
+          Google Health API<small>Google OAuth</small>
+        </span>
       </div>
-      <div className="protocol-node protocol-wide">
-        <strong>Local client</strong>
-        <small>user-controlled access · conceptual flow</small>
-      </div>
+      <small>Architecture summarized from the public repository</small>
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { RecorderArchitecture } from './RecorderArchitecture';
 
 export function RecorderCaseStudy() {
@@ -10,12 +9,13 @@ export function RecorderCaseStudy() {
         className="eyebrow"
         style={{ paddingTop: 26 }}
       >
-        <Link href="/">Home</Link> / <Link href="/projects">Work</Link> / Screen
-        Recorder
+        <Link href="/">Home</Link> / <Link href="/projects">Work</Link> /{' '}
+        ScreenRecorder
       </nav>
       <header className="case-hero">
         <p className="eyebrow">Native systems · Windows · C++20</p>
-        <h1 className="display">Screen Recorder</h1>
+        <p className="case-status">Released · ongoing systems work</p>
+        <h1 className="display">ScreenRecorder</h1>
         <h2 className="study-title">
           A Windows recording pipeline with its timing made visible.
         </h2>
@@ -30,25 +30,28 @@ export function RecorderCaseStudy() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Browse the source repository <span aria-hidden="true">↗</span>
+          Source code <span aria-hidden="true">↗</span>
+        </Link>
+        <Link
+          className="project-link"
+          href="https://screenrecording.pages.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Project website <span aria-hidden="true">↗</span>
+        </Link>
+        <Link
+          className="project-link"
+          href="https://github.com/priyanshuchawda/screen-recorder/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Downloads <span aria-hidden="true">↗</span>
         </Link>
       </header>
 
-      <div className="case-banner">
-        <figure className="case-product-image">
-          <Image
-            src="/images/projects/screen-recorder/app-preview.webp"
-            alt="The Screen Recorder 0.3.9 Windows application showing idle status, capture counters and recording controls. The personal recordings path is omitted."
-            width={1200}
-            height={760}
-            sizes="(max-width: 760px) 100vw, 80vw"
-            priority
-          />
-          <figcaption>
-            Screen Recorder 0.3.9 · genuine release screenshot, cropped to omit
-            a personal file path
-          </figcaption>
-        </figure>
+      <div className="case-banner has-diagram">
+        <RecorderArchitecture />
       </div>
 
       <section className="case-grid">
@@ -63,10 +66,11 @@ export function RecorderCaseStudy() {
             queued, measured and drained when a recording stops.
           </p>
           <p>
-            The diagram is a simplified explanation of the repository
-            architecture, not a runtime trace.
+            The Windows path prefers compatible hardware H.264 encoders,
+            including Intel Quick Sync where available, and keeps a software
+            fallback. The repository also maintains a separate Fedora Wayland
+            edition using PipeWire and GStreamer.
           </p>
-          <RecorderArchitecture />
         </div>
       </section>
 
@@ -105,7 +109,25 @@ export function RecorderCaseStudy() {
       </section>
 
       <section className="case-grid">
-        <div className="case-side">03 / What I learned</div>
+        <div className="case-side">03 / The measurement lab</div>
+        <div className="case-body">
+          <h2>Measure the system, not just the frame rate.</h2>
+          <p>
+            The repository includes probes and documented workflows for CPU
+            topology, graphics memory, system memory, CPU/GPU traces and power
+            state. Those help frame questions about utilization, latency and
+            resource pressure, but they are not all completed benchmarks.
+          </p>
+          <div className="evidence-callout">
+            The hardware lab marks matched CPU/GPU trace analysis and direct
+            watt or energy measurements as incomplete. The five-minute frame
+            rate run above is a separate result, not proof of power efficiency.
+          </div>
+        </div>
+      </section>
+
+      <section className="case-grid">
+        <div className="case-side">04 / What I learned</div>
         <div className="case-body">
           <h2>Make the pipeline explain itself.</h2>
           <ul>

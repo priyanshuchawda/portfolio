@@ -7,7 +7,7 @@ import { getWebPageStructuredData } from '@/lib/structured-data';
 export const metadata: Metadata = buildMetadata({
   title: 'Now | Priyanshu Chawda',
   description:
-    'What Priyanshu Chawda is focused on while building Portfolio V2 and documenting engineering work.',
+    'Current focus on native systems, on-device AI, Android performance research and Portfolio V2 case studies.',
   path: '/now',
 });
 
@@ -22,8 +22,8 @@ export default function NowPage() {
         })}
       />
       <header className="page-intro">
-        <p className="eyebrow">Now · updated 30 November 2026</p>
-        <h1 className="display">What has my attention lately.</h1>
+        <p className="eyebrow">Now · updated 1 December 2026</p>
+        <h1 className="display">What I’m working on</h1>
         <p>
           A small snapshot, not a live activity feed. I’ll update it when the
           focus actually changes.
@@ -32,24 +32,24 @@ export default function NowPage() {
       <section className="split-note">
         <div>
           <p className="eyebrow">Building</p>
-          <h2 className="display">A portfolio with room for the evidence.</h2>
+          <h2 className="display">Portfolio V2 and native systems work.</h2>
         </div>
         <div className="split-note-body">
           <p>
-            I’m rebuilding this site around a few deeper project stories: the
-            problem, the parts, the decisions and what I still don’t know. The
-            current focus is a native Windows recording pipeline and a small set
-            of public software projects.
+            I’m shaping this site around six engineering projects and the
+            evidence behind them. The current case studies cover a Windows
+            recording pipeline, Android widgets, a camera capability audit,
+            on-device AI and API infrastructure.
           </p>
-          <Link className="project-link" href="/projects/screen-recorder">
-            Read the recorder case study <span aria-hidden="true">↗</span>
+          <Link className="project-link" href="/projects">
+            Explore the six flagship projects <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>
       <section className="split-note">
         <div>
           <p className="eyebrow">Learning</p>
-          <h2 className="display">More fundamentals, fewer labels.</h2>
+          <h2 className="display">Systems and computing fundamentals.</h2>
         </div>
         <div className="split-note-body">
           <p>

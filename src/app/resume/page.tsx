@@ -57,7 +57,7 @@ export default function ResumePage() {
       <section className="case-grid">
         <div className="case-side">Selected engineering work</div>
         <div className="case-body">
-          <h2>Screen Recorder · Native Windows</h2>
+          <h2>ScreenRecorder · Native Windows</h2>
           <p>
             C++20 application using Windows Graphics Capture, D3D11, Media
             Foundation and WASAPI. Built around an asynchronous capture,
@@ -65,24 +65,36 @@ export default function ResumePage() {
             1080p60 run averaged about 39.5 FPS; sustained 60 FPS and battery
             efficiency are not established.
           </p>
-          <h2>Retenqo · Android</h2>
+          <h2>Portfolio · Web engineering</h2>
           <p>
-            Local-first personal memory and follow-through application exploring
-            permission-scoped capture, encrypted storage and optional on-device
-            inference. Public release documentation reports its verification
-            scope; those checks were not rerun here.
+            This site is built with a static-first Next.js App Router, a typed
+            project content model, responsive components and generated metadata,
+            sitemap, RSS and structured data.
           </p>
-          <h2>CodeAudit · Developer infrastructure</h2>
+          <h2>Nimbule · Android widgets</h2>
           <p>
-            Read-only MCP code-audit helper with typed tool inputs and
-            constrained process execution. Findings are heuristic and do not
-            constitute comprehensive security analysis.
+            Kotlin widgets for weather, calendar, music, commute and contextual
+            information. The repository includes an instrumentation and tracing
+            harness; battery and per-widget validation remain open.
           </p>
           <h2>Google Health MCP · API infrastructure</h2>
           <p>
-            OAuth-protected personal health-data integration with local stdio
-            and authenticated Worker implementation paths. A deployed public
-            Worker has not been verified.
+            MCP integration with local stdio and authenticated Cloudflare Worker
+            paths, granular OAuth permissions, schema-aware operations and
+            optional MCP Apps dashboards. No personal health data appears in
+            this portfolio.
+          </p>
+          <h2>VeloxCamera · Android camera research</h2>
+          <p>
+            Device-specific Camera2 capability audit for a planned CameraX app.
+            The repository currently documents research and direction; it does
+            not yet contain the camera application implementation.
+          </p>
+          <h2>GemmaControl · On-device AI</h2>
+          <p>
+            Android productivity agent using FunctionGemma 270M and LiteRT-LM to
+            propose notification actions for user confirmation. Model downloads
+            require network access.
           </p>
         </div>
       </section>

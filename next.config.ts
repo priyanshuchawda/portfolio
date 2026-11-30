@@ -26,6 +26,7 @@ const cspHeader = `
 `;
 
 const nextConfig: NextConfig = {
+  distDir: process.env['PORTFOLIO_BUILD_DIR'] ?? '.next',
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   experimental: {
     useTypeScriptCli: true,

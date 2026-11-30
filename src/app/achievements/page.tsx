@@ -24,7 +24,7 @@ export default function AchievementsPage() {
       />
       <header className="page-intro">
         <p className="eyebrow">Milestones · evidence with context</p>
-        <h1 className="display">The work matters more than the counters.</h1>
+        <h1 className="display">Selected project evidence</h1>
         <p>
           This page keeps a few inspectable project milestones and says where
           the evidence comes from. Repository-reported checks are attributed;

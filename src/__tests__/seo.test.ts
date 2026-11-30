@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import nextConfig from '../../next.config';
 import manifest from '@/app/manifest';
@@ -17,6 +17,7 @@ import {
 import { generateMetadata as generateWritingMetadata } from '@/app/writing/[slug]/page';
 import { pageMetadata } from '@/data/seo';
 import { buildMetadata } from '@/lib/metadata';
+import { getAiProfile, getLlmsText } from '@/lib/ai-profile';
 import { sameAsLinks, siteConfig } from '@/lib/site';
 import {
   baseStructuredData,
@@ -33,7 +34,8 @@ import { getProjectBySlug, projects } from '@/data/projects';
 import { projectStudies } from '@/data/project-studies';
 import { services } from '@/data/services';
 import { writingPosts } from '@/data/writing';
-import aiProfile from '../../public/ai-profile.json';
+
+const aiProfile = getAiProfile();
 
 const MIN_META_DESCRIPTION_LENGTH = 25;
 const MAX_META_DESCRIPTION_LENGTH = 160;
@@ -336,7 +338,7 @@ describe('SEO indexing contract', () => {
         expect(metadata.title).toEqual({
           absolute:
             project.slug === 'screen-recorder'
-              ? 'Inside a Native Windows Screen Recorder | Priyanshu Chawda'
+              ? 'ScreenRecorder · Native Windows Capture | Priyanshu Chawda'
               : study
                 ? `${study.name} | Priyanshu Chawda`
                 : project.metaTitle,
@@ -451,13 +453,12 @@ describe('SEO indexing contract', () => {
   });
 
   test('AI-readable discovery files describe the public CodeAudit scope accurately', () => {
-    const llmsText = readFileSync(
-      join(process.cwd(), 'public/llms.txt'),
-      'utf8',
-    );
+    const llmsText = getLlmsText();
 
     expect(llmsText).toContain(codeauditProjectUrl);
-    expect(llmsText).toContain('CodeAudit findings are heuristic review aids');
+    expect(llmsText).toContain(
+      'heuristic review aids, not comprehensive security analysis',
+    );
 
     expect(aiProfile.keyPages).toContain(codeauditProjectUrl);
     expect(aiProfile.image).toBe(siteConfig.profileImage);
@@ -473,10 +474,7 @@ describe('SEO indexing contract', () => {
   });
 
   test('AI-readable discovery files include every current project page', () => {
-    const llmsText = readFileSync(
-      join(process.cwd(), 'public/llms.txt'),
-      'utf8',
-    );
+    const llmsText = getLlmsText();
 
     projectStudies.forEach((project) => {
       const projectUrl = getProjectUrl(project.slug);
