@@ -1,0 +1,48 @@
+This case study follows the public Windows edition of my recorder. The repository is the source for the implementation details below; the application screenshot is from its 0.3.9 release.
+
+## Start with the boundaries
+
+The application has several jobs that run at different rates: ask Windows for captured frames, move image data to the encoder, collect audio, and write the finished streams. Putting all of that into one loop makes it hard to tell whether a late frame came from capture, encoding, or shutdown.
+
+I split those responsibilities and added per-session counters. That gives each boundary a place to report queue depth, accepted work, and failure without logging on every frame.
+
+## The path through the application
+
+```text
+Windows Graphics Capture
+        │ D3D11 surface
+        ▼
+Capture scheduler → bounded input queue → Media Foundation encoder
+                                              │ H.264 samples
+                                              ▼
+WASAPI audio ───────────────────────────→ MP4 writer
+```
+
+This is a simplified diagram of the repository architecture, not a runtime trace. The video path uses Windows Graphics Capture and D3D11 surfaces before Media Foundation encoding. System audio is collected through WASAPI. Both streams reach a writer, where timestamps and shutdown order matter.
+
+![Screen Recorder 0.3.9 window with recording controls; the user-specific output path is cropped from the source screenshot.](/images/projects/screen-recorder/app-preview.webp)
+
+## A measurement with its scope attached
+
+The repository reports a five-minute run configured for 1080p at 60 FPS. It averaged about 39.5 FPS in that run. That gives a useful observation for the tested setup; it does not show that the recorder sustains 60 FPS on other machines or power states.
+
+| Run                  |  Duration | Reported average | What it says                 |
+| -------------------- | --------: | ---------------: | ---------------------------- |
+| 1080p, 60 FPS target | 5 minutes |        ~39.5 FPS | One documented configuration |
+
+Battery-dependent motion reliability remains an open issue. The run also does not measure energy use. Those are separate questions and need their own controlled comparisons.
+
+## The stop boundary matters
+
+Stopping means more than setting a flag. A frame may be waiting for encoder input while audio samples are still queued and the capture producer is winding down. The recorder needs to stop ordinary scheduling, drain work that is valid, discard work that cannot be written, and report each outcome accurately.
+
+The repository has scheduler and media tests, but the remaining hardware validation includes same-controller recovery, GUI recording and stop-boundary tests under backpressure. Passing unit tests does not establish those runtime behaviors.
+
+## What I would measure next
+
+- Compare accepted, written, discarded and failed frames at stop.
+- Repeat short and sustained recordings with active loopback audio.
+- Record machine, GPU, codec, display, power state and exact build for every run.
+- Re-run the same workload on AC and battery before making performance claims.
+
+[Read the Screen Recorder case study](/projects/screen-recorder) or [inspect the public source repository](https://github.com/priyanshuchawda/screen-recorder).

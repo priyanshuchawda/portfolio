@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StructuredData } from '@/components/StructuredData';
-import { portfolioProjects } from '@/data/portfolio-v2';
+import { portfolioProjects } from '@/data/project-studies';
+import { projects as legacyProjects } from '@/data/projects';
 import { pageMetadata } from '@/data/seo';
 import { buildMetadata } from '@/lib/metadata';
 import {
@@ -33,12 +34,12 @@ export default function ProjectsPage() {
         ])}
       />
       <header className="page-intro">
-        <p className="eyebrow">An evolving project index · 2026</p>
-        <h1 className="display">Work made to answer a question.</h1>
+        <p className="eyebrow">Projects · 2024—2026</p>
+        <h1 className="display">Software I’ve built and studied.</h1>
         <p>
-          Selected projects across systems, mobile software and developer
-          infrastructure. Each has a different constraint; each taught me
-          something I could not have learned by only reading about it.
+          A selection of work across native systems, Android, developer tools
+          and machine learning. Each case study links to its source and marks
+          what has and has not been verified.
         </p>
       </header>
       <section className="work-list" aria-label="Selected projects">
@@ -60,8 +61,8 @@ export default function ProjectsPage() {
                   <Link href={project.href}>{project.name}</Link>
                 )}
               </h2>
-              <p>{project.description}</p>
-              <p>{project.proof}</p>
+              <p>{project.summary}</p>
+              <p>{project.evidence}</p>
             </div>
             {project.href.startsWith('https://') ? (
               <a
@@ -84,6 +85,36 @@ export default function ProjectsPage() {
             )}
           </article>
         ))}
+      </section>
+      <section className="archive-section" aria-labelledby="archive-title">
+        <p className="eyebrow">Project archive</p>
+        <h2 id="archive-title" className="display">
+          Other projects
+        </h2>
+        <p className="archive-intro">
+          Earlier projects remain available here. Their existing URLs are kept
+          while the evidence and write-ups are reviewed.
+        </p>
+        <div className="archive-grid">
+          {legacyProjects
+            .filter(
+              (project) =>
+                !portfolioProjects.some(
+                  (selected) => selected.slug === project.slug,
+                ),
+            )
+            .map((project) => (
+              <article key={project.slug} className="archive-item">
+                <span className="eyebrow">{project.subtitle}</span>
+                <h3 className="display">
+                  <Link href={`/projects/${project.slug}`}>
+                    {project.title}
+                  </Link>
+                </h3>
+                <p>{project.summary}</p>
+              </article>
+            ))}
+        </div>
       </section>
     </main>
   );

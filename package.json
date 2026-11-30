@@ -17,6 +17,7 @@
     "format:check": "oxfmt --check .",
     "seo:indexnow": "node scripts/submit-indexnow.mjs",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "prepare": "husky"
   },
   "dependencies": {
@@ -32,7 +33,9 @@
     "@axe-core/playwright": "4.14.1",
     "@mdx-js/loader": "3.1.1",
     "@mdx-js/mdx": "3.1.1",
+    "@mdx-js/rollup": "3.1.1",
     "@playwright/test": "1.65.1",
+    "@shikijs/rehype": "4.6.0",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",

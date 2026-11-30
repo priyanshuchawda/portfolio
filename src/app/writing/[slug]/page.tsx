@@ -8,6 +8,7 @@ import {
   writingPosts,
 } from '@/data/writing';
 import { buildMetadata } from '@/lib/metadata';
+import { mdxArticles } from '@/data/mdx-articles';
 import {
   getArticleStructuredData,
   getBreadcrumbStructuredData,
@@ -93,28 +94,33 @@ export default async function WritingPostPage({
         </header>
 
         <div className="article-prose">
-          {post.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 className="display">{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="article-paragraph">
-                  {paragraph}
-                </p>
-              ))}
-              {section.bullets ? (
-                <ul>
-                  {section.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+          {mdxArticles[post.slug]
+            ? (() => {
+                const Article = mdxArticles[post.slug]!;
+                return <Article />;
+              })()
+            : post.sections.map((section) => (
+                <section key={section.heading}>
+                  <h2 className="display">{section.heading}</h2>
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="article-paragraph">
+                      {paragraph}
+                    </p>
                   ))}
-                </ul>
-              ) : null}
-              {section.code ? (
-                <pre>
-                  <code>{section.code}</code>
-                </pre>
-              ) : null}
-            </section>
-          ))}
+                  {section.bullets ? (
+                    <ul>
+                      {section.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {section.code ? (
+                    <pre>
+                      <code>{section.code}</code>
+                    </pre>
+                  ) : null}
+                </section>
+              ))}
         </div>
       </article>
     </main>

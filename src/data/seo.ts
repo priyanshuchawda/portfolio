@@ -19,15 +19,15 @@ export const pageMetadata = {
     path: '/projects',
   },
   services: {
-    title: 'AI Engineering Work | Priyanshu Chawda',
+    title: 'Engineering Interests | Priyanshu Chawda',
     description:
-      'AI engineering collaboration areas including MCP server development, LLM workflows, Gemini integrations, and full-stack AI application work by Priyanshu Chawda.',
+      'Technical interests across native applications, software systems, Android, developer infrastructure and machine learning.',
     path: '/services',
   },
   writing: {
     title: 'Notes | Priyanshu Chawda',
     description:
-      'Technical writing on AI workflows, MCP servers, LLMs, Gemini AI, and developer automation from Priyanshu Chawda.',
+      'Technical notes based on software projects, native systems, Android, developer infrastructure and machine learning experiments.',
     path: '/writing',
   },
   achievements: {

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ProjectFeature } from '@/components/portfolio/ProjectFeature';
 import { StructuredData } from '@/components/StructuredData';
-import { portfolioProjects } from '@/data/portfolio-v2';
+import { featuredStudies, portfolioProjects } from '@/data/project-studies';
 import { pageMetadata } from '@/data/seo';
 import { buildMetadata } from '@/lib/metadata';
 import { getWebPageStructuredData } from '@/lib/structured-data';
@@ -31,16 +31,18 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow">Computer Engineering · Pune, India</p>
             <h1 id="intro-title" className="display">
-              I like building software <em>and understanding how it works.</em>
+              Priyanshu Chawda
+              <span className="hero-statement">
+                Building software. Exploring how things work.
+              </span>
             </h1>
             <p className="hero-intro">
-              I make things across native systems, Android, developer tools and
-              machine learning. Then I try to understand the parts that make
-              them work.
+              I’m a Computer Engineering student working on native apps, local
+              machine learning, developer tools and small computing experiments.
             </p>
             <div className="hero-actions">
               <Link className="button-primary" href="/projects">
-                Explore selected work <span aria-hidden="true">↘</span>
+                Explore my work <span aria-hidden="true">↘</span>
               </Link>
               <Link className="text-link" href="/about">
                 A little about me <span aria-hidden="true">↗</span>
@@ -52,17 +54,18 @@ export default function Home() {
               Expected graduation · 2028
             </div>
           </div>
-          <div
-            className="hero-visual"
-            aria-label="Abstract orbital illustration connecting systems, software and experiments"
-          >
-            <div className="orbital" aria-hidden="true">
-              <span className="orbit-center">pc</span>
-              <span className="orbit-label orbit-a">systems</span>
-              <span className="orbit-label orbit-b">software</span>
-              <span className="orbit-label orbit-c">experiments</span>
-            </div>
-            <span className="hero-index">NOTES FROM THE WORKBENCH · 2026</span>
+          <div className="hero-visual field-note">
+            <p className="eyebrow">FIELD NOTE · 001</p>
+            <p className="field-note-title">Currently building</p>
+            <div className="field-note-rule" />
+            <p className="field-note-body">
+              A Windows recorder that makes its capture, encoding and audio
+              timing easier to inspect.
+            </p>
+            <Link href="/projects/screen-recorder" className="project-link">
+              See the recorder <span aria-hidden="true">↗</span>
+            </Link>
+            <span className="hero-index">PUNE, INDIA · 2026</span>
           </div>
         </section>
 
@@ -88,9 +91,26 @@ export default function Home() {
               worth explaining.
             </p>
           </div>
-          {portfolioProjects.slice(0, 4).map((project) => (
-            <ProjectFeature key={project.number} project={project} />
+          {featuredStudies.slice(0, 1).map((project, index) => (
+            <ProjectFeature
+              key={project.slug}
+              project={portfolioProjects[index]!}
+              index={index}
+            />
           ))}
+          <div className="project-quick-list" aria-label="More selected work">
+            {featuredStudies.slice(1).map((project) => (
+              <Link
+                className="project-quick-row"
+                href={`/projects/${project.slug}`}
+                key={project.slug}
+              >
+                <span className="eyebrow">{project.field}</span>
+                <strong>{project.name}</strong>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
           <div
             className="section-head"
             style={{ marginTop: 42, marginBottom: 0 }}
@@ -108,16 +128,15 @@ export default function Home() {
           <div>
             <p className="eyebrow">02 / How I think</p>
             <h2 id="approach-title" className="display">
-              Curiosity is useful when it meets a constraint.
+              I like figuring out why the system behaves that way.
             </h2>
           </div>
           <div className="split-note-body">
             <p>
-              I’m drawn to the seams between parts: where a frame waits for an
-              encoder, where a mobile app meets a small model, or where a tool
-              needs to earn the trust it asks for. I like making those seams
-              visible, testing what I can, and being clear about what is still
-              an open question.
+              A frame waiting for an encoder, a model running on a phone, a
+              permission check around an API: I like understanding these details
+              and testing what I can. When I have not tested something, I say
+              so.
             </p>
             <div className="interest-list">
               <span>Systems engineering</span>
@@ -133,14 +152,13 @@ export default function Home() {
           <div>
             <p className="eyebrow">03 / The notebook</p>
             <h2 id="reading-title" className="display">
-              A place for the how, not just the what.
+              Notes from the work.
             </h2>
           </div>
           <div>
             <p>
-              I’m collecting careful write-ups of the experiments, trade-offs
-              and bugs that changed how a project works. The notes will grow
-              from work I can show and evidence I can stand behind.
+              Short technical explanations of decisions, bugs, experiments and
+              results from projects I can show.
             </p>
             <Link href="/writing" className="project-link">
               Visit the notebook <span aria-hidden="true">↗</span>

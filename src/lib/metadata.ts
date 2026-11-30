@@ -6,7 +6,7 @@ export function buildMetadata({
   description,
   path,
   type = 'website',
-  keywords,
+  keywords: _keywords,
   imagePath,
   imageAlt,
 }: {
@@ -35,13 +35,8 @@ export function buildMetadata({
   return {
     title: { absolute: title },
     description,
-    keywords: keywords ? [...keywords] : undefined,
     alternates: {
       canonical: path,
-      languages: {
-        'en-US': path,
-        'x-default': path,
-      },
     },
     openGraph: {
       type,

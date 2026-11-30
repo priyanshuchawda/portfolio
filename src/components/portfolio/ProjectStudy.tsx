@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { PortfolioStudy } from '@/data/project-studies';
 import { ProjectArtwork } from './ProjectArtwork';
 
@@ -11,7 +12,8 @@ export function ProjectStudy({ study }: { study: PortfolioStudy }) {
       </nav>
       <header className="case-hero">
         <p className="eyebrow">{study.field}</p>
-        <h1 className="display">{study.title}</h1>
+        <h1 className="display study-name">{study.name}</h1>
+        <h2 className="study-title">{study.title}</h2>
         <p>{study.summary}</p>
         <a
           className="project-link"
@@ -23,7 +25,21 @@ export function ProjectStudy({ study }: { study: PortfolioStudy }) {
         </a>
       </header>
       <div className="case-banner">
-        <ProjectArtwork kind={study.artwork} />
+        {study.image ? (
+          <figure className="case-product-image">
+            <Image
+              src={study.image.src}
+              alt={study.image.alt}
+              width={1200}
+              height={760}
+              sizes="(max-width: 760px) 100vw, 80vw"
+              priority
+            />
+            <figcaption>{study.image.caption}</figcaption>
+          </figure>
+        ) : (
+          <ProjectArtwork kind={study.artwork} />
+        )}
       </div>
       <section className="case-grid">
         <div className="case-side">01 / The question</div>

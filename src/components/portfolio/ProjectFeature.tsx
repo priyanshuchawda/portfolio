@@ -1,12 +1,35 @@
 import Link from 'next/link';
-import type { PortfolioProject } from '@/data/portfolio-v2';
+import Image from 'next/image';
+import type { portfolioProjects } from '@/data/project-studies';
 import { ProjectArtwork } from './ProjectArtwork';
 
-export function ProjectFeature({ project }: { project: PortfolioProject }) {
+type PortfolioProject = (typeof portfolioProjects)[number];
+
+export function ProjectFeature({
+  project,
+  index,
+}: {
+  project: PortfolioProject;
+  index: number;
+}) {
   return (
-    <article className="project-feature">
+    <article className={`project-feature project-feature-${index + 1}`}>
       <div className="project-art">
-        <ProjectArtwork kind={project.artwork} />
+        {project.image ? (
+          <figure className="project-photo">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              width={1200}
+              height={760}
+              sizes="(max-width: 760px) 100vw, 60vw"
+              priority={index === 0}
+            />
+            <figcaption>{project.image.caption}</figcaption>
+          </figure>
+        ) : (
+          <ProjectArtwork kind={project.artwork} />
+        )}
       </div>
       <div className="project-copy">
         <div className="project-meta">

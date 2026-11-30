@@ -40,15 +40,6 @@ export const metadata: Metadata = {
   },
   description:
     'I build software and like understanding how it works — from native systems and Android apps to developer tools and machine learning evaluation.',
-  keywords: [
-    'Priyanshu Chawda',
-    'Computer Engineering',
-    'software engineering',
-    'native systems',
-    'Android',
-    'developer tools',
-    'machine learning evaluation',
-  ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -60,9 +51,8 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: '/',
-    languages: {
-      'en-US': '/',
-      'x-default': '/',
+    types: {
+      'application/rss+xml': '/feed.xml',
     },
   },
   openGraph: {

@@ -23,6 +23,7 @@ import {
   getFaqStructuredData,
   getProjectListStructuredData,
   getProjectStructuredData,
+  getStudyStructuredData,
   getServiceCatalogStructuredData,
   personStructuredData,
   serializeJsonLd,
@@ -225,7 +226,7 @@ describe('SEO indexing contract', () => {
 
     expect(webManifest.name).toContain(siteConfig.name);
     expect(webManifest.start_url).toBe('/');
-    expect(webManifest.icons?.[0]?.src).toBe('/favicon.ico');
+    expect(webManifest.icons?.[0]?.src).toBe('/icon.svg');
   });
 
   test('sitemap includes key routes', () => {
@@ -263,7 +264,7 @@ describe('SEO indexing contract', () => {
         entry.url === `${siteConfig.url}/writing/${writingPosts[0].slug}`,
     );
 
-    expect(homeEntry?.lastModified).toEqual(new Date(siteConfig.lastUpdated));
+    expect(homeEntry?.lastModified).toBeUndefined();
     expect(projectEntry?.lastModified).toEqual(new Date(projects[0].updatedAt));
     expect(writingEntry?.lastModified).toEqual(
       new Date(writingPosts[0].updatedAt),
@@ -281,6 +282,16 @@ describe('SEO indexing contract', () => {
     expect(projectListSchema.itemListElement.length).toBe(projects.length);
     expect(serviceCatalogSchema['@type']).toBe('OfferCatalog');
     expect(serviceCatalogSchema.itemListElement.length).toBe(services.length);
+  });
+
+  test('uses consistent typed source-code markup for current case studies', () => {
+    projectStudies.forEach((study) => {
+      const schema = getStudyStructuredData(study);
+      expect(schema['@type']).toBe('SoftwareSourceCode');
+      expect(schema.name).toBe(study.name);
+      expect(schema.codeRepository).toBe(study.href);
+      expect(schema.url).toBe(getProjectUrl(study.slug));
+    });
   });
 
   test('generates project FAQ answers without grammar or casing defects', () => {
@@ -310,16 +321,7 @@ describe('SEO indexing contract', () => {
       absolute: 'CodeAudit | Priyanshu Chawda',
     });
     expect(metadata.description).toContain('repository review helpers');
-    expect(metadata.keywords).toEqual(
-      expect.arrayContaining([
-        'CodeAudit',
-        'Developer infrastructure · Open source',
-        'TypeScript',
-        'MCP',
-        'Zod',
-        'Node.js',
-      ]),
-    );
+    expect(metadata.keywords).toBeUndefined();
   });
 
   test('every project page has canonical metadata, social image, and keyword coverage', async () => {
@@ -332,17 +334,18 @@ describe('SEO indexing contract', () => {
 
         const study = projectStudies.find(({ slug }) => slug === project.slug);
         expect(metadata.title).toEqual({
-          absolute: study
-            ? `${study.name} | Priyanshu Chawda`
-            : project.slug === 'screen-recorder'
+          absolute:
+            project.slug === 'screen-recorder'
               ? 'Inside a Native Windows Screen Recorder | Priyanshu Chawda'
-              : project.metaTitle,
+              : study
+                ? `${study.name} | Priyanshu Chawda`
+                : project.metaTitle,
         });
         expect(metadata.description).toBe(
-          study
-            ? study.summary
-            : project.slug === 'screen-recorder'
-              ? 'An engineering case study of a native Windows capture and recording pipeline, its timing boundaries and the limits of one documented performance run.'
+          project.slug === 'screen-recorder'
+            ? 'An engineering case study of a native Windows capture and recording pipeline, its timing boundaries and the limits of one documented performance run.'
+            : study
+              ? study.summary
               : project.metaDescription,
         );
         expect(metadata.alternates?.canonical).toBe(
@@ -351,27 +354,7 @@ describe('SEO indexing contract', () => {
         expect(metadata.openGraph?.url).toBe(`/projects/${project.slug}`);
         expect(getMetadataImageUrl(metadata.openGraph?.images)).toBe(imagePath);
         expect(getMetadataImageUrl(metadata.twitter?.images)).toBe(imagePath);
-        expect(metadata.keywords).toEqual(
-          expect.arrayContaining([
-            ...(study
-              ? [study.name, study.field, ...study.technologies]
-              : project.slug === 'screen-recorder'
-                ? [
-                    'Screen Recorder',
-                    'C++20',
-                    'Windows Graphics Capture',
-                    'D3D11',
-                    'Media Foundation',
-                    'WASAPI',
-                  ]
-                : [
-                    project.title,
-                    project.subtitle,
-                    ...project.tech,
-                    ...(project.seoKeywords ?? []),
-                  ]),
-          ]),
-        );
+        expect(metadata.keywords).toBeUndefined();
       }),
     );
   });

@@ -3,6 +3,8 @@ import type { FAQItem } from '@/data/faqs';
 import type { Project } from '@/data/projects';
 import type { Service } from '@/data/services';
 import type { WritingPost } from '@/data/writing';
+import type { SoftwareSourceCode, WithContext } from 'schema-dts';
+import type { PortfolioStudy } from '@/data/project-studies';
 
 const websiteStructuredData = {
   '@type': 'WebSite',
@@ -192,6 +194,33 @@ export function getProjectStructuredData(project: Project) {
     operatingSystem: packageInfo ? 'Cross-platform' : undefined,
     dateModified: project.updatedAt,
   } as const;
+}
+
+export function getStudyStructuredData(
+  study: PortfolioStudy,
+): WithContext<SoftwareSourceCode> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    '@id': `${siteConfig.url}/projects/${study.slug}#project`,
+    name: study.name,
+    description: study.summary,
+    url: `${siteConfig.url}/projects/${study.slug}`,
+    codeRepository: study.href,
+    programmingLanguage: [...study.technologies],
+    author: {
+      '@type': 'Person',
+      '@id': `${siteConfig.url}/#person`,
+      name: siteConfig.name,
+    },
+    creator: {
+      '@id': `${siteConfig.url}/#person`,
+    },
+    isPartOf: {
+      '@id': `${siteConfig.url}/#website`,
+    },
+    mainEntityOfPage: `${siteConfig.url}/projects/${study.slug}`,
+  };
 }
 
 export function getArticleStructuredData(post: WritingPost) {

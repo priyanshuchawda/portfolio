@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import createMDX from '@next/mdx';
 
 const scriptSources = [
   "'self'",
@@ -25,6 +26,7 @@ const cspHeader = `
 `;
 
 const nextConfig: NextConfig = {
+  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   experimental: {
     useTypeScriptCli: true,
   },
@@ -118,4 +120,22 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ['remark-gfm'],
+    rehypePlugins: [
+      'rehype-slug',
+      ['rehype-autolink-headings', { behavior: 'wrap' }],
+      [
+        '@shikijs/rehype',
+        {
+          themes: { light: 'github-light', dark: 'github-dark' },
+          langs: ['bash', 'json', 'typescript', 'tsx', 'javascript', 'jsx'],
+          addLanguageClass: true,
+        },
+      ],
+    ],
+  },
+});
+
+export default withMDX(nextConfig);

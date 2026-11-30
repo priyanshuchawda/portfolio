@@ -13,12 +13,56 @@ const studySchema = z.object({
   limitation: z.string().min(20),
   technologies: z.array(z.string().min(1)).min(2),
   href: z.string().url(),
-  artwork: z.enum(['memory', 'protocol', 'audit', 'environment', 'assistant']),
+  artwork: z.enum([
+    'recorder',
+    'memory',
+    'protocol',
+    'audit',
+    'environment',
+    'assistant',
+  ]),
+  image: z
+    .object({ src: z.string(), alt: z.string(), caption: z.string() })
+    .optional(),
 });
 
 export type PortfolioStudy = z.infer<typeof studySchema>;
 
 export const projectStudies = z.array(studySchema).parse([
+  {
+    slug: 'screen-recorder',
+    number: '01',
+    name: 'Screen Recorder',
+    field: 'Native systems · Windows · C++20',
+    title: 'Capture, encode and write without losing sight of time.',
+    summary:
+      'A native Windows recorder built to explore the path from captured pixels to a playable file, including audio timing, encoder pressure and shutdown behavior.',
+    question:
+      'How do you keep a real-time capture pipeline understandable when its graphics, encoder, audio and file-writing stages run at different speeds?',
+    approach: [
+      'Separate capture, encoding and writing so timing and queue behavior can be inspected.',
+      'Use Windows Graphics Capture and D3D11 surfaces with Media Foundation encoding and WASAPI audio.',
+      'Keep per-session diagnostics and fallback behavior visible when hardware paths change.',
+    ],
+    evidence:
+      'The repository reports 164 release tests and one five-minute 1080p60 run averaging about 39.5 FPS. The repository test suite was not rerun for this portfolio.',
+    limitation:
+      'The run does not establish sustained 60 FPS or energy efficiency. Battery-dependent motion reliability remains an open issue; broader same-controller recovery and desktop GUI validation are still required.',
+    technologies: [
+      'C++20',
+      'Windows Graphics Capture',
+      'D3D11',
+      'Media Foundation',
+      'WASAPI',
+    ],
+    href: 'https://github.com/priyanshuchawda/screen-recorder',
+    artwork: 'recorder',
+    image: {
+      src: '/images/projects/screen-recorder/app-preview.webp',
+      alt: 'The real Screen Recorder desktop window showing capture status and recording controls; the personal save path is cropped out.',
+      caption: 'Screen Recorder 0.3.9 · repository release screenshot',
+    },
+  },
   {
     slug: 'retenqo',
     number: '02',
@@ -115,6 +159,12 @@ export const projectStudies = z.array(studySchema).parse([
     ],
     href: 'https://github.com/priyanshuchawda/saafsky',
     artwork: 'environment',
+    image: {
+      src: '/images/projects/saafsky/live-product.webp',
+      alt: 'SaafSky live dashboard captured on 30 November 2026. It showed Delhi as the selected city and air quality unavailable at capture time.',
+      caption:
+        'Live SaafSky dashboard · captured 30 Nov 2026 · Delhi reading unavailable at capture time',
+    },
   },
   {
     slug: 'gemma-control',
@@ -140,6 +190,35 @@ export const projectStudies = z.array(studySchema).parse([
     artwork: 'assistant',
   },
 ]);
+
+export const featuredStudySlugs = [
+  'screen-recorder',
+  'retenqo',
+  'google-health-mcp',
+  'codeaudit',
+] as const;
+
+export const featuredStudies = featuredStudySlugs.map((slug) => {
+  const study = projectStudies.find((candidate) => candidate.slug === slug);
+  if (!study) throw new Error(`Missing featured project content: ${slug}`);
+  return study;
+});
+
+export const portfolioProjects = projectStudies.map((study) => ({
+  slug: study.slug,
+  number: study.number,
+  name: study.name,
+  field: study.field,
+  description: study.summary,
+  summary: study.summary,
+  proof: study.evidence,
+  evidence: study.evidence,
+  href: `/projects/${study.slug}`,
+  sourceUrl: study.href,
+  linkLabel: 'Read the case study',
+  artwork: study.artwork,
+  image: study.image,
+}));
 
 export function getPortfolioStudy(slug: string) {
   return projectStudies.find((study) => study.slug === slug);

@@ -4,8 +4,6 @@ import { projectStudies } from '@/data/project-studies';
 import { writingPosts } from '@/data/writing';
 import { siteConfig } from '@/lib/site';
 
-const siteLastModified = new Date(siteConfig.lastUpdated);
-
 const staticRoutes = [
   '/',
   '/about',
@@ -22,15 +20,8 @@ const staticRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries = staticRoutes.map((route) => ({
     url: `${siteConfig.url}${route === '/' ? '' : route}`,
-    lastModified: siteLastModified,
     changeFrequency: 'monthly' as const,
     priority: route === '/' ? 1 : 0.8,
-    alternates: {
-      languages: {
-        'en-US': `${siteConfig.url}${route === '/' ? '' : route}`,
-        'x-default': `${siteConfig.url}${route === '/' ? '' : route}`,
-      },
-    },
   }));
 
   const projectEntries = projects.map((project) => ({
@@ -38,12 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(project.updatedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
-    alternates: {
-      languages: {
-        'en-US': `${siteConfig.url}/projects/${project.slug}`,
-        'x-default': `${siteConfig.url}/projects/${project.slug}`,
-      },
-    },
   }));
 
   const writingEntries = writingPosts.map((post) => ({
@@ -51,12 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.updatedAt),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
-    alternates: {
-      languages: {
-        'en-US': `${siteConfig.url}/writing/${post.slug}`,
-        'x-default': `${siteConfig.url}/writing/${post.slug}`,
-      },
-    },
   }));
 
   const existingProjectSlugs = new Set<string>(
@@ -66,15 +45,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((study) => !existingProjectSlugs.has(study.slug))
     .map((study) => ({
       url: `${siteConfig.url}/projects/${study.slug}`,
-      lastModified: siteLastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
-      alternates: {
-        languages: {
-          'en-US': `${siteConfig.url}/projects/${study.slug}`,
-          'x-default': `${siteConfig.url}/projects/${study.slug}`,
-        },
-      },
     }));
 
   return [

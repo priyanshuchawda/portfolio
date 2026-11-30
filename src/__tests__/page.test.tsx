@@ -10,7 +10,7 @@ describe('Home Page', () => {
   test('introduces Priyanshu with the confirmed degree and graduation year', () => {
     render(<Home />);
     expect(
-      screen.getByRole('heading', { name: /I like building software/i }),
+      screen.getByRole('heading', { name: /Priyanshu Chawda/i }),
     ).toBeDefined();
     expect(screen.getByText(/B\.Tech Computer Engineering/i)).toBeDefined();
     expect(screen.getByText(/Expected graduation · 2028/i)).toBeDefined();
@@ -22,17 +22,13 @@ describe('Home Page', () => {
     expect(screen.getByText('Retenqo')).toBeDefined();
     expect(screen.getByText('Google Health MCP')).toBeDefined();
     expect(screen.getByText('CodeAudit')).toBeDefined();
-    expect(
-      screen.getByText(
-        /Sustained 60 FPS and battery efficiency are not established/i,
-      ),
-    ).toBeDefined();
+    expect(screen.getByText(/39\.5 FPS/i)).toBeDefined();
   });
 
   test('provides navigation to work, about and writing', () => {
     render(<Home />);
     expect(
-      screen.getAllByRole('link', { name: /selected work/i }).length,
+      screen.getAllByRole('link', { name: /Explore my work/i }).length,
     ).toBeGreaterThan(0);
     expect(
       screen

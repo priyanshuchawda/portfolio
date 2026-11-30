@@ -13,7 +13,7 @@ import {
   getBreadcrumbStructuredData,
   getFaqStructuredData,
   getProjectStructuredData,
-  getWebPageStructuredData,
+  getStudyStructuredData,
 } from '@/lib/structured-data';
 
 export const dynamicParams = false;
@@ -136,7 +136,7 @@ export default async function ProjectPage({
   if (slug === 'screen-recorder') {
     return (
       <>
-        <StructuredData data={getProjectStructuredData(project)} />
+        <StructuredData data={getStudyStructuredData(study!)} />
         <StructuredData
           data={getBreadcrumbStructuredData([
             { name: 'Home', path: '/' },
@@ -152,13 +152,7 @@ export default async function ProjectPage({
   if (study && slug !== 'screen-recorder') {
     return (
       <>
-        <StructuredData
-          data={getWebPageStructuredData({
-            name: study.name,
-            description: study.summary,
-            path: `/projects/${study.slug}`,
-          })}
-        />
+        <StructuredData data={getStudyStructuredData(study)} />
         <StructuredData
           data={getBreadcrumbStructuredData([
             { name: 'Home', path: '/' },

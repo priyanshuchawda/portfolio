@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ProjectArtwork } from './ProjectArtwork';
+import Image from 'next/image';
+import { RecorderArchitecture } from './RecorderArchitecture';
 
 export function RecorderCaseStudy() {
   return (
@@ -14,13 +15,14 @@ export function RecorderCaseStudy() {
       </nav>
       <header className="case-hero">
         <p className="eyebrow">Native systems · Windows · C++20</p>
-        <h1 className="display">
-          A recorder is a real-time system wearing a simple interface.
-        </h1>
+        <h1 className="display">Screen Recorder</h1>
+        <h2 className="study-title">
+          A Windows recording pipeline with its timing made visible.
+        </h2>
         <p>
-          I built a native Windows screen recorder to understand the path from
-          captured pixels to a playable file—and what happens when capture,
-          encoding and writing do not move at the same pace.
+          I built a native Windows recorder to follow captured pixels through
+          encoding and file writing, and to see how the pipeline behaves when
+          its stages fall out of step.
         </p>
         <Link
           className="project-link"
@@ -33,7 +35,20 @@ export function RecorderCaseStudy() {
       </header>
 
       <div className="case-banner">
-        <ProjectArtwork kind="recorder" />
+        <figure className="case-product-image">
+          <Image
+            src="/images/projects/screen-recorder/app-preview.webp"
+            alt="The Screen Recorder 0.3.9 Windows application showing idle status, capture counters and recording controls. The personal recordings path is omitted."
+            width={1200}
+            height={760}
+            sizes="(max-width: 760px) 100vw, 80vw"
+            priority
+          />
+          <figcaption>
+            Screen Recorder 0.3.9 · genuine release screenshot, cropped to omit
+            a personal file path
+          </figcaption>
+        </figure>
       </div>
 
       <section className="case-grid">
@@ -49,8 +64,9 @@ export function RecorderCaseStudy() {
           </p>
           <p>
             The diagram is a simplified explanation of the repository
-            architecture, not a runtime trace or captured application screen.
+            architecture, not a runtime trace.
           </p>
+          <RecorderArchitecture />
         </div>
       </section>
 

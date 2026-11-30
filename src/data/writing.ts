@@ -1,7 +1,8 @@
 export type WritingSlug =
   | 'what-are-mcp-servers'
   | 'how-llm-orchestration-works'
-  | 'gemini-vs-openai-for-developer-tools';
+  | 'gemini-vs-openai-for-developer-tools'
+  | 'inside-a-recording-pipeline';
 
 export interface WritingSection {
   heading: string;
@@ -299,6 +300,20 @@ export const writingPosts: WritingPost[] = [
         ],
       },
     ],
+  },
+  {
+    slug: 'inside-a-recording-pipeline',
+    title: 'Inside a real-time recording pipeline',
+    summary:
+      'A look at the capture, encoding, audio and writing boundaries in my Windows screen recorder, including what the current measurements do and do not show.',
+    metaTitle: 'Inside a real-time recording pipeline | Priyanshu Chawda',
+    metaDescription:
+      'How my Windows screen recorder separates capture, encoding, audio and file writing, with measurement scope and open validation work.',
+    publishedAt: '2026-11-30',
+    updatedAt: '2026-11-30',
+    readingTime: '5 min read',
+    tags: ['Native Windows', 'C++', 'Media pipelines'],
+    sections: [],
   },
 ];
 

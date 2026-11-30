@@ -19,5 +19,8 @@
       }
     }
   ],
-  "ignorePatterns": []
+  "ignorePatterns": [
+    "docs/portfolio-v2/M4/evidence/reports/*.json",
+    "test-results/**"
+  ]
 }

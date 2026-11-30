@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ThemeSelect } from './ThemeSelect';
 
 export function SiteHeader() {
   return (
@@ -9,8 +10,10 @@ export function SiteHeader() {
         </Link>
         <div className="nav-links">
           <Link href="/projects">Work</Link>
+          <Link href="/lab">Lab</Link>
           <Link href="/writing">Notes</Link>
           <Link href="/about">About</Link>
+          <Link href="/resume">Résumé</Link>
         </div>
         <details className="mobile-menu">
           <summary>
@@ -26,9 +29,7 @@ export function SiteHeader() {
             <Link href="/contact">Contact</Link>
           </div>
         </details>
-        <Link className="nav-contact" href="/contact">
-          Say hello <span aria-hidden="true">↗</span>
-        </Link>
+        <ThemeSelect />
       </nav>
     </header>
   );
