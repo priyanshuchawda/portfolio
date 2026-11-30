@@ -1,0 +1,135 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "bytes": 139555,
+    "title": "Priyanshu Chawda | AI Software Engineer",
+    "canonical": "https://priyanshuworks.tech"
+  },
+  {
+    "path": "/about",
+    "status": 200,
+    "bytes": 55523,
+    "title": "About Priyanshu Chawda",
+    "canonical": "https://priyanshuworks.tech/about"
+  },
+  {
+    "path": "/projects",
+    "status": 200,
+    "bytes": 105203,
+    "title": "Projects by Priyanshu Chawda",
+    "canonical": "https://priyanshuworks.tech/projects"
+  },
+  {
+    "path": "/projects/gemma-control",
+    "status": 200,
+    "bytes": 66704,
+    "title": "GemmaControl | Private WhatsApp AI Agent",
+    "canonical": "https://priyanshuworks.tech/projects/gemma-control"
+  },
+  {
+    "path": "/projects/screen-recorder",
+    "status": 200,
+    "bytes": 67717,
+    "title": "Screen Recorder | Native Windows C++ Capture App",
+    "canonical": "https://priyanshuworks.tech/projects/screen-recorder"
+  },
+  {
+    "path": "/projects/codeaudit",
+    "status": 200,
+    "bytes": 73211,
+    "title": "CodeAudit MCP | AI Code Audit Server",
+    "canonical": "https://priyanshuworks.tech/projects/codeaudit"
+  },
+  {
+    "path": "/projects/workaudit-ai",
+    "status": 200,
+    "bytes": 66911,
+    "title": "WorkAudit AI | Local-First Work Timeline",
+    "canonical": "https://priyanshuworks.tech/projects/workaudit-ai"
+  },
+  {
+    "path": "/projects/youtube-flashcards",
+    "status": 200,
+    "bytes": 59838,
+    "title": "YouTube Flashcards | Priyanshu Chawda",
+    "canonical": "https://priyanshuworks.tech/projects/youtube-flashcards"
+  },
+  {
+    "path": "/projects/ghfind",
+    "status": 200,
+    "bytes": 57265,
+    "title": "ghfind | AI GitHub Search Tool",
+    "canonical": "https://priyanshuworks.tech/projects/ghfind"
+  },
+  {
+    "path": "/projects/browser4all",
+    "status": 200,
+    "bytes": 57134,
+    "title": "Browser4All | AI Secure Browser",
+    "canonical": "https://priyanshuworks.tech/projects/browser4all"
+  },
+  {
+    "path": "/projects/smart-crowd-navigator",
+    "status": 200,
+    "bytes": 57820,
+    "title": "Smart Crowd Navigator | AI Crowd Tool",
+    "canonical": "https://priyanshuworks.tech/projects/smart-crowd-navigator"
+  },
+  {
+    "path": "/services",
+    "status": 200,
+    "bytes": 56504,
+    "title": "AI Engineering Work | Priyanshu Chawda",
+    "canonical": "https://priyanshuworks.tech/services"
+  },
+  {
+    "path": "/writing",
+    "status": 200,
+    "bytes": 41222,
+    "title": "Writing by Priyanshu Chawda",
+    "canonical": "https://priyanshuworks.tech/writing"
+  },
+  {
+    "path": "/writing/what-are-mcp-servers",
+    "status": 200,
+    "bytes": 49544,
+    "title": "What are MCP servers? | Priyanshu Chawda",
+    "canonical": "https://priyanshuworks.tech/writing/what-are-mcp-servers"
+  },
+  {
+    "path": "/writing/how-llm-orchestration-works",
+    "status": 200,
+    "bytes": 49961,
+    "title": "How LLM orchestration works | Priyanshu Chawda",
+    "canonical": "https://priyanshuworks.tech/writing/how-llm-orchestration-works"
+  },
+  {
+    "path": "/writing/gemini-vs-openai-for-developer-tools",
+    "status": 200,
+    "bytes": 50044,
+    "title": "Gemini vs OpenAI for developer tools",
+    "canonical": "https://priyanshuworks.tech/writing/gemini-vs-openai-for-developer-tools"
+  },
+  {
+    "path": "/achievements",
+    "status": 200,
+    "bytes": 41398,
+    "title": "Achievements | Priyanshu Chawda",
+    "canonical": "https://priyanshuworks.tech/achievements"
+  },
+  {
+    "path": "/contact",
+    "status": 200,
+    "bytes": 32339,
+    "title": "Contact Priyanshu Chawda",
+    "canonical": "https://priyanshuworks.tech/contact"
+  },
+  {
+    "path": "/missing",
+    "status": 404,
+    "bytes": 0,
+    "title": "",
+    "canonical": ""
+  }
+]

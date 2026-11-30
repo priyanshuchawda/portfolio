@@ -1,0 +1,37 @@
+User-Agent: Googlebot
+User-Agent: Google-Extended
+User-Agent: Bingbot
+User-Agent: Applebot
+User-Agent: OAI-SearchBot
+User-Agent: GPTBot
+User-Agent: ChatGPT-User
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Claude-SearchBot
+User-Agent: ClaudeBot
+User-Agent: Claude-User
+User-Agent: anthropic-ai
+User-Agent: DuckAssistBot
+User-Agent: MistralAI-User
+User-Agent: Meta-ExternalFetcher
+User-Agent: archive.org_bot
+Allow: /
+Disallow: /cdn-cgi/
+
+User-Agent: CCBot
+User-Agent: Google-CloudVertexBot
+User-Agent: Bytespider
+User-Agent: TikTok Spider
+User-Agent: FacebookBot
+User-Agent: Meta-ExternalAgent
+User-Agent: Amazonbot
+User-Agent: PetalBot
+User-Agent: Cloudflare Crawler
+Disallow: /
+
+User-Agent: *
+Allow: /
+Disallow: /cdn-cgi/
+
+Host: https://priyanshuworks.tech
+Sitemap: https://priyanshuworks.tech/sitemap.xml

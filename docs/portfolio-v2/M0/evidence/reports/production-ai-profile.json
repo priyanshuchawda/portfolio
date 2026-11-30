@@ -1,0 +1,190 @@
+{
+  "name": "Priyanshu Chawda",
+  "url": "https://priyanshuworks.tech",
+  "image": "https://avatars.githubusercontent.com/u/86182776?v=4",
+  "description": "AI-focused software engineer from Pune, India building AI agents, MCP tools, local-first systems, native apps, typed APIs, evals, and production-grade AI web products.",
+  "location": "Pune, India",
+  "role": "AI-focused Software Engineer",
+  "topics": [
+    "AI engineering",
+    "MCP tool development",
+    "LLM workflow engineering",
+    "typed APIs",
+    "AI evals",
+    "AI code audits",
+    "code quality review",
+    "local-first AI applications",
+    "on-device AI agents",
+    "native apps",
+    "Windows desktop tools",
+    "privacy-aware AI reporting",
+    "Gemini AI",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "developer tools"
+  ],
+  "services": [
+    "MCP Tool Development",
+    "LLM Workflow Engineering",
+    "Full-Stack AI Applications"
+  ],
+  "keyPages": [
+    "https://priyanshuworks.tech/",
+    "https://priyanshuworks.tech/about",
+    "https://priyanshuworks.tech/projects",
+    "https://priyanshuworks.tech/projects/gemma-control",
+    "https://priyanshuworks.tech/projects/screen-recorder",
+    "https://priyanshuworks.tech/projects/codeaudit",
+    "https://priyanshuworks.tech/projects/workaudit-ai",
+    "https://priyanshuworks.tech/projects/youtube-flashcards",
+    "https://priyanshuworks.tech/projects/ghfind",
+    "https://priyanshuworks.tech/projects/browser4all",
+    "https://priyanshuworks.tech/projects/smart-crowd-navigator",
+    "https://priyanshuworks.tech/services",
+    "https://priyanshuworks.tech/writing",
+    "https://priyanshuworks.tech/achievements",
+    "https://priyanshuworks.tech/contact",
+    "https://priyanshuworks.tech/llms.txt",
+    "https://priyanshuworks.tech/ai-profile.json"
+  ],
+  "projects": [
+    {
+      "name": "GemmaControl",
+      "url": "https://priyanshuworks.tech/projects/gemma-control",
+      "github": "https://github.com/priyanshuchawda/gemma_control",
+      "summary": "Native Android AI agent that turns WhatsApp notifications into a local actionable inbox with offline FunctionGemma tool-call suggestions.",
+      "keywords": [
+        "GemmaControl",
+        "gemma_control",
+        "WhatsApp AI agent",
+        "on-device AI",
+        "FunctionGemma 270M",
+        "LiteRT-LM",
+        "Android notification listener",
+        "AES-GCM encrypted storage"
+      ]
+    },
+    {
+      "name": "Screen Recorder",
+      "url": "https://priyanshuworks.tech/projects/screen-recorder",
+      "github": "https://github.com/priyanshuchawda/screen-recorder",
+      "demo": "https://screen-recorder-windows.netlify.app",
+      "summary": "Stable C++20 Windows screen recorder with WGC capture, D3D11, hardware-first H.264, WASAPI audio, camera overlay, HQ mode, and diagnostics.",
+      "keywords": [
+        "Screen Recorder",
+        "screen-recorder",
+        "native Windows recorder",
+        "C++20 screen capture",
+        "Windows Graphics Capture",
+        "D3D11 recorder",
+        "Media Foundation H.264",
+        "WASAPI audio capture",
+        "Intel Quick Sync"
+      ]
+    },
+    {
+      "name": "CodeAudit MCP",
+      "url": "https://priyanshuworks.tech/projects/codeaudit",
+      "github": "https://github.com/priyanshuchawda/codeaudit",
+      "npm": "https://www.npmjs.com/package/@priyanshuchawda/codeaudit",
+      "skills": "https://skills.sh/priyanshuchawda/codeaudit",
+      "package": "@priyanshuchawda/codeaudit",
+      "skill": "codeaudit",
+      "version": "0.1.5",
+      "install": "npx -y @priyanshuchawda/codeaudit",
+      "skillInstall": "npx skills add priyanshuchawda/codeaudit --skill codeaudit",
+      "summary": "Read-only MCP server and skill for AI code audits and repository reviews.",
+      "keywords": [
+        "CodeAudit MCP",
+        "codeaudit",
+        "@priyanshuchawda/codeaudit",
+        "Model Context Protocol server",
+        "AI code audit",
+        "improve code quality",
+        "AI code review",
+        "MCP repository audit",
+        "npm MCP server",
+        "skills CLI codeaudit",
+        "agent workflow routing",
+        "documentation evidence audit"
+      ]
+    },
+    {
+      "name": "WorkAudit AI",
+      "url": "https://priyanshuworks.tech/projects/workaudit-ai",
+      "github": "https://github.com/priyanshuchawda/workaudit-ai",
+      "summary": "Privacy-first Windows work recorder for local evidence timelines and cited AI reports.",
+      "keywords": [
+        "WorkAudit AI",
+        "workaudit-ai",
+        "WorkTrace AI",
+        "local-first desktop recorder",
+        "evidence-backed session timeline",
+        "AI report with citations",
+        "Tauri FastAPI app",
+        "privacy redaction pipeline"
+      ]
+    },
+    {
+      "name": "YouTube Flashcards",
+      "url": "https://priyanshuworks.tech/projects/youtube-flashcards",
+      "github": "https://github.com/priyanshuchawda/youtube-flashcards",
+      "demo": "https://youtube-flashcards-alpha.vercel.app",
+      "summary": "Turns YouTube lectures into interactive flashcards for faster review.",
+      "keywords": [
+        "Gemini AI study tool",
+        "YouTube flashcards",
+        "AI flashcard generator",
+        "transcript-to-flashcards"
+      ]
+    },
+    {
+      "name": "ghfind",
+      "url": "https://priyanshuworks.tech/projects/ghfind",
+      "github": "https://github.com/priyanshuchawda/ghfind",
+      "summary": "AI-powered search for relevant GitHub issues and PRs using natural language.",
+      "keywords": [
+        "AI GitHub search",
+        "GitHub issue search",
+        "PR search",
+        "developer search"
+      ]
+    },
+    {
+      "name": "Browser4All",
+      "url": "https://priyanshuworks.tech/projects/browser4all",
+      "github": "https://github.com/priyanshuchawda/browser4all",
+      "summary": "AI secure browser concept with real-time phishing and malware analysis.",
+      "keywords": [
+        "AI secure browser",
+        "phishing analysis",
+        "malware analysis",
+        "Gemini security tool"
+      ]
+    },
+    {
+      "name": "Smart Crowd Navigator",
+      "url": "https://priyanshuworks.tech/projects/smart-crowd-navigator",
+      "github": "https://github.com/priyanshuchawda/smart-crowd-navigator",
+      "summary": "AI crowd navigation system for safer exits and better flow during events.",
+      "keywords": [
+        "AI crowd navigation",
+        "event safety",
+        "crowd flow optimization",
+        "route simulation"
+      ]
+    }
+  ],
+  "sameAs": [
+    "https://github.com/priyanshuchawda",
+    "https://www.linkedin.com/in/priyanshuchawda",
+    "https://x.com/priyanshuchawda"
+  ],
+  "contact": {
+    "email": "hellopriyanshu4@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/priyanshuchawda",
+    "github": "https://github.com/priyanshuchawda"
+  },
+  "lastUpdated": "2026-06-02"
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "name": "portfolio",
+    "version": "0.1.0",
+    "path": "C:\\Users\\Admin\\Desktop\\portfolio",
+    "private": true,
+    "dependencies": {
+      "cmdk": {
+        "from": "cmdk",
+        "version": "1.1.1",
+        "resolved": "https://registry.npmjs.org/cmdk/-/cmdk-1.1.1.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\cmdk@1.1.1_@types+react-dom_fd50bb7f76c3230596bcfc10846af96f\\node_modules\\cmdk"
+      },
+      "framer-motion": {
+        "from": "framer-motion",
+        "version": "12.38.0",
+        "resolved": "https://registry.npmjs.org/framer-motion/-/framer-motion-12.38.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\framer-motion@12.38.0_react_77d9a97a5cae7423265def0cf5ee21c1\\node_modules\\framer-motion"
+      },
+      "lucide-react": {
+        "from": "lucide-react",
+        "version": "1.84.0",
+        "resolved": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.84.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\lucide-react@1.84.0_@types+react@19.3.3_react@19.3.1\\node_modules\\lucide-react"
+      },
+      "next": {
+        "from": "next",
+        "version": "16.4.6",
+        "resolved": "https://registry.npmjs.org/next/-/next-16.4.6.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\next@16.4.6_@babel+core@7.2_0682a56dec2eb7246eca5b61571f90e5\\node_modules\\next"
+      },
+      "react": {
+        "from": "react",
+        "version": "19.3.1",
+        "resolved": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\react@19.3.1\\node_modules\\react"
+      },
+      "react-dom": {
+        "from": "react-dom",
+        "version": "19.3.1",
+        "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\react-dom@19.3.1_react@19.3.1\\node_modules\\react-dom"
+      }
+    },
+    "devDependencies": {
+      "@axe-core/playwright": {
+        "from": "@axe-core/playwright",
+        "version": "4.14.1",
+        "resolved": "https://registry.npmjs.org/@axe-core/playwright/-/playwright-4.14.1.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@axe-core+playwright@4.14.1_playwright-core@1.65.1\\node_modules\\@axe-core\\playwright"
+      },
+      "@playwright/test": {
+        "from": "@playwright/test",
+        "version": "1.65.1",
+        "resolved": "https://registry.npmjs.org/@playwright/test/-/test-1.65.1.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@playwright+test@1.65.1\\node_modules\\@playwright\\test"
+      },
+      "@tailwindcss/postcss": {
+        "from": "@tailwindcss/postcss",
+        "version": "4.3.5",
+        "resolved": "https://registry.npmjs.org/@tailwindcss/postcss/-/postcss-4.3.5.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@tailwindcss+postcss@4.3.5\\node_modules\\@tailwindcss\\postcss"
+      },
+      "@testing-library/dom": {
+        "from": "@testing-library/dom",
+        "version": "10.4.2",
+        "resolved": "https://registry.npmjs.org/@testing-library/dom/-/dom-10.4.2.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@testing-library+dom@10.4.2\\node_modules\\@testing-library\\dom"
+      },
+      "@testing-library/jest-dom": {
+        "from": "@testing-library/jest-dom",
+        "version": "8.0.0",
+        "resolved": "https://registry.npmjs.org/@testing-library/jest-dom/-/jest-dom-8.0.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@testing-library+jest-dom@8_9874eba1293d08ac927185b619587bc6\\node_modules\\@testing-library\\jest-dom"
+      },
+      "@testing-library/react": {
+        "from": "@testing-library/react",
+        "version": "16.3.3",
+        "resolved": "https://registry.npmjs.org/@testing-library/react/-/react-16.3.3.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@testing-library+react@16.3_79fcbc0ad5ea14a16d251a9f53adcd38\\node_modules\\@testing-library\\react"
+      },
+      "@testing-library/user-event": {
+        "from": "@testing-library/user-event",
+        "version": "14.6.13",
+        "resolved": "https://registry.npmjs.org/@testing-library/user-event/-/user-event-14.6.13.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@testing-library+user-event_4dbe66076befcd2ae74c4f49a0245584\\node_modules\\@testing-library\\user-event"
+      },
+      "@types/node": {
+        "from": "@types/node",
+        "version": "26.6.11",
+        "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@types+node@26.6.11\\node_modules\\@types\\node"
+      },
+      "@types/react": {
+        "from": "@types/react",
+        "version": "19.3.3",
+        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@types+react@19.3.3\\node_modules\\@types\\react"
+      },
+      "@types/react-dom": {
+        "from": "@types/react-dom",
+        "version": "19.3.0",
+        "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@types+react-dom@19.3.0_@types+react@19.3.3\\node_modules\\@types\\react-dom"
+      },
+      "@vitejs/plugin-react": {
+        "from": "@vitejs/plugin-react",
+        "version": "6.3.0",
+        "resolved": "https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-6.3.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@vitejs+plugin-react@6.3.0__1a91d704683c1d6d33b6e8b963a960ab\\node_modules\\@vitejs\\plugin-react"
+      },
+      "@vitest/coverage-v8": {
+        "from": "@vitest/coverage-v8",
+        "version": "5.1.2",
+        "resolved": "https://registry.npmjs.org/@vitest/coverage-v8/-/coverage-v8-5.1.2.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\@vitest+coverage-v8@5.1.2_vitest@5.1.2\\node_modules\\@vitest\\coverage-v8"
+      },
+      "eslint": {
+        "from": "eslint",
+        "version": "9.39.5",
+        "resolved": "https://registry.npmjs.org/eslint/-/eslint-9.39.5.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\eslint@9.39.5_jiti@2.7.0_supports-color@7.2.0\\node_modules\\eslint"
+      },
+      "eslint-config-next": {
+        "from": "eslint-config-next",
+        "version": "16.4.6",
+        "resolved": "https://registry.npmjs.org/eslint-config-next/-/eslint-config-next-16.4.6.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\eslint-config-next@16.4.6_@_74b4e70023849de61f8891746daec346\\node_modules\\eslint-config-next"
+      },
+      "eslint-config-prettier": {
+        "from": "eslint-config-prettier",
+        "version": "10.1.9",
+        "resolved": "https://registry.npmjs.org/eslint-config-prettier/-/eslint-config-prettier-10.1.9.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\eslint-config-prettier@10.1_a214b020ce2f827a7b5265d1d661963b\\node_modules\\eslint-config-prettier"
+      },
+      "husky": {
+        "from": "husky",
+        "version": "9.1.7",
+        "resolved": "https://registry.npmjs.org/husky/-/husky-9.1.7.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\husky@9.1.7\\node_modules\\husky"
+      },
+      "jsdom": {
+        "from": "jsdom",
+        "version": "31.0.1",
+        "resolved": "https://registry.npmjs.org/jsdom/-/jsdom-31.0.1.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\jsdom@31.0.1\\node_modules\\jsdom"
+      },
+      "knip": {
+        "from": "knip",
+        "version": "6.49.0",
+        "resolved": "https://registry.npmjs.org/knip/-/knip-6.49.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\knip@6.49.0\\node_modules\\knip"
+      },
+      "lighthouse": {
+        "from": "lighthouse",
+        "version": "13.6.0",
+        "resolved": "https://registry.npmjs.org/lighthouse/-/lighthouse-13.6.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\lighthouse@13.6.0_supports-color@7.2.0\\node_modules\\lighthouse"
+      },
+      "lint-staged": {
+        "from": "lint-staged",
+        "version": "16.4.0",
+        "resolved": "https://registry.npmjs.org/lint-staged/-/lint-staged-16.4.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\lint-staged@16.4.0\\node_modules\\lint-staged"
+      },
+      "prettier": {
+        "from": "prettier",
+        "version": "3.10.1",
+        "resolved": "https://registry.npmjs.org/prettier/-/prettier-3.10.1.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\prettier@3.10.1\\node_modules\\prettier"
+      },
+      "prettier-plugin-tailwindcss": {
+        "from": "prettier-plugin-tailwindcss",
+        "version": "0.8.1",
+        "resolved": "https://registry.npmjs.org/prettier-plugin-tailwindcss/-/prettier-plugin-tailwindcss-0.8.1.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\prettier-plugin-tailwindcss@0.8.1_prettier@3.10.1\\node_modules\\prettier-plugin-tailwindcss"
+      },
+      "schema-dts": {
+        "from": "schema-dts",
+        "version": "2.1.0",
+        "resolved": "https://registry.npmjs.org/schema-dts/-/schema-dts-2.1.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\schema-dts@2.1.0\\node_modules\\schema-dts"
+      },
+      "tailwindcss": {
+        "from": "tailwindcss",
+        "version": "4.3.5",
+        "resolved": "https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.3.5.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\tailwindcss@4.3.5\\node_modules\\tailwindcss"
+      },
+      "typescript": {
+        "from": "typescript",
+        "version": "6.0.3",
+        "resolved": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\typescript@6.0.3\\node_modules\\typescript"
+      },
+      "vite": {
+        "from": "vite",
+        "version": "8.4.0",
+        "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.0.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\vite@8.4.0_@types+node@26.6.11_jiti@2.7.0_yaml@2.9.1\\node_modules\\vite"
+      },
+      "vitest": {
+        "from": "vitest",
+        "version": "5.1.2",
+        "resolved": "https://registry.npmjs.org/vitest/-/vitest-5.1.2.tgz",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\vitest@5.1.2_@opentelemetry_be387b28c5a5ac16e69bacd1fa92e5a8\\node_modules\\vitest"
+      }
+    },
+    "unsavedDependencies": {
+      "clsx": {
+        "from": "clsx",
+        "version": "link:node_modules/.pnpm/clsx@2.1.1/node_modules/clsx",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\clsx@2.1.1\\node_modules\\clsx"
+      },
+      "eslint-plugin-import": {
+        "from": "eslint-plugin-import",
+        "version": "link:node_modules/.pnpm/eslint-plugin-import@2.32.0_8cfedc8aa2a8650135b1065c6806d299/node_modules/eslint-plugin-import",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\eslint-plugin-import@2.32.0_8cfedc8aa2a8650135b1065c6806d299\\node_modules\\eslint-plugin-import"
+      },
+      "tailwind-merge": {
+        "from": "tailwind-merge",
+        "version": "link:node_modules/.pnpm/tailwind-merge@3.7.1/node_modules/tailwind-merge",
+        "path": "C:\\Users\\Admin\\Desktop\\portfolio\\node_modules\\.pnpm\\tailwind-merge@3.7.1\\node_modules\\tailwind-merge"
+      }
+    }
+  }
+]

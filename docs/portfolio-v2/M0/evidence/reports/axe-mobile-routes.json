@@ -1,0 +1,112 @@
+[
+  {
+    "route": "/",
+    "violations": [],
+    "passes": 24,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 8
+      }
+    ]
+  },
+  {
+    "route": "/about",
+    "violations": [
+      {
+        "id": "link-in-text-block",
+        "impact": "serious",
+        "description": "Links must be distinguishable without relying on color",
+        "nodes": [
+          {
+            "target": [
+              ".hover\\:text-accent.text-foreground[href$=\"projects\"]"
+            ],
+            "summary": "Fix any of the following:\n  The link has insufficient color contrast of 2.15:1 with the surrounding text. (Minimum contrast is 3:1, link text: #ededed, surrounding text: #a3a3a3)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+          },
+          {
+            "target": [
+              ".hover\\:text-accent.text-foreground[href$=\"achievements\"]"
+            ],
+            "summary": "Fix any of the following:\n  The link has insufficient color contrast of 2.15:1 with the surrounding text. (Minimum contrast is 3:1, link text: #ededed, surrounding text: #a3a3a3)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+          }
+        ]
+      }
+    ],
+    "passes": 26,
+    "incomplete": []
+  },
+  {
+    "route": "/projects",
+    "violations": [],
+    "passes": 23,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 8
+      }
+    ]
+  },
+  {
+    "route": "/projects/gemma-control",
+    "violations": [],
+    "passes": 26,
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 1
+      }
+    ]
+  },
+  {
+    "route": "/writing/what-are-mcp-servers",
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "description": "Scrollable region must have keyboard access",
+        "nodes": [
+          {
+            "target": ["pre"],
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          }
+        ]
+      }
+    ],
+    "passes": 23,
+    "incomplete": []
+  },
+  {
+    "route": "/services",
+    "violations": [],
+    "passes": 26,
+    "incomplete": []
+  },
+  {
+    "route": "/achievements",
+    "violations": [
+      {
+        "id": "link-in-text-block",
+        "impact": "serious",
+        "description": "Links must be distinguishable without relying on color",
+        "nodes": [
+          {
+            "target": [".hover\\:text-accent"],
+            "summary": "Fix any of the following:\n  The link has insufficient color contrast of 2.15:1 with the surrounding text. (Minimum contrast is 3:1, link text: #ededed, surrounding text: #a3a3a3)\n  The link has no styling (such as underline) to distinguish it from the surrounding text"
+          }
+        ]
+      }
+    ],
+    "passes": 21,
+    "incomplete": []
+  },
+  {
+    "route": "/contact",
+    "violations": [],
+    "passes": 21,
+    "incomplete": []
+  }
+]

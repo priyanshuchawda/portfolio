@@ -1,0 +1,526 @@
+{
+  "numTotalTestSuites": 10,
+  "numPassedTestSuites": 10,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 45,
+  "numPassedTests": 45,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796044943090,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Content data integrity"],
+          "fullName": "Content data integrity project slugs are unique and required fields exist",
+          "status": "passed",
+          "title": "project slugs are unique and required fields exist",
+          "duration": 9.80029999999988,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Content data integrity"],
+          "fullName": "Content data integrity featured projects exist",
+          "status": "passed",
+          "title": "featured projects exist",
+          "duration": 0.7109000000000378,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Content data integrity"],
+          "fullName": "Content data integrity CodeAudit MCP project is listed with repository, npm, and skill install links",
+          "status": "passed",
+          "title": "CodeAudit MCP project is listed with repository, npm, and skill install links",
+          "duration": 0.7399000000004889,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Content data integrity"],
+          "fullName": "Content data integrity service entries are unique and useful",
+          "status": "passed",
+          "title": "service entries are unique and useful",
+          "duration": 1.2238999999999578,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Content data integrity"],
+          "fullName": "Content data integrity navigation routes are unique and valid",
+          "status": "passed",
+          "title": "navigation routes are unique and valid",
+          "duration": 1.0101000000004206,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Content data integrity"],
+          "fullName": "Content data integrity page metadata entries include titles, descriptions, and canonical paths",
+          "status": "passed",
+          "title": "page metadata entries include titles, descriptions, and canonical paths",
+          "duration": 1.3576999999995678,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Content data integrity"],
+          "fullName": "Content data integrity project structured data includes required fields",
+          "status": "passed",
+          "title": "project structured data includes required fields",
+          "duration": 6.058700000000499,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1796044949712,
+      "endTime": 1796044949734.0586,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/data.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["SiteHeader"],
+          "fullName": "SiteHeader opens mobile navigation and exposes all main routes",
+          "status": "passed",
+          "title": "opens mobile navigation and exposes all main routes",
+          "duration": 675.3703999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SiteHeader"],
+          "fullName": "SiteHeader closes mobile navigation after selecting a route",
+          "status": "passed",
+          "title": "closes mobile navigation after selecting a route",
+          "duration": 124.54800000000068,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1796044951188,
+      "endTime": 1796044951987.548,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/header.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Home Page"],
+          "fullName": "Home Page renders hero section with correct heading",
+          "status": "passed",
+          "title": "renders hero section with correct heading",
+          "duration": 349.02789999999914,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Home Page"],
+          "fullName": "Home Page renders all project cards",
+          "status": "passed",
+          "title": "renders all project cards",
+          "duration": 191.20960000000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Home Page"],
+          "fullName": "Home Page renders capabilities section",
+          "status": "passed",
+          "title": "renders capabilities section",
+          "duration": 125.17419999999947,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Home Page"],
+          "fullName": "Home Page renders AI-search-friendly FAQ answers",
+          "status": "passed",
+          "title": "renders AI-search-friendly FAQ answers",
+          "duration": 103.33349999999882,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Home Page"],
+          "fullName": "Home Page renders statistics section",
+          "status": "passed",
+          "title": "renders statistics section",
+          "duration": 88.47969999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Home Page"],
+          "fullName": "Home Page all external links have rel=\"noopener noreferrer\"",
+          "status": "passed",
+          "title": "all external links have rel=\"noopener noreferrer\"",
+          "duration": 630.2576000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Home Page"],
+          "fullName": "Home Page all external links have proper aria-labels",
+          "status": "passed",
+          "title": "all external links have proper aria-labels",
+          "duration": 305.45380000000114,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Home Page"],
+          "fullName": "Home Page renders contact section with CTA",
+          "status": "passed",
+          "title": "renders contact section with CTA",
+          "duration": 82.6151000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Home Page"],
+          "fullName": "Home Page renders project-specific freshness dates on project pages",
+          "status": "passed",
+          "title": "renders project-specific freshness dates on project pages",
+          "duration": 18.548000000000684,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1796044951435,
+      "endTime": 1796044953329.548,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/page.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Repository quality tooling"],
+          "fullName": "Repository quality tooling keeps DeepSource configured for the TypeScript app stack",
+          "status": "passed",
+          "title": "keeps DeepSource configured for the TypeScript app stack",
+          "duration": 8.343800000000556,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1796044949450,
+      "endTime": 1796044949458.3438,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/quality.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract keeps page and project titles short and unique for Bing",
+          "status": "passed",
+          "title": "keeps page and project titles short and unique for Bing",
+          "duration": 9.299700000000485,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract keeps rendered meta descriptions useful, unique, and in Bing range",
+          "status": "passed",
+          "title": "keeps rendered meta descriptions useful, unique, and in Bing range",
+          "duration": 4.950400000000627,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract keeps project descriptions used by schema in Bing range",
+          "status": "passed",
+          "title": "keeps project descriptions used by schema in Bing range",
+          "duration": 2.1121000000002823,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract uses absolute page metadata titles instead of the root title template",
+          "status": "passed",
+          "title": "uses absolute page metadata titles instead of the root title template",
+          "duration": 3.9422999999997046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract uses the canonical entity name in Open Graph site metadata",
+          "status": "passed",
+          "title": "uses the canonical entity name in Open Graph site metadata",
+          "duration": 1.0801999999994223,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract uses one canonical origin in sitemap and robots",
+          "status": "passed",
+          "title": "uses one canonical origin in sitemap and robots",
+          "duration": 12.25460000000021,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract keeps search and AI citation bots crawlable while blocking bulk scrapers",
+          "status": "passed",
+          "title": "keeps search and AI citation bots crawlable while blocking bulk scrapers",
+          "duration": 3.7003999999997177,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract serializes structured data safely with canonical sameAs links",
+          "status": "passed",
+          "title": "serializes structured data safely with canonical sameAs links",
+          "duration": 1.7839999999996508,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract does not ship a root loading shell that hides prerendered page content",
+          "status": "passed",
+          "title": "does not ship a root loading shell that hides prerendered page content",
+          "duration": 1.270900000000438,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract keeps WebSite schema site-name signals complete",
+          "status": "passed",
+          "title": "keeps WebSite schema site-name signals complete",
+          "duration": 1.7508000000007087,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract keeps person schema fields populated",
+          "status": "passed",
+          "title": "keeps person schema fields populated",
+          "duration": 1.3667999999997846,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract generates a browser manifest for Search Console-friendly inspection",
+          "status": "passed",
+          "title": "generates a browser manifest for Search Console-friendly inspection",
+          "duration": 0.8515999999999622,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract sitemap includes key routes",
+          "status": "passed",
+          "title": "sitemap includes key routes",
+          "duration": 4.140700000000834,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract sitemap uses stable content dates for freshness signals",
+          "status": "passed",
+          "title": "sitemap uses stable content dates for freshness signals",
+          "duration": 1.072400000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract generates FAQ, project list, and service catalog schema",
+          "status": "passed",
+          "title": "generates FAQ, project list, and service catalog schema",
+          "duration": 1.5743000000002212,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract generates project FAQ answers without grammar or casing defects",
+          "status": "passed",
+          "title": "generates project FAQ answers without grammar or casing defects",
+          "duration": 5.183899999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract CodeAudit MCP page metadata targets code audit, MCP, npm, and skills discovery",
+          "status": "passed",
+          "title": "CodeAudit MCP page metadata targets code audit, MCP, npm, and skills discovery",
+          "duration": 2.3134999999992942,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract every project page has canonical metadata, social image, and keyword coverage",
+          "status": "passed",
+          "title": "every project page has canonical metadata, social image, and keyword coverage",
+          "duration": 8.808600000000297,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract writing page metadata uses route-specific generated images",
+          "status": "passed",
+          "title": "writing page metadata uses route-specific generated images",
+          "duration": 1.443899999999303,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract generated social image routes are bounded to known slugs",
+          "status": "passed",
+          "title": "generated social image routes are bounded to known slugs",
+          "duration": 2.891200000000026,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract CodeAudit MCP structured data includes package, source, and skill install facts",
+          "status": "passed",
+          "title": "CodeAudit MCP structured data includes package, source, and skill install facts",
+          "duration": 2.277799999999843,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract every project structured data exposes canonical source and freshness facts",
+          "status": "passed",
+          "title": "every project structured data exposes canonical source and freshness facts",
+          "duration": 7.0875999999998385,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract AI-readable discovery files mention CodeAudit MCP, npm, skills, and code quality evidence",
+          "status": "passed",
+          "title": "AI-readable discovery files mention CodeAudit MCP, npm, skills, and code quality evidence",
+          "duration": 2.2917999999999665,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract AI-readable discovery files include every current project page",
+          "status": "passed",
+          "title": "AI-readable discovery files include every current project page",
+          "duration": 6.195999999999913,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract legacy RepoSentinel project URL redirects to the CodeAudit project URL",
+          "status": "passed",
+          "title": "legacy RepoSentinel project URL redirects to the CodeAudit project URL",
+          "duration": 0.8455999999996493,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SEO indexing contract"],
+          "fullName": "SEO indexing contract redirects duplicate hosts and legacy project slugs to canonical project URLs",
+          "status": "passed",
+          "title": "redirects duplicate hosts and legacy project slugs to canonical project URLs",
+          "duration": 4.330600000000231,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1796044950796,
+      "endTime": 1796044950892.3306,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/Admin/Desktop/portfolio/src/__tests__/seo.test.ts"
+    }
+  ]
+}

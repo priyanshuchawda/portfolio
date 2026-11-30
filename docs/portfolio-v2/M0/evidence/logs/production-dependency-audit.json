@@ -1,0 +1,426 @@
+[
+  {
+    "name": "next",
+    "severity": "critical",
+    "title": "Next.js: Remote Code Execution in next/og ImageResponse",
+    "range": ">=16.2.0 <16.3.6",
+    "patched": ">=16.3.6",
+    "url": "https://github.com/advisories/GHSA-vcvr-r3jv-pc5j"
+  },
+  {
+    "name": "next",
+    "severity": "critical",
+    "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used",
+    "range": ">=16.0.0 <16.3.3",
+    "patched": ">=16.3.3",
+    "url": "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4"
+  },
+  {
+    "name": "next",
+    "severity": "critical",
+    "title": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
+    "range": ">=16.0.0 <16.3.3",
+    "patched": ">=16.3.3",
+    "url": "https://github.com/advisories/GHSA-p293-qw3h-jr36"
+  },
+  {
+    "name": "next",
+    "severity": "critical",
+    "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+    "range": ">=16.0.0 <=16.4.0",
+    "patched": ">=16.4.1",
+    "url": "https://github.com/advisories/GHSA-2464-fhr4-w9xw"
+  },
+  {
+    "name": "next",
+    "severity": "critical",
+    "title": "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays",
+    "range": ">=16.0.0 <=16.4.0",
+    "patched": ">=16.4.1",
+    "url": "https://github.com/advisories/GHSA-673q-mjm6-r5xr"
+  },
+  {
+    "name": "browserslist",
+    "severity": "high",
+    "title": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)",
+    "range": "<=4.28.6",
+    "patched": ">=4.28.7",
+    "url": "https://github.com/advisories/GHSA-73wf-gq98-2v4g"
+  },
+  {
+    "name": "browserslist",
+    "severity": "high",
+    "title": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM",
+    "range": "<=4.28.6",
+    "patched": ">=4.28.7",
+    "url": "https://github.com/advisories/GHSA-c83g-rgw3-j3cx"
+  },
+  {
+    "name": "nanoid",
+    "severity": "high",
+    "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+    "range": "<3.3.16",
+    "patched": ">=3.3.16",
+    "url": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv"
+  },
+  {
+    "name": "nanoid",
+    "severity": "high",
+    "title": "nanoid: Integer Overflow or Wraparound",
+    "range": "<3.3.12",
+    "patched": ">=3.3.12",
+    "url": "https://github.com/advisories/GHSA-xwg4-73v4-xw9w"
+  },
+  {
+    "name": "nanoid",
+    "severity": "high",
+    "title": "nanoid: custom generators can loop indefinitely when size is zero",
+    "range": "<3.3.18",
+    "patched": ">=3.3.18",
+    "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js has Server-Side Request Forgery in Image Optimization",
+    "range": ">=16.0.0 <16.3.8",
+    "patched": ">=16.3.8",
+    "url": "https://github.com/advisories/GHSA-cjq9-62q9-8jv4"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname",
+    "range": ">=16.0.0 <16.2.11",
+    "patched": ">=16.2.11",
+    "url": "https://github.com/advisories/GHSA-p9j2-gv94-2wf4"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js: Server-Side Request Forgery in Server Actions on custom servers",
+    "range": ">=16.0.0 <16.2.11",
+    "patched": ">=16.2.11",
+    "url": "https://github.com/advisories/GHSA-89xv-2m56-2m9x"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js: Denial of Service in App Router using Server Actions",
+    "range": ">=16.0.0 <16.2.11",
+    "patched": ">=16.2.11",
+    "url": "https://github.com/advisories/GHSA-m99w-x7hq-7vfj"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js: Middleware / Proxy bypass in App Router applications using Turbopack and single locale",
+    "range": ">=16.0.0 <16.2.11",
+    "patched": ">=16.2.11",
+    "url": "https://github.com/advisories/GHSA-6gpp-xcg3-4w24"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js: Denial of Service in App Router using Server Actions",
+    "range": ">=16.0.0 <=16.4.0",
+    "patched": ">=16.4.1",
+    "url": "https://github.com/advisories/GHSA-p3m5-59mp-jv5r"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-36qx-fr4f-26g5"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-267c-6grr-h53f"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up",
+    "range": ">=16.0.0 <16.2.6",
+    "patched": ">=16.2.6",
+    "url": "https://github.com/advisories/GHSA-26hh-7cqf-hhc6"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js has a Middleware / Proxy bypass through dynamic route parameter injection",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-492v-c6pp-mqqv"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-c4j6-fc7j-m34r"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js Vulnerable to Denial of Service with Server Components",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-8h8q-6873-q5fj"
+  },
+  {
+    "name": "next",
+    "severity": "high",
+    "title": "Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-mg66-mrh9-m8jx"
+  },
+  {
+    "name": "postcss",
+    "severity": "high",
+    "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+    "range": "<=8.5.11",
+    "patched": ">=8.5.12",
+    "url": "https://github.com/advisories/GHSA-6g55-p6wh-862q"
+  },
+  {
+    "name": "postcss",
+    "severity": "high",
+    "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+    "range": "<=8.5.17",
+    "patched": ">=8.5.18",
+    "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+  },
+  {
+    "name": "sharp",
+    "severity": "high",
+    "title": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
+    "range": "<0.35.5",
+    "patched": ">=0.35.5",
+    "url": "https://github.com/advisories/GHSA-wq5f-xc86-pv6w"
+  },
+  {
+    "name": "sharp",
+    "severity": "high",
+    "title": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
+    "range": "<0.35.4",
+    "patched": ">=0.35.4",
+    "url": "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c"
+  },
+  {
+    "name": "sharp",
+    "severity": "high",
+    "title": "sharp inherited vulnerabilities in libvips: CVE-2026-33327, CVE-2026-33328, CVE-2026-35590, CVE-2026-35591",
+    "range": "<0.35.0",
+    "patched": ">=0.35.0",
+    "url": "https://github.com/advisories/GHSA-f88m-g3jw-g9cj"
+  },
+  {
+    "name": "source-map-js",
+    "severity": "high",
+    "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+    "range": ">=1.0.0 <1.2.2",
+    "patched": ">=1.2.2",
+    "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q"
+  },
+  {
+    "name": "@babel/core",
+    "severity": "low",
+    "title": "@babel/core: Arbitrary File Read via sourceMappingURL Comment",
+    "range": "<=7.29.0",
+    "patched": ">=7.29.6",
+    "url": "https://github.com/advisories/GHSA-4x5r-pxfx-6jf8"
+  },
+  {
+    "name": "next",
+    "severity": "low",
+    "title": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-vfv6-92ff-j949"
+  },
+  {
+    "name": "next",
+    "severity": "low",
+    "title": "Next.js's Middleware / Proxy redirects can be cache-poisoned",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-3g8h-86w9-wvmq"
+  },
+  {
+    "name": "next",
+    "severity": "low",
+    "title": "Next.js has information disclosure in development server's Model Context Protocol endpoint",
+    "range": ">=16.0.0 <16.3.8",
+    "patched": ">=16.3.8",
+    "url": "https://github.com/advisories/GHSA-39w2-rjm5-chcv"
+  },
+  {
+    "name": "baseline-browser-mapping",
+    "severity": "moderate",
+    "title": "baseline-browser-mapping process termination on invalid input causes denial of service",
+    "range": ">=2.0.0 <2.11.0",
+    "patched": ">=2.11.0",
+    "url": "https://github.com/advisories/GHSA-w5vr-8v7q-w6rv"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: SVG rejection bypass in the image optimization",
+    "range": ">=16.0.0 <=16.4.4",
+    "patched": ">=16.4.5",
+    "url": "https://github.com/advisories/GHSA-7qx7-33qx-rqx2"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+    "range": ">=16.0.0 <=16.4.4",
+    "patched": ">=16.4.5",
+    "url": "https://github.com/advisories/GHSA-f3mh-rxg3-f5g2"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js has information disclosure in App Router metadata image routes via dynamicParams bypass",
+    "range": ">=16.0.0 <16.3.8",
+    "patched": ">=16.3.8",
+    "url": "https://github.com/advisories/GHSA-f87g-xv8r-7p7x"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service",
+    "range": ">=16.0.0 <16.3.8",
+    "patched": ">=16.3.8",
+    "url": "https://github.com/advisories/GHSA-mcj8-r9mp-w47p"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: Cache leak across root param values in nested 'use cache' functions via delayed inner stream metadata",
+    "range": ">=16.2.0 <=16.4.4",
+    "patched": ">=16.4.5",
+    "url": "https://github.com/advisories/GHSA-vc7v-qv4w-wrv8"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments",
+    "range": ">=16.0.0 <=16.4.4",
+    "patched": ">=16.4.5",
+    "url": "https://github.com/advisories/GHSA-rhh4-g77r-r9qj"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
+    "range": ">=16.0.0 <=16.4.4",
+    "patched": ">=16.4.5",
+    "url": "https://github.com/advisories/GHSA-pc58-hwjq-p385"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: Unauthenticated disclosure of internal Server Function endpoints",
+    "range": ">=16.0.0 <16.2.11",
+    "patched": ">=16.2.11",
+    "url": "https://github.com/advisories/GHSA-955p-x3mx-jcvp"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: Denial of Service in the Image Optimization API using SVGs",
+    "range": ">=16.0.0 <16.2.11",
+    "patched": ">=16.2.11",
+    "url": "https://github.com/advisories/GHSA-q8wf-6r8g-63ch"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: Unbounded Server Action payload in Edge runtime",
+    "range": ">=16.0.0 <16.2.11",
+    "patched": ">=16.2.11",
+    "url": "https://github.com/advisories/GHSA-4c39-4ccg-62r3"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences",
+    "range": ">=16.0.0 <16.2.11",
+    "patched": ">=16.2.11",
+    "url": "https://github.com/advisories/GHSA-4633-3j49-mh5q"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js: Cache confusion of response bodies for requests with bodies",
+    "range": ">=16.0.0 <16.2.11",
+    "patched": ">=16.2.11",
+    "url": "https://github.com/advisories/GHSA-68g3-v927-f742"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js vulnerable to cache poisoning in React Server Component responses",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-wfc6-r584-vfw7"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js has a Denial of Service in the Image Optimization API",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-h64f-5h5j-jqjh"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-gx5p-jg67-6x7h"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces",
+    "range": ">=16.0.0 <16.2.5",
+    "patched": ">=16.2.5",
+    "url": "https://github.com/advisories/GHSA-ffhc-5mcf-pf4q"
+  },
+  {
+    "name": "next",
+    "severity": "moderate",
+    "title": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications",
+    "range": ">=16.0.0 <16.3.8",
+    "patched": ">=16.3.8",
+    "url": "https://github.com/advisories/GHSA-4jqv-mc3x-m676"
+  },
+  {
+    "name": "postcss",
+    "severity": "moderate",
+    "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+    "range": "<=8.5.22",
+    "patched": ">=8.5.23",
+    "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp"
+  },
+  {
+    "name": "postcss",
+    "severity": "moderate",
+    "title": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output",
+    "range": "<8.5.10",
+    "patched": ">=8.5.10",
+    "url": "https://github.com/advisories/GHSA-qx2v-qp2m-jg93"
+  }
+]
