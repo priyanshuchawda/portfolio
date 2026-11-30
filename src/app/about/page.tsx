@@ -1,145 +1,105 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Activity, Code, Cpu } from 'lucide-react';
-import { CapabilityCard } from '@/components/CapabilityCard';
-import { CTASection } from '@/components/CTASection';
-import { FAQSection } from '@/components/FAQSection';
-import { FreshnessNote } from '@/components/FreshnessNote';
-import { PageHeader } from '@/components/PageHeader';
-import { SectionHeading } from '@/components/SectionHeading';
 import { StructuredData } from '@/components/StructuredData';
-import { Timeline } from '@/components/Timeline';
-import { homeFaqs } from '@/data/faqs';
-import { profile } from '@/data/profile';
-import { pageMetadata } from '@/data/seo';
 import { buildMetadata } from '@/lib/metadata';
-import {
-  getFaqStructuredData,
-  getWebPageStructuredData,
-} from '@/lib/structured-data';
+import { getWebPageStructuredData } from '@/lib/structured-data';
 
-export const metadata: Metadata = buildMetadata(pageMetadata.about);
-
-const capabilityIcons = {
-  ai: <Cpu className="h-8 w-8 text-accent" aria-hidden="true" />,
-  fullstack: <Code className="h-8 w-8 text-accent" aria-hidden="true" />,
-  systems: <Activity className="h-8 w-8 text-accent" aria-hidden="true" />,
-} as const;
+export const metadata: Metadata = buildMetadata({
+  title: 'About | Priyanshu Chawda',
+  description:
+    'A little about Priyanshu Chawda: a Computer Engineering student who enjoys building software and understanding how its parts fit together.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className="bg-background text-foreground">
+    <main id="main-content" className="page-wrap">
       <StructuredData
         data={getWebPageStructuredData({
-          name: pageMetadata.about.title,
-          description: pageMetadata.about.description,
-          path: pageMetadata.about.path,
+          name: 'About Priyanshu Chawda',
+          description:
+            'A personal introduction to Priyanshu Chawda, Computer Engineering student and software builder.',
+          path: '/about',
         })}
       />
-      <StructuredData data={getFaqStructuredData(homeFaqs)} />
-
-      <div className="container mx-auto max-w-5xl space-y-16 px-6 pt-20 pb-20">
-        <PageHeader
-          eyebrow="About"
-          title="Who is Priyanshu Chawda?"
-          description={profile.bio}
-        />
-        <FreshnessNote />
-
-        <section className="space-y-6">
-          <SectionHeading
-            title="Identity"
-            description="AI-focused software engineer building practical LLM products, MCP tools, and full-stack systems."
-          />
-          <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
-            <p>
-              I am a B.Tech Computer Science student in {profile.location}{' '}
-              focused on AI engineering, developer tools, and full-stack
-              systems. I am building a portfolio around practical LLM products:
-              tools that use typed APIs, retrieval, evals, safety boundaries,
-              and clean user experience.
-            </p>
-            <p>
-              My current goal is to become strong enough for high-bar software
-              and ML engineering roles by shipping public projects, writing
-              technical breakdowns, and improving my systems design depth
-              through real implementations.
-            </p>
-          </div>
-        </section>
-
-        <section className="space-y-6">
-          <SectionHeading
-            title="Current focus"
-            description="What I am working on right now."
-          />
-          <ul className="grid gap-3 text-muted-foreground md:grid-cols-2">
-            {profile.currentFocus.map((item) => (
-              <li key={item} className="rounded-lg bg-muted px-4 py-3">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="space-y-6">
-          <SectionHeading
-            title="Journey"
-            description="A focused path from foundations to agentic systems."
-          />
-          <Timeline items={profile.journey} />
-        </section>
-
-        <section className="space-y-6">
-          <SectionHeading
-            title="Technical direction"
-            description="The capabilities and tools I lean on for shipping AI products."
-          />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {profile.capabilities.map((capability) => (
-              <CapabilityCard
-                key={capability.key}
-                icon={capabilityIcons[capability.key]}
-                title={capability.title}
-                description={capability.description}
-              />
-            ))}
-          </div>
-        </section>
-
-        <section className="space-y-4 text-muted-foreground">
+      <header className="page-intro">
+        <p className="eyebrow">A little context · Pune, India</p>
+        <h1 className="display">
+          I’m curious about what happens under the surface.
+        </h1>
+        <p>
+          I’m Priyanshu, a B.Tech Computer Engineering student expected to
+          graduate in 2028. I like building software, then following the
+          questions that appear once it meets real constraints.
+        </p>
+      </header>
+      <section className="split-note">
+        <div>
+          <p className="eyebrow">The through-line</p>
+          <h2 className="display">
+            Making useful things—and learning how they behave.
+          </h2>
+        </div>
+        <div className="split-note-body">
           <p>
-            Explore the{' '}
-            <Link
-              href="/projects"
-              className="text-foreground hover:text-accent"
-            >
-              projects
-            </Link>{' '}
-            I have shipped and the{' '}
-            <Link
-              href="/achievements"
-              className="text-foreground hover:text-accent"
-            >
-              achievements
-            </Link>{' '}
-            that show the work behind the profile.
+            That curiosity has taken me into native Windows capture and media
+            pipelines, Android apps that work with local data, developer tools,
+            and small experiments in evaluation and embedded systems.
           </p>
-        </section>
-
-        <FAQSection
-          title="About Priyanshu FAQ"
-          description="Entity-focused answers that make the profile easier to understand and cite."
-          items={homeFaqs}
-        />
-
-        <CTASection
-          title="Build with Priyanshu"
-          description="Reach out for AI engineering collaborations, product builds, or developer tooling work."
-          primary={{ label: 'Contact', href: '/contact' }}
-          secondary={{ label: 'View Projects', href: '/projects' }}
-        />
-      </div>
+          <p>
+            I’m less interested in a technology label than in the boundaries
+            around it: what it can safely do, how it fails, and what evidence
+            tells me it is working. Some of that evidence is promising; some of
+            it is a note to keep investigating.
+          </p>
+          <div className="interest-list">
+            <span>Systems</span>
+            <span>Android</span>
+            <span>Local inference</span>
+            <span>Developer tools</span>
+            <span>Mathematics</span>
+            <span>Embedded experiments</span>
+          </div>
+        </div>
+      </section>
+      <section className="split-note">
+        <div>
+          <p className="eyebrow">The current chapter</p>
+          <h2 className="display">Computer Engineering, expected 2028.</h2>
+        </div>
+        <div className="split-note-body">
+          <p>
+            I’m studying Computer Engineering and building a clearer public
+            record of the work I do outside class. This site is part of that
+            record: project context, decisions, experiments and the limits of
+            what I’ve measured.
+          </p>
+          <p>
+            I’m drawn to teams that care about fundamentals, clear communication
+            and making software that behaves well beyond the happy path.
+          </p>
+          <Link className="project-link" href="/resume">
+            View the concise résumé <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
+      <section className="reading-room">
+        <div>
+          <p className="eyebrow">Where to go next</p>
+          <h2 className="display">Start with the work.</h2>
+        </div>
+        <div>
+          <p>
+            Follow a native media pipeline, browse the project index, or see
+            what I’m exploring right now.
+          </p>
+          <div className="footer-links">
+            <Link href="/projects">Selected work ↗</Link>
+            <Link href="/lab">The lab ↗</Link>
+            <Link href="/now">Now ↗</Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

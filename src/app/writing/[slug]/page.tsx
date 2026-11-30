@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { StructuredData } from '@/components/StructuredData';
 import {
   getWritingPostBySlug,
@@ -58,7 +58,7 @@ export default async function WritingPostPage({
   }
 
   return (
-    <main id="main-content" className="bg-background text-foreground">
+    <main id="main-content" className="page-wrap">
       <StructuredData data={getArticleStructuredData(post)} />
       <StructuredData
         data={getBreadcrumbStructuredData([
@@ -68,17 +68,13 @@ export default async function WritingPostPage({
         ])}
       />
 
-      <article className="container mx-auto max-w-3xl space-y-10 px-6 pt-20 pb-20">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Writing', href: '/writing' },
-            { label: post.title },
-          ]}
-        />
-
-        <header className="space-y-5">
-          <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+      <article className="article-page">
+        <nav aria-label="Breadcrumb" className="eyebrow article-breadcrumb">
+          <Link href="/">Home</Link> / <Link href="/writing">Notes</Link> /{' '}
+          {post.title}
+        </nav>
+        <header className="article-header">
+          <div className="article-dates">
             <time dateTime={post.publishedAt}>
               Published {post.publishedAt}
             </time>
@@ -87,45 +83,33 @@ export default async function WritingPostPage({
             <span>/</span>
             <span>{post.readingTime}</span>
           </div>
-          <h1 className="text-4xl font-bold text-balance md:text-5xl">
-            {post.title}
-          </h1>
-          <p className="text-lg leading-relaxed text-muted-foreground">
-            {post.summary}
-          </p>
-          <div className="flex flex-wrap gap-2">
+          <h1 className="display">{post.title}</h1>
+          <p className="article-deck">{post.summary}</p>
+          <div className="interest-list">
             {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
-              >
-                {tag}
-              </span>
+              <span key={tag}>{tag}</span>
             ))}
           </div>
         </header>
 
-        <div className="space-y-10">
+        <div className="article-prose">
           {post.sections.map((section) => (
-            <section key={section.heading} className="space-y-4">
-              <h2 className="text-2xl font-semibold">{section.heading}</h2>
+            <section key={section.heading}>
+              <h2 className="display">{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="leading-relaxed text-muted-foreground"
-                >
+                <p key={paragraph} className="article-paragraph">
                   {paragraph}
                 </p>
               ))}
               {section.bullets ? (
-                <ul className="list-disc space-y-2 pl-6 leading-relaxed text-muted-foreground">
+                <ul>
                   {section.bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
               ) : null}
               {section.code ? (
-                <pre className="overflow-x-auto rounded-lg border border-border bg-muted/20 p-4 text-sm leading-relaxed">
+                <pre>
                   <code>{section.code}</code>
                 </pre>
               ) : null}

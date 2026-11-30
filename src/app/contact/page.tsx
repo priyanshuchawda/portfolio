@@ -1,72 +1,99 @@
 import type { Metadata } from 'next';
-import { PageHeader } from '@/components/PageHeader';
-import { SectionHeading } from '@/components/SectionHeading';
 import { StructuredData } from '@/components/StructuredData';
-import { profile } from '@/data/profile';
-import { pageMetadata } from '@/data/seo';
 import { buildMetadata } from '@/lib/metadata';
 import { getWebPageStructuredData } from '@/lib/structured-data';
 
-export const metadata: Metadata = buildMetadata(pageMetadata.contact);
+export const metadata: Metadata = buildMetadata({
+  title: 'Contact | Priyanshu Chawda',
+  description:
+    'Get in touch with Priyanshu Chawda by email, GitHub or LinkedIn.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (
-    <main id="main-content" className="bg-background text-foreground">
+    <main id="main-content" className="page-wrap">
       <StructuredData
         data={getWebPageStructuredData({
-          name: pageMetadata.contact.title,
-          description: pageMetadata.contact.description,
-          path: pageMetadata.contact.path,
+          name: 'Contact Priyanshu Chawda',
+          description: 'Contact information and public profiles.',
+          path: '/contact',
         })}
       />
-
-      <div className="container mx-auto max-w-4xl space-y-16 px-6 pt-20 pb-20">
-        <PageHeader
-          eyebrow="Contact"
-          title="Contact Priyanshu Chawda"
-          description="Reach out for AI engineering roles, MCP tooling collaborations, or developer automation work."
-        />
-
-        <section className="space-y-6">
-          <SectionHeading
-            title="Primary channels"
-            description="The fastest ways to connect."
-          />
-          <div className="grid gap-4 md:grid-cols-2">
-            <a
-              href={`mailto:${profile.links.email}`}
-              className="rounded-lg border border-border bg-muted/20 px-6 py-5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-            >
-              <h3 className="text-lg font-semibold">Email</h3>
-              <p className="mt-2 text-muted-foreground">
-                {profile.links.email}
-              </p>
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-border bg-muted/20 px-6 py-5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-            >
-              <h3 className="text-lg font-semibold">LinkedIn</h3>
-              <p className="mt-2 text-muted-foreground">
-                linkedin.com/in/priyanshuchawda
-              </p>
-            </a>
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-border bg-muted/20 px-6 py-5 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-            >
-              <h3 className="text-lg font-semibold">GitHub</h3>
-              <p className="mt-2 text-muted-foreground">
-                github.com/priyanshuchawda
-              </p>
-            </a>
+      <header className="page-intro">
+        <p className="eyebrow">Contact · Pune, India</p>
+        <h1 className="display">A thoughtful note is always welcome.</h1>
+        <p>
+          If something here overlaps with a problem you’re working on, feel free
+          to say hello. A little context about what caught your interest helps
+          me reply well.
+        </p>
+      </header>
+      <section className="work-list" aria-label="Contact methods">
+        <article className="work-row">
+          <span className="work-number">01</span>
+          <div>
+            <span className="work-field">Email</span>
+            <h2 className="display">
+              <a href="mailto:hellopriyanshu4@gmail.com">
+                hellopriyanshu4@gmail.com
+              </a>
+            </h2>
+            <p>For project conversations, questions and collaboration ideas.</p>
           </div>
-        </section>
-      </div>
+          <a className="work-out" href="mailto:hellopriyanshu4@gmail.com">
+            Write ↗
+          </a>
+        </article>
+        <article className="work-row">
+          <span className="work-number">02</span>
+          <div>
+            <span className="work-field">GitHub</span>
+            <h2 className="display">
+              <a
+                href="https://github.com/priyanshuchawda"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                priyanshuchawda
+              </a>
+            </h2>
+            <p>Source code, public experiments and releases.</p>
+          </div>
+          <a
+            className="work-out"
+            href="https://github.com/priyanshuchawda"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit ↗
+          </a>
+        </article>
+        <article className="work-row">
+          <span className="work-number">03</span>
+          <div>
+            <span className="work-field">LinkedIn</span>
+            <h2 className="display">
+              <a
+                href="https://www.linkedin.com/in/priyanshuchawda"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Connect
+              </a>
+            </h2>
+            <p>Professional profile and updates.</p>
+          </div>
+          <a
+            className="work-out"
+            href="https://www.linkedin.com/in/priyanshuchawda"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit ↗
+          </a>
+        </article>
+      </section>
     </main>
   );
 }

@@ -1,32 +1,26 @@
 import Link from 'next/link';
-import { footerNav } from '@/data/navigation';
-import { siteConfig } from '@/lib/site';
-
-const copyrightYear = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-}).format(new Date(siteConfig.lastUpdated));
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border py-10 text-sm text-muted-foreground">
-      <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-6 md:flex-row">
-        <div className="text-center md:text-left">
-          <p>
-            © {copyrightYear} {siteConfig.name}. Built with Next.js &amp;
-            Tailwind CSS.
-          </p>
-        </div>
-        <div className="flex flex-wrap justify-center gap-4">
-          {footerNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
+    <footer className="site-footer">
+      <div className="site-footer-inner">
+        <p>© 2026 Priyanshu Chawda · Made with care in Pune.</p>
+        <nav className="footer-links" aria-label="Footer navigation">
+          <Link href="/projects">Work</Link>
+          <Link href="/writing">Notes</Link>
+          <Link href="/lab">Lab</Link>
+          <Link href="/now">Now</Link>
+          <Link href="/about">About</Link>
+          <Link href="/resume">Résumé</Link>
+          <Link href="/contact">Contact</Link>
+          <a
+            href="https://github.com/priyanshuchawda"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+        </nav>
       </div>
     </footer>
   );

@@ -29,6 +29,7 @@ import {
 } from '@/lib/structured-data';
 import { getProjectFaqs, homeFaqs } from '@/data/faqs';
 import { getProjectBySlug, projects } from '@/data/projects';
+import { projectStudies } from '@/data/project-studies';
 import { services } from '@/data/services';
 import { writingPosts } from '@/data/writing';
 import aiProfile from '../../public/ai-profile.json';
@@ -214,12 +215,9 @@ describe('SEO indexing contract', () => {
     expect(personStructuredData.image).not.toContain('/opengraph-image');
     expect(personStructuredData.jobTitle).toBe(siteConfig.jobTitle);
     expect(personStructuredData.knowsAbout.length).toBeGreaterThan(0);
-    expect(personStructuredData.alumniOf.name).toBe(
-      'PES Modern College of Engineering',
-    );
-    expect(personStructuredData.hasCredential.name).toBe(
-      'B.Tech Computer Science and Engineering',
-    );
+    expect(personStructuredData.jobTitle).toBe('Computer Engineering student');
+    expect(personStructuredData).not.toHaveProperty('alumniOf');
+    expect(personStructuredData).not.toHaveProperty('hasCredential');
   });
 
   test('generates a browser manifest for Search Console-friendly inspection', () => {
@@ -295,7 +293,7 @@ describe('SEO indexing contract', () => {
     });
   });
 
-  test('CodeAudit MCP page metadata targets code audit, MCP, npm, and skills discovery', async () => {
+  test('CodeAudit metadata describes the public code-review scope accurately', async () => {
     const metadata = await generateProjectMetadata({
       params: Promise.resolve({ slug: 'codeaudit' }),
     });
@@ -309,19 +307,17 @@ describe('SEO indexing contract', () => {
       '/projects/codeaudit/opengraph-image',
     );
     expect(metadata.title).toEqual({
-      absolute: 'CodeAudit MCP | AI Code Audit Server',
+      absolute: 'CodeAudit | Priyanshu Chawda',
     });
-    expect(metadata.description).toContain('npm');
+    expect(metadata.description).toContain('repository review helpers');
     expect(metadata.keywords).toEqual(
       expect.arrayContaining([
-        'CodeAudit MCP',
-        'codeaudit',
-        '@priyanshuchawda/codeaudit',
-        'Model Context Protocol server',
-        'AI code audit',
-        'improve code quality',
-        'npm MCP server',
-        'skills CLI codeaudit',
+        'CodeAudit',
+        'Developer infrastructure · Open source',
+        'TypeScript',
+        'MCP',
+        'Zod',
+        'Node.js',
       ]),
     );
   });
@@ -334,10 +330,21 @@ describe('SEO indexing contract', () => {
         });
         const imagePath = `/projects/${project.slug}/opengraph-image`;
 
+        const study = projectStudies.find(({ slug }) => slug === project.slug);
         expect(metadata.title).toEqual({
-          absolute: project.metaTitle,
+          absolute: study
+            ? `${study.name} | Priyanshu Chawda`
+            : project.slug === 'screen-recorder'
+              ? 'Inside a Native Windows Screen Recorder | Priyanshu Chawda'
+              : project.metaTitle,
         });
-        expect(metadata.description).toBe(project.metaDescription);
+        expect(metadata.description).toBe(
+          study
+            ? study.summary
+            : project.slug === 'screen-recorder'
+              ? 'An engineering case study of a native Windows capture and recording pipeline, its timing boundaries and the limits of one documented performance run.'
+              : project.metaDescription,
+        );
         expect(metadata.alternates?.canonical).toBe(
           `/projects/${project.slug}`,
         );
@@ -346,10 +353,23 @@ describe('SEO indexing contract', () => {
         expect(getMetadataImageUrl(metadata.twitter?.images)).toBe(imagePath);
         expect(metadata.keywords).toEqual(
           expect.arrayContaining([
-            project.title,
-            project.subtitle,
-            ...project.tech,
-            ...(project.seoKeywords ?? []),
+            ...(study
+              ? [study.name, study.field, ...study.technologies]
+              : project.slug === 'screen-recorder'
+                ? [
+                    'Screen Recorder',
+                    'C++20',
+                    'Windows Graphics Capture',
+                    'D3D11',
+                    'Media Foundation',
+                    'WASAPI',
+                  ]
+                : [
+                    project.title,
+                    project.subtitle,
+                    ...project.tech,
+                    ...(project.seoKeywords ?? []),
+                  ]),
           ]),
         );
       }),
@@ -375,7 +395,12 @@ describe('SEO indexing contract', () => {
     expect(projectImageDynamicParams).toBe(false);
     expect(writingImageDynamicParams).toBe(false);
     expect(generateProjectImageStaticParams()).toEqual(
-      projects.map((project) => ({ slug: project.slug })),
+      [
+        ...new Set([
+          ...projects.map((project) => project.slug),
+          ...projectStudies.map((study) => study.slug),
+        ]),
+      ].map((slug) => ({ slug })),
     );
     expect(generateWritingImageStaticParams()).toEqual(
       writingPosts.map((post) => ({ slug: post.slug })),
@@ -442,32 +467,23 @@ describe('SEO indexing contract', () => {
     });
   });
 
-  test('AI-readable discovery files mention CodeAudit MCP, npm, skills, and code quality evidence', () => {
+  test('AI-readable discovery files describe the public CodeAudit scope accurately', () => {
     const llmsText = readFileSync(
       join(process.cwd(), 'public/llms.txt'),
       'utf8',
     );
 
     expect(llmsText).toContain(codeauditProjectUrl);
-    expect(llmsText).toContain(
-      'https://www.npmjs.com/package/@priyanshuchawda/codeaudit',
-    );
-    expect(llmsText).toContain('npx -y @priyanshuchawda/codeaudit');
-    expect(llmsText).toContain(
-      'npx skills add priyanshuchawda/codeaudit --skill codeaudit',
-    );
-    expect(llmsText).toContain('improve code quality');
+    expect(llmsText).toContain('CodeAudit findings are heuristic review aids');
 
     expect(aiProfile.keyPages).toContain(codeauditProjectUrl);
     expect(aiProfile.image).toBe(siteConfig.profileImage);
     expect(aiProfile.projects).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          name: 'CodeAudit MCP',
+          name: 'CodeAudit',
           url: codeauditProjectUrl,
-          npm: 'https://www.npmjs.com/package/@priyanshuchawda/codeaudit',
-          skillInstall:
-            'npx skills add priyanshuchawda/codeaudit --skill codeaudit',
+          github: 'https://github.com/priyanshuchawda/codeaudit',
         }),
       ]),
     );
@@ -479,33 +495,28 @@ describe('SEO indexing contract', () => {
       'utf8',
     );
 
-    projects.forEach((project) => {
+    projectStudies.forEach((project) => {
       const projectUrl = getProjectUrl(project.slug);
       const profileProject = aiProfile.projects.find(
-        (item) => item.name === project.title,
+        (item) => item.name === project.name,
       );
 
-      expect(llmsText).toContain(project.title);
+      expect(llmsText).toContain(project.name);
       expect(llmsText).toContain(projectUrl);
-      expect(llmsText).toContain(project.summary);
-      expect(llmsText).toContain(project.links.github);
-      if (project.links.demo) {
-        expect(llmsText).toContain(project.links.demo);
-      }
+      expect(llmsText).toContain(project.href);
       expect(aiProfile.keyPages).toContain(projectUrl);
       expect(profileProject).toEqual(
         expect.objectContaining({
-          name: project.title,
+          name: project.name,
           url: projectUrl,
-          summary: project.summary,
-          github: project.links.github,
+          summary: expect.any(String),
+          github: project.href,
         }),
       );
-      if (project.links.demo) {
-        expect(profileProject).toEqual(
-          expect.objectContaining({ demo: project.links.demo }),
-        );
-      }
+    });
+    expect(aiProfile.education).toEqual({
+      degree: 'B.Tech Computer Engineering',
+      expectedGraduation: 2028,
     });
     expect(aiProfile.lastUpdated).toBe(siteConfig.lastUpdated);
   });

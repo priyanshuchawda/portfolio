@@ -31,14 +31,6 @@ export default function NotFound() {
             View Projects
           </Link>
         </div>
-
-        <p className="text-sm text-muted-foreground">
-          Or use the command palette{' '}
-          <kbd className="rounded-md border border-border bg-muted px-2 py-1 font-mono text-xs">
-            Ctrl+K
-          </kbd>{' '}
-          to navigate.
-        </p>
       </div>
     </main>
   );

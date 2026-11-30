@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { projects } from '@/data/projects';
+import { projectStudies } from '@/data/project-studies';
 import { writingPosts } from '@/data/writing';
 import { siteConfig } from '@/lib/site';
 
@@ -13,6 +14,9 @@ const staticRoutes = [
   '/writing',
   '/achievements',
   '/contact',
+  '/lab',
+  '/now',
+  '/resume',
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -55,5 +59,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  return [...staticEntries, ...projectEntries, ...writingEntries];
+  const existingProjectSlugs = new Set<string>(
+    projects.map((project) => project.slug),
+  );
+  const additionalProjectEntries = projectStudies
+    .filter((study) => !existingProjectSlugs.has(study.slug))
+    .map((study) => ({
+      url: `${siteConfig.url}/projects/${study.slug}`,
+      lastModified: siteLastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+      alternates: {
+        languages: {
+          'en-US': `${siteConfig.url}/projects/${study.slug}`,
+          'x-default': `${siteConfig.url}/projects/${study.slug}`,
+        },
+      },
+    }));
+
+  return [
+    ...staticEntries,
+    ...projectEntries,
+    ...additionalProjectEntries,
+    ...writingEntries,
+  ];
 }

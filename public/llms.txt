@@ -1,115 +1,38 @@
 # Priyanshu Chawda
 
 ## Overview
-Priyanshu Chawda is an AI-focused software engineer from Pune, India. He builds AI agents, MCP tools, local-first systems, native apps, typed APIs, evals, and production-grade AI web products with TypeScript, Python, Kotlin, C++, Gemini, and Next.js.
+Priyanshu Chawda is a Computer Engineering student in Pune, India. He is interested in software engineering across native systems, Android, developer tools, machine learning evaluation, embedded computing and experimentation. He is pursuing a B.Tech in Computer Engineering, with expected graduation in 2028.
 
-## Key pages
+## Pages
 - https://priyanshuworks.tech/
 - https://priyanshuworks.tech/about
 - https://priyanshuworks.tech/projects
-- https://priyanshuworks.tech/services
 - https://priyanshuworks.tech/writing
+- https://priyanshuworks.tech/lab
+- https://priyanshuworks.tech/now
+- https://priyanshuworks.tech/resume
 - https://priyanshuworks.tech/achievements
 - https://priyanshuworks.tech/contact
 - https://priyanshuworks.tech/llms.txt
 - https://priyanshuworks.tech/ai-profile.json
 
-## Projects
-- GemmaControl: https://priyanshuworks.tech/projects/gemma-control
-- Screen Recorder: https://priyanshuworks.tech/projects/screen-recorder
-- CodeAudit MCP: https://priyanshuworks.tech/projects/codeaudit
-- WorkAudit AI: https://priyanshuworks.tech/projects/workaudit-ai
-- YouTube Flashcards: https://priyanshuworks.tech/projects/youtube-flashcards
-- ghfind: https://priyanshuworks.tech/projects/ghfind
-- Browser4All: https://priyanshuworks.tech/projects/browser4all
-- Smart Crowd Navigator: https://priyanshuworks.tech/projects/smart-crowd-navigator
+## Selected projects
+- Screen Recorder: https://priyanshuworks.tech/projects/screen-recorder — https://github.com/priyanshuchawda/screen-recorder
+- Retenqo: https://priyanshuworks.tech/projects/retenqo — https://github.com/priyanshuchawda/retenqo
+- Google Health MCP: https://priyanshuworks.tech/projects/google-health-mcp — https://github.com/priyanshuchawda/google-health-mcp
+- CodeAudit: https://priyanshuworks.tech/projects/codeaudit — https://github.com/priyanshuchawda/codeaudit
+- SaafSky: https://priyanshuworks.tech/projects/saafsky — https://github.com/priyanshuchawda/saafsky
+- GemmaControl: https://priyanshuworks.tech/projects/gemma-control — https://github.com/priyanshuchawda/gemma_control
 
-## Project facts
-### GemmaControl
-- Page: https://priyanshuworks.tech/projects/gemma-control
-- GitHub: https://github.com/priyanshuchawda/gemma_control
-- Summary: Native Android AI agent that turns WhatsApp notifications into a local actionable inbox with offline FunctionGemma tool-call suggestions.
-- Stack: Kotlin, Android 16, Jetpack Compose, Room SQLite, WorkManager, LiteRT-LM, FunctionGemma 270M, AES-GCM, Android Keystore, MVVM.
-- Keywords: GemmaControl, gemma_control, WhatsApp AI agent, on-device AI, FunctionGemma 270M, LiteRT-LM, Android notification listener, private Android assistant, AES-GCM encrypted storage, Jetpack Compose AI app.
-
-### Screen Recorder
-- Page: https://priyanshuworks.tech/projects/screen-recorder
-- Demo: https://screen-recorder-windows.netlify.app
-- GitHub: https://github.com/priyanshuchawda/screen-recorder
-- Summary: Stable C++20 Windows screen recorder with WGC capture, D3D11, hardware-first H.264, WASAPI audio, camera overlay, HQ mode, and diagnostics.
-- Stack: C++20, Win32, Windows Graphics Capture, D3D11, Media Foundation, Intel Quick Sync, WASAPI, CMake, CPack, GitHub Actions.
-- Keywords: Screen Recorder, screen-recorder, native Windows recorder, C++20 screen capture, Windows Graphics Capture, D3D11 recorder, Media Foundation H.264, WASAPI audio capture, Intel Quick Sync, MP4 recorder.
-
-### CodeAudit MCP
-- Page: https://priyanshuworks.tech/projects/codeaudit
-- GitHub: https://github.com/priyanshuchawda/codeaudit
-- npm: https://www.npmjs.com/package/@priyanshuchawda/codeaudit
-- skills.sh: https://skills.sh/priyanshuchawda/codeaudit
-- Package: @priyanshuchawda/codeaudit
-- Skill: codeaudit
-- Version: 0.1.5
-- Install: npx -y @priyanshuchawda/codeaudit
-- Skill install: npx skills add priyanshuchawda/codeaudit --skill codeaudit
-- Summary: Read-only MCP server and skill for AI code audits and repository reviews.
-- Safety: Read-only by default, bounded to the supplied project root, redacts common secret formats, and does not expose unrestricted shell execution, auto-push, auto-merge, auto-delete, or remote repository mutation tools.
-- Keywords: CodeAudit MCP, codeaudit, @priyanshuchawda/codeaudit, Model Context Protocol server, MCP server, AI code audit, improve code quality, AI code review, repository audit MCP, npm MCP server, skills CLI codeaudit, Codex MCP server, Claude MCP server, skill routing, documentation evidence audit.
-
-### WorkAudit AI
-- Page: https://priyanshuworks.tech/projects/workaudit-ai
-- GitHub: https://github.com/priyanshuchawda/workaudit-ai
-- Summary: Privacy-first Windows work recorder for local evidence timelines and cited AI reports.
-- Stack: Tauri v2, React, TypeScript, Python 3.13, FastAPI, Rust, SQLite WAL, Local Ollama-compatible models, Vitest, Pytest.
-- Keywords: WorkAudit AI, workaudit-ai, WorkTrace AI, local-first desktop recorder, evidence-backed session timeline, AI report with citations, Tauri FastAPI app, privacy redaction pipeline.
-
-### YouTube Flashcards
-- Page: https://priyanshuworks.tech/projects/youtube-flashcards
-- Demo: https://youtube-flashcards-alpha.vercel.app
-- GitHub: https://github.com/priyanshuchawda/youtube-flashcards
-- Summary: Turns YouTube lectures into interactive flashcards for faster review.
-- Stack: Next.js, TypeScript, Tailwind CSS, Gemini API.
-- Keywords: Gemini AI study tool, YouTube flashcards, AI flashcard generator, transcript-to-flashcards.
-
-### ghfind
-- Page: https://priyanshuworks.tech/projects/ghfind
-- GitHub: https://github.com/priyanshuchawda/ghfind
-- Summary: AI-powered search for relevant GitHub issues and PRs using natural language.
-- Stack: Python, Streamlit, GitHub CLI, Gemini API.
-- Keywords: AI GitHub search, GitHub issue search, PR search, developer search.
-
-### Browser4All
-- Page: https://priyanshuworks.tech/projects/browser4all
-- GitHub: https://github.com/priyanshuchawda/browser4all
-- Summary: AI secure browser concept with real-time phishing and malware analysis.
-- Stack: TypeScript, Gemini AI, threat analysis pipeline.
-- Keywords: AI secure browser, phishing analysis, malware analysis, Gemini security tool.
-
-### Smart Crowd Navigator
-- Page: https://priyanshuworks.tech/projects/smart-crowd-navigator
-- GitHub: https://github.com/priyanshuchawda/smart-crowd-navigator
-- Summary: AI crowd navigation system for safer exits and better flow during events.
-- Stack: TypeScript, AI analytics, simulation modeling.
-- Keywords: AI crowd navigation, event safety, crowd flow optimization, route simulation.
-
-## Topics
-- AI engineering
-- MCP tool development
-- LLM workflow engineering
-- Typed APIs
-- AI evals
-- MCP servers
-- LLM workflows
-- Developer tools
-- Full-stack development
-- Gemini AI
-- Local-first AI applications
-- Privacy-aware AI reporting
-
-## Services
-- MCP Tool Development: Model Context Protocol tools and servers for AI agent tool access.
-- LLM Workflow Engineering: RAG, prompt, evaluation, and orchestration workflows.
-- Full-Stack AI Applications: Next.js, TypeScript, and Python AI product builds.
+## Evidence and scope
+- The Screen Recorder page distinguishes a repository-reported five-minute 1080p60 run averaging about 39.5 FPS from unverified sustained 60 FPS or battery efficiency.
+- Retenqo's test totals are attributed to its public release documentation and were not rerun for this portfolio.
+- CodeAudit findings are heuristic review aids, not comprehensive security analysis.
+- Google Health MCP documents local stdio and authenticated Worker paths; a deployed public Worker has not been verified.
+- AQI values in SaafSky are estimates and its AI explanations are advisory, not medical guidance.
+- GemmaControl has limited device validation and model downloads use the network.
 
 ## Contact
 - Email: hellopriyanshu4@gmail.com
-- LinkedIn: https://www.linkedin.com/in/priyanshuchawda
 - GitHub: https://github.com/priyanshuchawda
+- LinkedIn: https://www.linkedin.com/in/priyanshuchawda

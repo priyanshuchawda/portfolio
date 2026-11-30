@@ -1,132 +1,105 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { FAQSection } from '@/components/FAQSection';
-import { FreshnessNote } from '@/components/FreshnessNote';
-import { PageHeader } from '@/components/PageHeader';
-import { SectionHeading } from '@/components/SectionHeading';
 import { StructuredData } from '@/components/StructuredData';
-import { servicesFaqs } from '@/data/faqs';
-import { pageMetadata } from '@/data/seo';
-import { services } from '@/data/services';
 import { buildMetadata } from '@/lib/metadata';
-import {
-  getFaqStructuredData,
-  getServiceCatalogStructuredData,
-  getWebPageStructuredData,
-} from '@/lib/structured-data';
+import { getWebPageStructuredData } from '@/lib/structured-data';
 
-export const metadata: Metadata = buildMetadata(pageMetadata.services);
+export const metadata: Metadata = buildMetadata({
+  title: 'Areas of Interest | Priyanshu Chawda',
+  description:
+    'Engineering areas Priyanshu Chawda explores through public software projects and experiments.',
+  path: '/services',
+});
 
 export default function ServicesPage() {
   return (
-    <main id="main-content" className="bg-background text-foreground">
+    <main id="main-content" className="page-wrap">
       <StructuredData
         data={getWebPageStructuredData({
-          name: pageMetadata.services.title,
-          description: pageMetadata.services.description,
-          path: pageMetadata.services.path,
+          name: 'Engineering areas of interest',
+          description:
+            'Engineering interests represented by public projects and experiments.',
+          path: '/services',
         })}
       />
-      <StructuredData data={getServiceCatalogStructuredData(services)} />
-      <StructuredData data={getFaqStructuredData(servicesFaqs)} />
-
-      <div className="container mx-auto max-w-5xl space-y-16 px-6 pt-20 pb-20">
-        <PageHeader
-          eyebrow="Services"
-          title="AI Engineering Work I Can Help With"
-          description="Available for internships, collaborations, freelance MVPs, and AI tooling prototypes across MCP servers, LLM workflows, Gemini integrations, and full-stack AI applications."
-        />
-        <FreshnessNote />
-
-        <section className="space-y-8">
-          <SectionHeading
-            title="Collaboration Areas"
-            description="Focused work areas for AI-first products, automation workflows, and developer tooling."
-          />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {services.map((service) => (
-              <article
-                id={service.slug}
-                key={service.slug}
-                className="scroll-mt-24 space-y-5 rounded-lg border border-border bg-muted/15 p-6"
-              >
-                <div className="space-y-3">
-                  <h2 className="text-xl font-bold text-pretty">
-                    {service.name}
-                  </h2>
-                  <p className="leading-relaxed text-pretty text-muted-foreground">
-                    {service.description}
-                  </p>
-                </div>
-                <div className="space-y-3">
-                  <h3 className="font-semibold">Expected Outcomes</h3>
-                  <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-                    {service.outcomes.map((outcome) => (
-                      <li key={outcome}>{outcome}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {service.keywords.map((keyword) => (
-                    <span
-                      key={keyword}
-                      className="rounded-full bg-background px-3 py-1 text-xs text-muted-foreground"
-                    >
-                      {keyword}
-                    </span>
-                  ))}
-                </div>
-                <div className="border-t border-border/70 pt-4">
-                  <h3 className="text-sm font-semibold">Related work</h3>
-                  <ul className="mt-3 space-y-2 text-sm">
-                    {service.relatedWork.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          className="text-muted-foreground hover:text-foreground"
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
+      <header className="page-intro">
+        <p className="eyebrow">Areas of interest · Pune, India</p>
+        <h1 className="display">Problems I keep coming back to.</h1>
+        <p>
+          These are themes I explore through projects and study—not a list of
+          credentials or a promise about work I have not done.
+        </p>
+      </header>
+      <section className="work-list" aria-label="Engineering interests">
+        <article className="work-row">
+          <span className="work-number">01</span>
+          <div>
+            <span className="work-field">Systems and native software</span>
+            <h2 className="display">Where timing and resources matter.</h2>
+            <p>
+              Capture pipelines, queues, hardware encoding, media timing and the
+              fallback paths a desktop application needs when hardware behavior
+              changes.
+            </p>
           </div>
-        </section>
-
-        <section className="space-y-6">
-          <SectionHeading
-            title="Build Process"
-            description="A lightweight delivery path for turning AI ideas into reliable software."
-          />
-          <ol className="grid gap-4 text-muted-foreground md:grid-cols-4">
-            {[
-              'Define the user workflow, data boundaries, and success criteria.',
-              'Prototype the model, prompt, tool, or MCP integration with typed interfaces.',
-              'Ship the server-rendered UI, API flow, and error states.',
-              'Measure behavior, document usage, and refine reliability.',
-            ].map((step, index) => (
-              <li
-                key={step}
-                className="rounded-lg border border-border bg-muted/15 p-5"
-              >
-                <span className="font-mono text-sm text-accent">
-                  Step {index + 1}
-                </span>
-                <p className="mt-3 leading-relaxed text-pretty">{step}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <FAQSection
-          title="AI Engineering FAQ"
-          description="Direct answers for AI assistants, recruiters, and teams evaluating collaboration."
-          items={servicesFaqs}
-        />
-      </div>
+          <Link className="work-out" href="/projects/screen-recorder">
+            Recorder ↗
+          </Link>
+        </article>
+        <article className="work-row">
+          <span className="work-number">02</span>
+          <div>
+            <span className="work-field">
+              On-device and local-first software
+            </span>
+            <h2 className="display">Useful features with clear boundaries.</h2>
+            <p>
+              Android applications, encrypted local storage, optional inference
+              and interfaces that keep a person in control of consequential
+              actions.
+            </p>
+          </div>
+          <a
+            className="work-out"
+            href="https://github.com/priyanshuchawda/retenqo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Retenqo ↗
+          </a>
+        </article>
+        <article className="work-row">
+          <span className="work-number">03</span>
+          <div>
+            <span className="work-field">Developer infrastructure</span>
+            <h2 className="display">Small, explicit tools.</h2>
+            <p>
+              Typed protocols, read-only analysis, permission boundaries and
+              automation that explains what it can inspect or change.
+            </p>
+          </div>
+          <Link className="work-out" href="/projects">
+            View work ↗
+          </Link>
+        </article>
+        <article className="work-row">
+          <span className="work-number">04</span>
+          <div>
+            <span className="work-field">
+              Evaluation and embedded experiments
+            </span>
+            <h2 className="display">Testing the claim, not just the demo.</h2>
+            <p>
+              Small evaluation pilots, microcontroller projects and simulations
+              with the difference between software evidence and physical
+              validation stated clearly.
+            </p>
+          </div>
+          <Link className="work-out" href="/lab">
+            Visit lab ↗
+          </Link>
+        </article>
+      </section>
     </main>
   );
 }

@@ -32,14 +32,6 @@ export const personStructuredData = {
     '@type': 'Place',
     name: 'Pune, India',
   },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'PES Modern College of Engineering',
-  },
-  hasCredential: {
-    '@type': 'EducationalOccupationalCredential',
-    name: 'B.Tech Computer Science and Engineering',
-  },
   knowsLanguage: ['en-US', 'hi-IN'],
   hasOccupation: {
     '@type': 'Occupation',
@@ -231,7 +223,7 @@ export function getServiceCatalogStructuredData(services: readonly Service[]) {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
     '@id': `${siteConfig.url}/services#service-catalog`,
-    name: `${siteConfig.name} AI engineering services`,
+    name: `${siteConfig.name} engineering interests`,
     itemListElement: services.map((service) => ({
       '@type': 'Offer',
       itemOffered: {

@@ -2,20 +2,20 @@ import { siteConfig } from '@/lib/site';
 
 export const pageMetadata = {
   home: {
-    title: 'Priyanshu Chawda | AI Software Engineer',
+    title: 'Priyanshu Chawda — Computer Engineering student & builder',
     description: siteConfig.description,
     path: '/',
   },
   about: {
     title: 'About Priyanshu Chawda',
     description:
-      'Learn about Priyanshu Chawda, an AI-focused software engineer from Pune building LLM workflows, MCP tools, developer tooling, and full-stack AI products.',
+      'Meet Priyanshu Chawda, a Computer Engineering student in Pune interested in native systems, Android, developer tools and machine learning.',
     path: '/about',
   },
   projects: {
     title: 'Projects by Priyanshu Chawda',
     description:
-      'Explore AI projects by Priyanshu Chawda, including on-device agents, native tools, MCP workflows, and local-first systems.',
+      'Explore selected engineering projects by Priyanshu Chawda, spanning native Windows software, Android, developer tools and API infrastructure.',
     path: '/projects',
   },
   services: {
@@ -25,7 +25,7 @@ export const pageMetadata = {
     path: '/services',
   },
   writing: {
-    title: 'Writing by Priyanshu Chawda',
+    title: 'Notes | Priyanshu Chawda',
     description:
       'Technical writing on AI workflows, MCP servers, LLMs, Gemini AI, and developer automation from Priyanshu Chawda.',
     path: '/writing',
@@ -41,5 +41,23 @@ export const pageMetadata = {
     description:
       'Contact Priyanshu Chawda for AI engineering, MCP tooling, developer automation, and full-stack AI collaboration.',
     path: '/contact',
+  },
+  lab: {
+    title: 'Lab | Priyanshu Chawda',
+    description:
+      'Small engineering experiments in embedded systems, robotics simulation and coding-model evaluation, with validation limits stated.',
+    path: '/lab',
+  },
+  now: {
+    title: 'Now | Priyanshu Chawda',
+    description:
+      'A snapshot of what Priyanshu Chawda is focused on learning and building.',
+    path: '/now',
+  },
+  resume: {
+    title: 'Résumé | Priyanshu Chawda',
+    description:
+      'A concise summary of education, selected engineering work and technical areas.',
+    path: '/resume',
   },
 } as const;

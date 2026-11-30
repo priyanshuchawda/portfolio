@@ -14,7 +14,7 @@ export const services = [
         label: 'Writing: What are MCP servers?',
         href: '/writing/what-are-mcp-servers',
       },
-      { label: 'Project architecture notes', href: '/projects/ghfind' },
+      { label: 'Project architecture notes', href: '/projects' },
     ],
     keywords: ['MCP server developer', 'agentic systems', 'AI tools'],
   },

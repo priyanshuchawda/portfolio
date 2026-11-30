@@ -6,33 +6,24 @@ export interface NavItem {
 }
 
 export const mainNav: NavItem[] = [
-  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/projects' },
+  { label: 'Notes', href: '/writing' },
+  { label: 'Lab', href: '/lab' },
+  { label: 'Now', href: '/now' },
   { label: 'About', href: '/about' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Services', href: '/services' },
-  { label: 'Writing', href: '/writing' },
-  { label: 'Achievements', href: '/achievements' },
+  { label: 'Résumé', href: '/resume' },
   { label: 'Contact', href: '/contact' },
 ];
 
 export const footerNav: NavItem[] = [
   { label: 'About', href: '/about' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Services', href: '/services' },
-  { label: 'Writing', href: '/writing' },
-  { label: 'Achievements', href: '/achievements' },
+  { label: 'Work', href: '/projects' },
+  { label: 'Notes', href: '/writing' },
+  { label: 'Lab', href: '/lab' },
+  { label: 'Now', href: '/now' },
+  { label: 'Résumé', href: '/resume' },
   { label: 'Contact', href: '/contact' },
 ];
-
-export const commandPaletteNav = [
-  { label: 'Home', href: '/', icon: 'home' },
-  { label: 'About', href: '/about', icon: 'user' },
-  { label: 'Projects', href: '/projects', icon: 'folder' },
-  { label: 'Services', href: '/services', icon: 'briefcase' },
-  { label: 'Writing', href: '/writing', icon: 'book' },
-  { label: 'Achievements', href: '/achievements', icon: 'activity' },
-  { label: 'Contact', href: '/contact', icon: 'mail' },
-] as const;
 
 export const externalNav = [
   {

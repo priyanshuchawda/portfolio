@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { CommandPalette } from '@/components/CommandPalette';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { StructuredData } from '@/components/StructuredData';
@@ -21,7 +20,10 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f1e9' },
+    { media: '(prefers-color-scheme: dark)', color: '#181c1a' },
+  ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -33,11 +35,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: `${siteConfig.name} Portfolio`,
   title: {
-    default: siteConfig.title,
+    default: 'Priyanshu Chawda — Computer Engineering student & builder',
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
-  keywords: [...siteConfig.keywords],
+  description:
+    'I build software and like understanding how it works — from native systems and Android apps to developer tools and machine learning evaluation.',
+  keywords: [
+    'Priyanshu Chawda',
+    'Computer Engineering',
+    'software engineering',
+    'native systems',
+    'Android',
+    'developer tools',
+    'machine learning evaluation',
+  ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -92,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en">
       <head>
         <StructuredData data={baseStructuredData} />
       </head>
@@ -101,13 +112,12 @@ export default function RootLayout({
       >
         <a
           href="#main-content"
-          className="fixed top-0 left-1/2 z-[100] -translate-x-1/2 -translate-y-full rounded-b-md bg-accent px-4 py-2 font-medium text-background transition-transform focus:translate-y-0"
+          className="skip-link fixed top-0 left-1/2 z-[100] -translate-x-1/2 -translate-y-full rounded-b-md bg-accent px-4 py-2 font-medium text-background transition-transform focus:translate-y-0"
         >
           Skip to main content
         </a>
-        <CommandPalette />
         <SiteHeader />
-        <div className="flex min-h-screen flex-col pt-16">
+        <div className="flex min-h-screen flex-col">
           {children}
           <SiteFooter />
         </div>

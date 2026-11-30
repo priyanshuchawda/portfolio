@@ -2,20 +2,29 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ProjectDetail } from '@/components/ProjectDetail';
+import { RecorderCaseStudy } from '@/components/portfolio/RecorderCaseStudy';
+import { ProjectStudy } from '@/components/portfolio/ProjectStudy';
 import { StructuredData } from '@/components/StructuredData';
 import { getProjectFaqs } from '@/data/faqs';
 import { getProjectBySlug, projects } from '@/data/projects';
+import { getPortfolioStudy, projectStudies } from '@/data/project-studies';
 import { buildMetadata } from '@/lib/metadata';
 import {
   getBreadcrumbStructuredData,
   getFaqStructuredData,
   getProjectStructuredData,
+  getWebPageStructuredData,
 } from '@/lib/structured-data';
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return [
+    ...new Set([
+      ...projects.map((project) => project.slug),
+      ...projectStudies.map((study) => study.slug),
+    ]),
+  ].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -25,12 +34,57 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
+  const study = getPortfolioStudy(slug);
 
   if (!project) {
+    if (!study) {
+      return buildMetadata({
+        title: 'Project not found',
+        description: 'Project details could not be found.',
+        path: '/projects',
+      });
+    }
     return buildMetadata({
-      title: 'Project not found',
-      description: 'Project details could not be found.',
-      path: '/projects',
+      title: `${study.name} | Priyanshu Chawda`,
+      description: study.summary,
+      path: `/projects/${study.slug}`,
+      type: 'article',
+      imagePath: `/projects/${study.slug}/opengraph-image`,
+      imageAlt: `${study.name} engineering case study`,
+      keywords: [study.name, study.field, ...study.technologies],
+    });
+  }
+
+  if (study && slug !== 'screen-recorder') {
+    return buildMetadata({
+      title: `${study.name} | Priyanshu Chawda`,
+      description: study.summary,
+      path: `/projects/${study.slug}`,
+      type: 'article',
+      imagePath: `/projects/${study.slug}/opengraph-image`,
+      imageAlt: `${study.name} engineering case study`,
+      keywords: [study.name, study.field, ...study.technologies],
+    });
+  }
+
+  if (slug === 'screen-recorder') {
+    return buildMetadata({
+      title: 'Inside a Native Windows Screen Recorder | Priyanshu Chawda',
+      description:
+        'An engineering case study of a native Windows capture and recording pipeline, its timing boundaries and the limits of one documented performance run.',
+      path: '/projects/screen-recorder',
+      type: 'article',
+      imagePath: '/projects/screen-recorder/opengraph-image',
+      imageAlt:
+        'Screen Recorder case study: native capture, encoding and writing pipeline',
+      keywords: [
+        'Screen Recorder',
+        'C++20',
+        'Windows Graphics Capture',
+        'D3D11',
+        'Media Foundation',
+        'WASAPI',
+      ],
     });
   }
 
@@ -61,9 +115,60 @@ export default async function ProjectPage({
 }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
+  const study = getPortfolioStudy(slug);
 
   if (!project) {
-    notFound();
+    if (!study) notFound();
+    return (
+      <>
+        <StructuredData
+          data={getBreadcrumbStructuredData([
+            { name: 'Home', path: '/' },
+            { name: 'Work', path: '/projects' },
+            { name: study.name, path: `/projects/${study.slug}` },
+          ])}
+        />
+        <ProjectStudy study={study} />
+      </>
+    );
+  }
+
+  if (slug === 'screen-recorder') {
+    return (
+      <>
+        <StructuredData data={getProjectStructuredData(project)} />
+        <StructuredData
+          data={getBreadcrumbStructuredData([
+            { name: 'Home', path: '/' },
+            { name: 'Work', path: '/projects' },
+            { name: 'Screen Recorder', path: '/projects/screen-recorder' },
+          ])}
+        />
+        <RecorderCaseStudy />
+      </>
+    );
+  }
+
+  if (study && slug !== 'screen-recorder') {
+    return (
+      <>
+        <StructuredData
+          data={getWebPageStructuredData({
+            name: study.name,
+            description: study.summary,
+            path: `/projects/${study.slug}`,
+          })}
+        />
+        <StructuredData
+          data={getBreadcrumbStructuredData([
+            { name: 'Home', path: '/' },
+            { name: 'Work', path: '/projects' },
+            { name: study.name, path: `/projects/${study.slug}` },
+          ])}
+        />
+        <ProjectStudy study={study} />
+      </>
+    );
   }
 
   const breadcrumbs = [

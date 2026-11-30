@@ -2,90 +2,89 @@ import { siteConfig } from '@/lib/site';
 
 export const profile = {
   name: siteConfig.name,
-  role: 'AI-focused software engineer',
+  role: 'Computer Engineering student',
   location: 'Pune, India',
-  education: 'B.Tech Computer Science',
+  education: 'B.Tech Computer Engineering, expected 2028',
   headline:
-    'AI-focused software engineer building LLM workflows, MCP tools, and production-grade web apps.',
+    'Computer Engineering student interested in software, systems, machine learning, mathematics and hardware.',
   intro:
     'I build AI products with Next.js, TypeScript, Python, Gemini, typed APIs, evals, and deployment-focused engineering. My work focuses on turning AI demos into usable tools with clear UX, safety boundaries, and measurable behavior.',
   trackRecordLine:
-    '20+ shipped projects · 2k+ GitHub commits · 250+ LeetCode · 5+ hackathons · production Cloud Run / Vercel deployments',
-  bio: 'Priyanshu Chawda is a B.Tech Computer Science student in Pune focused on AI engineering, developer tools, and full-stack systems. He is building a portfolio around practical LLM products: tools that use typed APIs, retrieval, evals, safety boundaries, and clean user experience.',
+    'Selected project evidence, release notes and reported test results are linked to their sources throughout this site.',
+  bio: 'Priyanshu Chawda is pursuing a B.Tech in Computer Engineering, with expected graduation in 2028. He is interested in native systems, Android software, developer tools, machine learning evaluation, mathematics and hardware experiments.',
   currentFocus: [
-    'MCP servers and agentic systems',
-    'Developer automation tools',
-    'LLM workflows with Gemini AI',
-    'High-bar software and ML engineering practice',
+    'Native application performance',
+    'Local inference and machine learning evaluation',
+    'Developer tools and protocol infrastructure',
+    'Computer engineering and embedded experiments',
   ],
   nowBuilding: [
-    'Building MCP servers',
-    'Building AI tools',
-    'Shipping public technical breakdowns',
-    'Writing blogs on AI workflows',
+    'Building native and Android software',
+    'Exploring local inference and evaluation',
+    'Studying computer engineering',
+    'Documenting technical experiments',
   ],
   journey: [
     {
       year: '2026',
-      title: 'Building agentic systems',
+      title: 'Exploring software and systems',
       description:
-        'Focusing on MCP servers, LLM orchestration, and advanced AI workflows.',
+        'Learning across native applications, machine learning evaluation and computer engineering.',
       active: true,
     },
     {
       year: '2025',
-      title: 'Entered AI and open source',
+      title: 'Exploring software projects',
       description:
-        'Built full-stack AI tools, contributed to open-source, and shipped Gemini integrations.',
+        'Worked on software projects spanning web applications, developer tools and machine learning.',
     },
     {
       year: '2024',
-      title: 'Built full-stack apps',
+      title: 'Started building applications',
       description:
-        'Mastered Next.js, React, databases, and shipped scalable web applications.',
+        'Began learning programming and building small applications.',
     },
     {
       year: 'July 2024',
-      title: 'Started coding',
-      description:
-        'Wrote my first lines of code and found a love for problem-solving.',
+      title: 'Started exploring programming',
+      description: 'Started learning to code and exploring how software works.',
     },
   ],
   capabilities: [
     {
-      key: 'ai',
-      title: 'AI Engineering',
-      description:
-        'Built Gemini-powered apps with prompt pipelines, structured outputs, fallback states, and user-review flows.',
-    },
-    {
-      key: 'fullstack',
-      title: 'Full-stack Development',
-      description:
-        'Shipped Next.js + TypeScript apps with SEO metadata, accessible UI, dynamic routes, reusable data models, and clean component architecture.',
-    },
-    {
       key: 'systems',
+      title: 'Systems and native software',
+      description:
+        'Explores native Windows and Android applications, media pipelines and hardware-aware behavior.',
+    },
+    {
+      key: 'evaluation',
+      title: 'Machine learning evaluation',
+      description:
+        'Studies evaluation methods and reproducible tests for models and software systems.',
+    },
+    {
+      key: 'tools',
       title: 'Developer Tools',
       description:
-        'Built tools for GitHub search, learning workflows, and automation where AI is used as a system component, not just a chatbot wrapper.',
+        'Builds utilities and protocol integrations with explicit boundaries and inspectable behavior.',
     },
   ],
   skillEvidence: [
     {
-      title: 'AI Engineering',
+      title: 'Systems and native software',
       description:
-        'Built Gemini-powered apps with prompt pipelines, structured outputs, fallback states, and user-review flows.',
+        'Project evidence includes a Windows recording pipeline and Android applications; performance and compatibility claims are limited to documented runs.',
     },
     {
-      title: 'Full-Stack Engineering',
+      title: 'Machine learning evaluation',
       description:
-        'Shipped Next.js + TypeScript apps with SEO metadata, accessible UI, dynamic routes, reusable data models, and clean component architecture.',
+        'Works on evaluation and local inference experiments, with scope and sample sizes stated alongside results.',
     },
     {
       title: 'Developer Tools',
       description:
-        'Built tools for GitHub search, learning workflows, and automation where AI is used as a system component, not just a chatbot wrapper.',
+        'Builds developer utilities and protocol integrations with explicit boundaries and inspectable behavior.',
     },
     {
       title: 'Reliability Mindset',
