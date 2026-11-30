@@ -71,8 +71,8 @@ non-flagship repositories.
 Search Console, Bing Webmaster, analytics and hosting dashboard reports were not
 available for this review. Production deployment source parity is unverified.
 Vercel Git deployments are disabled in repository config with
-`git.deploymentEnabled: false`; this policy is statically verified and will be
-checked against deployment records after pushing the M1 branch. No manual
-deployment will be run. M2 starts with three prototypes: editorial engineering,
-modern Swiss, and engineering notebook. The user should choose the direction and
-public project set before the full rebuild.
+`git.deploymentEnabled: false`. The M1 branch was pushed and read-only GitHub
+deployment/Vercel listings showed no deployment matching it; no manual deploy
+was run. M2 starts with three prototypes: editorial engineering, modern Swiss,
+and engineering notebook. The user should choose the direction and public
+project set before the full rebuild.

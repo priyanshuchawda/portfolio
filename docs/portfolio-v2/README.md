@@ -18,7 +18,8 @@ kept separate from later M0.5 tooling changes so results remain comparable.
 - **No deployment, indexing submission, webmaster setting change, CI activation,
   or workflow creation was performed.** GitHub Actions is disabled. The repo now
   sets Vercel `git.deploymentEnabled: false` to block automatic branch and
-  production deployments; post-push deployment records will be checked.
+  production deployments. The M1 branch push produced no matching deployment
+  record; no manual deployment was run.
 - **Environment:** Node `v26.13.1`; pnpm was updated from `12.21.0` to `12.25.0`
   at the user's request. This changed the machine tool only; no project
   dependency versions changed in M0.

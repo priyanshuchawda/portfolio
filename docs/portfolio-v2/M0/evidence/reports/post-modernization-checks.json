@@ -90,6 +90,9 @@
     "vercelProjectNodeSetting": "24.x",
     "packageEngineRequirement": "26.x",
     "repositoryPolicy": "vercel.json sets git.deploymentEnabled=false; checked against Vercel's official all-branches automatic-deployment documentation.",
+    "pushedBranch": "portfolio-v2/m1-discovery",
+    "pushedCommit": "86dfb02",
+    "deploymentCheckAfterPush": "No GitHub deployment record or Vercel deployment matching the M1 branch commits; latest records remained the pre-existing production commit 07839bb and preview commit 2c46503. No deployment command was run.",
     "githubDeploymentRecords": [
       {
         "environment": "Production",
@@ -102,6 +105,6 @@
         "commit": "2c465034cc366c2594de3c844cdce51bcb660604"
       }
     ],
-    "decision": "Repository-level automatic Git deployments disabled. No hosted deployment command was run; verify post-push deployment records."
+    "decision": "Repository-level automatic Git deployments disabled and branch push produced no matching Vercel deployment record. Manual deployments remain possible and require explicit authorization."
   }
 }
