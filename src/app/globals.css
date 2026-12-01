@@ -63,7 +63,7 @@
   --color-border: var(--line);
   --color-accent: var(--green);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 * {
@@ -369,7 +369,7 @@ a {
   border: 1px solid var(--line);
   border-radius: 999px;
   font:
-    10px var(--font-geist-mono),
+    10px var(--font-mono),
     monospace;
   letter-spacing: 0.04em;
   color: var(--muted);
@@ -393,7 +393,7 @@ a {
   writing-mode: vertical-rl;
   color: var(--muted);
   font:
-    9px var(--font-geist-mono),
+    9px var(--font-mono),
     monospace;
   letter-spacing: 0.18em;
 }
@@ -405,7 +405,7 @@ a {
   gap: 18px;
   color: var(--muted);
   font:
-    10px var(--font-geist-mono),
+    10px var(--font-mono),
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -598,7 +598,7 @@ a {
 .memory-note small {
   color: var(--green);
   font:
-    9px var(--font-geist-mono),
+    9px var(--font-mono),
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.13em;
@@ -653,7 +653,7 @@ a {
   margin-top: 8px;
   color: var(--muted);
   font:
-    8px var(--font-geist-mono),
+    8px var(--font-mono),
     monospace;
 }
 .protocol-arrow {
@@ -733,7 +733,7 @@ a {
   justify-content: space-between;
   color: var(--muted);
   font:
-    9px var(--font-geist-mono),
+    9px var(--font-mono),
     monospace;
   text-transform: uppercase;
 }
@@ -763,7 +763,7 @@ a {
 .assistant-sketch small {
   color: var(--green);
   font:
-    8px var(--font-geist-mono),
+    8px var(--font-mono),
     monospace;
 }
 .assistant-sketch strong {
@@ -790,7 +790,7 @@ a {
   gap: 20px;
   color: var(--green);
   font:
-    9px var(--font-geist-mono),
+    9px var(--font-mono),
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -911,7 +911,7 @@ a {
 .work-number {
   color: var(--green);
   font:
-    11px var(--font-geist-mono),
+    11px var(--font-mono),
     monospace;
   padding-top: 6px;
 }
@@ -929,7 +929,7 @@ a {
 .work-field {
   color: var(--muted);
   font:
-    9px var(--font-geist-mono),
+    9px var(--font-mono),
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -1152,7 +1152,7 @@ a {
 .case-side {
   color: var(--green);
   font:
-    10px var(--font-geist-mono),
+    10px var(--font-mono),
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -1192,6 +1192,171 @@ a {
   font-size: 12px;
 }
 
+.recorder-stream {
+  position: relative;
+  min-height: 150px;
+  padding-top: 50px;
+}
+
+.recorder-stream-line {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 93px;
+  color: var(--project-accent, var(--accent));
+}
+
+.recorder-stream-line svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.recorder-stream-line path {
+  fill: none;
+  stroke: color-mix(
+    in srgb,
+    var(--project-accent, var(--accent)) 38%,
+    var(--muted)
+  );
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.recorder-stream-line .recorder-stream-glint {
+  stroke: var(--project-accent, var(--accent));
+  stroke-dasharray: 7 15;
+  stroke-width: 2.5;
+}
+
+.stream-node {
+  position: absolute;
+  top: 66%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--project-accent, var(--accent));
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 5px
+    color-mix(in srgb, var(--project-accent, var(--accent)) 12%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.stream-node-capture {
+  left: 12.5%;
+}
+.stream-node-graphics {
+  left: 37.5%;
+  top: 30%;
+}
+.stream-node-encode {
+  left: 62.5%;
+}
+.stream-node-write {
+  left: 87.5%;
+  top: 44%;
+}
+
+.recorder-stream-stages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.recorder-stream-stage {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 4px;
+}
+
+.recorder-stream-stage > span {
+  color: var(--ink);
+  font: 650 10px/1.3 var(--font-mono);
+}
+
+.recorder-stream-stage strong,
+.recorder-audio-stream strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.recorder-stream-stage small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.recorder-audio-stream {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid
+    color-mix(in srgb, var(--project-accent, var(--accent)) 22%, var(--line));
+}
+
+.recorder-audio-stream strong {
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.audio-source-mark,
+.audio-sync-mark {
+  color: var(--project-accent, var(--accent));
+  font-size: 17px;
+}
+
+.audio-stream-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--project-accent, var(--accent)),
+    color-mix(in srgb, var(--project-accent, var(--accent)) 22%, var(--line))
+  );
+}
+
+@media (max-width: 560px) {
+  .recorder-stream {
+    min-height: 220px;
+    padding-top: 35px;
+  }
+
+  .recorder-stream-line {
+    height: 112px;
+  }
+
+  .recorder-stream-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+
+  .stream-node-graphics {
+    top: 28%;
+  }
+  .stream-node-encode {
+    top: 76%;
+  }
+  .stream-node-write {
+    top: 94%;
+  }
+
+  .recorder-stream-line svg {
+    transform: scaleY(1.3);
+  }
+
+  .recorder-audio-stream {
+    gap: 7px;
+  }
+
+  .recorder-audio-stream strong {
+    font-size: 10px;
+  }
+}
+
 .art-codeaudit,
 .art-health {
   width: 100%;
@@ -1216,7 +1381,7 @@ a {
   margin-bottom: 15px;
   color: var(--muted);
   font:
-    10px var(--font-geist-mono),
+    10px var(--font-mono),
     monospace;
   letter-spacing: 0.06em;
 }
@@ -1227,7 +1392,7 @@ a {
   border-top: 1px solid var(--line);
   color: var(--ink);
   font:
-    15px var(--font-geist-mono),
+    15px var(--font-mono),
     monospace;
 }
 
@@ -1268,7 +1433,7 @@ a {
 .art-camera > .eyebrow {
   margin: 0 0 20px;
   color: var(--muted);
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 10px;
 }
 .portfolio-flow,
@@ -1305,7 +1470,7 @@ a {
   padding-top: 15px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 10px;
 }
 .art-portfolio > small,
@@ -1457,7 +1622,7 @@ a {
 .recorder-stage small {
   color: var(--green);
   font:
-    10px var(--font-geist-mono),
+    10px var(--font-mono),
     monospace;
 }
 .recorder-stage strong {
@@ -1525,7 +1690,7 @@ a {
   gap: 10px;
   color: var(--muted);
   font:
-    10px var(--font-geist-mono),
+    10px var(--font-mono),
     monospace;
 }
 .article-header h1 {
@@ -1567,7 +1732,7 @@ a {
   background: var(--paper-deep);
   color: var(--ink);
   font:
-    12px/1.75 var(--font-geist-mono),
+    12px/1.75 var(--font-mono),
     monospace;
 }
 .article-prose > p,
@@ -1624,7 +1789,7 @@ a {
   font-size: 13px;
 }
 .article-prose pre code {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-mono), monospace;
 }
 .mobile-menu {
   display: none;

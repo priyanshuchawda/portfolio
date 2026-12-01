@@ -15,7 +15,9 @@ describe('Home Page', () => {
     expect(screen.getAllByText(/Computer Engineering/i).length).toBeGreaterThan(
       0,
     );
-    expect(screen.getByText(/B\.Tech, expected 2028/i)).toBeDefined();
+    expect(
+      screen.getByText(/Computer Engineering student graduating in 2028/i),
+    ).toBeDefined();
   });
 
   test('shows the six flagship projects in the requested priority order', () => {

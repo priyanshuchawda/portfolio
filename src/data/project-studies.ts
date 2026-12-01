@@ -314,6 +314,14 @@ export const projectStudies = z.array(studySchema).parse([
       futureHeading: 'Keep refining the site with the work.',
     },
     artwork: 'portfolio',
+    image: {
+      src: '/images/projects/portfolio/portfolio-home-m48.jpg',
+      alt: 'Local desktop screenshot of the portfolio homepage, showing its introduction, original systems illustration and the ScreenRecorder project preview.',
+      caption:
+        'Portfolio homepage · captured from the local production build on 1 Dec 2026',
+      width: 1200,
+      height: 630,
+    },
   },
   {
     slug: 'nimbule',

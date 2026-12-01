@@ -2,214 +2,288 @@ export function EngineeringSignature() {
   return (
     <figure className="engineering-signature">
       <div className="signature-head">
-        <span>Systems · Android · hardware</span>
-        <span>Illustration</span>
+        <span>Systems · software · devices</span>
+        <span>Original illustration</span>
       </div>
       <svg
         aria-hidden="true"
         className="signature-drawing"
-        viewBox="0 0 680 380"
+        viewBox="0 0 680 350"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           <linearGradient
-            id="signature-silicon"
-            x1="285"
-            y1="90"
-            x2="440"
-            y2="260"
+            id="signature-board"
+            x1="250"
+            y1="150"
+            x2="430"
+            y2="300"
           >
-            <stop stopColor="#fff" />
-            <stop offset="1" stopColor="#e2ddfb" />
+            <stop stopColor="var(--signature-board-top)" />
+            <stop offset="1" stopColor="var(--signature-board-side)" />
           </linearGradient>
-          <linearGradient id="signature-glass" x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#d54b31" />
-            <stop offset="1" stopColor="#745de2" />
+          <linearGradient
+            id="signature-core"
+            x1="310"
+            y1="167"
+            x2="380"
+            y2="236"
+          >
+            <stop stopColor="var(--signature-core-top)" />
+            <stop offset="1" stopColor="var(--signature-core-side)" />
+          </linearGradient>
+          <linearGradient id="signature-glow" x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="var(--signature-coral)" />
+            <stop offset="1" stopColor="var(--signature-violet)" />
           </linearGradient>
           <pattern
             id="signature-grid"
-            width="12"
-            height="12"
+            width="18"
+            height="18"
             patternUnits="userSpaceOnUse"
           >
-            <path d="M12 0H0V12" stroke="currentColor" strokeOpacity=".11" />
+            <path d="M18 0H0V18" stroke="currentColor" strokeOpacity=".055" />
           </pattern>
         </defs>
-        <rect
-          x="1"
-          y="1"
-          width="678"
-          height="378"
-          fill="url(#signature-grid)"
+
+        <rect width="680" height="350" fill="url(#signature-grid)" />
+        <path
+          d="M44 300 338 150l298 150-296 42L44 300Z"
+          fill="var(--signature-plane)"
         />
-        <path d="M42 300H638" stroke="currentColor" strokeOpacity=".2" />
+        <path
+          d="m80 300 258-133 261 133-257 36L80 300Z"
+          stroke="currentColor"
+          strokeOpacity=".12"
+        />
 
-        <g className="signature-desktop">
-          <rect
-            x="44"
-            y="74"
-            width="192"
-            height="137"
-            rx="6"
-            fill="var(--signature-surface)"
-            stroke="currentColor"
-            strokeOpacity=".32"
-          />
-          <rect
-            x="55"
-            y="85"
-            width="170"
-            height="104"
-            rx="3"
-            fill="var(--signature-screen)"
-          />
-          <path d="M68 168H213" stroke="currentColor" strokeOpacity=".18" />
+        {/* Screen capture enters the shared processing board. */}
+        <g className="signature-float signature-source">
           <path
-            d="M68 165L89 161L103 166L121 150L137 158L154 133L172 144L185 119L197 126L213 104"
-            stroke="url(#signature-glass)"
-            strokeWidth="2.5"
+            d="m55 104 128-67 100 51-128 68-100-52Z"
+            fill="var(--signature-device-side)"
+            stroke="var(--signature-edge)"
           />
           <path
-            d="M102 211V226M178 211V226M88 226H192"
-            stroke="currentColor"
-            strokeOpacity=".45"
-            strokeWidth="3"
-          />
-          <text
-            x="58"
-            y="103"
-            fill="var(--signature-on-screen)"
-            fontSize="9"
-            letterSpacing="1"
-          >
-            CAPTURE / ENCODE
-          </text>
-        </g>
-
-        <g className="signature-chip">
-          <rect
-            x="267"
-            y="76"
-            width="178"
-            height="178"
-            rx="12"
-            fill="url(#signature-silicon)"
-            stroke="var(--signature-violet)"
-            strokeWidth="2"
-          />
-          <rect
-            x="298"
-            y="107"
-            width="116"
-            height="116"
-            rx="7"
-            fill="var(--signature-core)"
+            d="m64 101 119-62 88 45-119 63-88-46Z"
+            fill="var(--signature-device-screen)"
+            stroke="var(--signature-edge)"
           />
           <path
-            d="M317 126H395V204H317z"
-            stroke="currentColor"
-            strokeOpacity=".22"
+            d="m86 98 84-44 51 27-84 44-51-27Z"
+            fill="var(--signature-screen-panel)"
           />
-          <path d="M337 146H375V184H337z" fill="url(#signature-glass)" />
           <path
-            d="M247 96H267M247 120H267M247 144H267M247 168H267M247 192H267M247 216H267M445 96H465M445 120H465M445 144H465M445 168H465M445 192H465M445 216H465M287 56V76M311 56V76M335 56V76M359 56V76M383 56V76M407 56V76M287 254V274M311 254V274M335 254V274M359 254V274M383 254V274M407 254V274"
+            d="m104 98 26-13m-13 20 44-23m-35 31 24-12"
             stroke="var(--signature-coral)"
             strokeWidth="3"
+            strokeLinecap="round"
           />
-          <circle
-            cx="356"
-            cy="165"
-            r="65"
-            stroke="var(--signature-violet)"
-            strokeOpacity=".3"
+          <path
+            d="m130 157 67 34 61-32"
+            stroke="var(--signature-coral)"
+            strokeOpacity=".7"
+            strokeWidth="2"
+            strokeDasharray="5 6"
           />
         </g>
 
-        <g className="signature-phone">
-          <rect
-            x="492"
-            y="69"
-            width="128"
-            height="198"
-            rx="17"
-            fill="var(--signature-surface)"
-            stroke="currentColor"
-            strokeOpacity=".42"
+        {/* A central compute package sits above a layered board. */}
+        <g className="signature-board">
+          <path
+            d="m226 223 112-58 115 59-112 60-115-61Z"
+            fill="url(#signature-board)"
+            stroke="var(--signature-edge)"
+            strokeWidth="1.5"
+          />
+          <path
+            d="m226 223 115 61v22l-115-61v-22Z"
+            fill="var(--signature-board-side)"
+            stroke="var(--signature-edge)"
+          />
+          <path
+            d="m341 284 112-60v22l-112 60v-22Z"
+            fill="var(--signature-board-side)"
+            stroke="var(--signature-edge)"
+          />
+          <path
+            d="m253 224 87-45 84 44-86 46-85-45Z"
+            stroke="var(--signature-trace)"
             strokeWidth="2"
           />
-          <rect
-            x="502"
-            y="84"
-            width="108"
-            height="165"
-            rx="9"
-            fill="var(--signature-screen)"
-          />
-          <rect
-            x="513"
-            y="101"
-            width="86"
-            height="43"
-            rx="6"
-            fill="var(--signature-widget)"
-          />
-          <circle cx="526" cy="120" r="7" fill="var(--signature-coral)" />
           <path
-            d="M540 116H587M540 126H575"
-            stroke="var(--signature-on-screen)"
-            strokeOpacity=".55"
-            strokeWidth="3"
-          />
-          <rect
-            x="513"
-            y="153"
-            width="86"
-            height="41"
-            rx="6"
-            fill="var(--signature-widget)"
+            d="m267 225 74 39 70-38m-54-60v27m-28-13v26m59-12v25"
+            stroke="var(--signature-trace)"
+            strokeOpacity=".65"
+            strokeWidth="1.5"
           />
           <path
-            d="M523 166H586M523 178H572"
-            stroke="var(--signature-on-screen)"
-            strokeOpacity=".48"
-            strokeWidth="3"
-          />
-          <rect
-            x="513"
-            y="204"
-            width="86"
-            height="32"
-            rx="6"
-            fill="var(--signature-widget)"
+            d="m284 185 57-30 58 30-58 31-57-31Z"
+            fill="var(--signature-core-base)"
+            stroke="var(--signature-violet)"
           />
           <path
-            d="M524 220H586"
-            stroke="var(--signature-on-screen)"
-            strokeOpacity=".48"
-            strokeWidth="3"
+            d="m284 185 57 31v11l-57-31v-11Zm57 31 58-31v11l-58 31v-11Z"
+            fill="var(--signature-core-side)"
+          />
+          <path
+            d="m307 173 34-18 35 19-35 19-34-20Z"
+            fill="url(#signature-core)"
+            stroke="var(--signature-coral)"
+            strokeWidth="1.5"
+          />
+          <path
+            d="m317 174 24-13 24 13-24 13-24-13Z"
+            fill="url(#signature-glow)"
+          />
+          {Array.from({ length: 7 }, (_, index) => (
+            <g key={index} stroke="var(--signature-edge)" strokeWidth="2">
+              <path d={`m${238 + index * 13} ${229 + index * 7} -7 4v11`} />
+              <path d={`m${354 + index * 13} ${277 - index * 7} 7 4v11`} />
+            </g>
+          ))}
+        </g>
+
+        {/* Mobile widgets and camera optics connect as different device work. */}
+        <g className="signature-float signature-phone">
+          <g transform="rotate(-7 572 181)">
+            <rect
+              x="516"
+              y="86"
+              width="112"
+              height="190"
+              rx="20"
+              fill="var(--signature-device-side)"
+              stroke="var(--signature-edge)"
+              strokeWidth="1.5"
+            />
+            <rect
+              x="522"
+              y="92"
+              width="100"
+              height="178"
+              rx="15"
+              fill="var(--signature-device-screen)"
+            />
+            <rect
+              x="529"
+              y="108"
+              width="86"
+              height="48"
+              rx="9"
+              fill="var(--signature-screen-panel)"
+            />
+            <circle cx="543" cy="124" r="5" fill="var(--signature-coral)" />
+            <path
+              d="M556 122h45m-45 9h30"
+              stroke="var(--signature-on-screen)"
+              strokeOpacity=".62"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <rect
+              x="529"
+              y="164"
+              width="40"
+              height="40"
+              rx="8"
+              fill="var(--signature-widget)"
+            />
+            <rect
+              x="575"
+              y="164"
+              width="40"
+              height="40"
+              rx="8"
+              fill="var(--signature-widget)"
+            />
+            <circle
+              cx="549"
+              cy="184"
+              r="9"
+              fill="var(--signature-violet)"
+              fillOpacity=".55"
+            />
+            <path
+              d="M584 190c5-12 12-12 20 0"
+              stroke="var(--signature-coral)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <rect
+              x="529"
+              y="212"
+              width="86"
+              height="43"
+              rx="8"
+              fill="var(--signature-widget)"
+            />
+            <path
+              d="M541 226h61m-61 9h42"
+              stroke="var(--signature-on-screen)"
+              strokeOpacity=".5"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+          </g>
+          <path
+            d="m492 271 65 29 67-37"
+            stroke="var(--signature-violet)"
+            strokeOpacity=".8"
+            strokeWidth="2"
+            strokeDasharray="5 6"
+          />
+        </g>
+        <g className="signature-optics">
+          <circle
+            cx="140"
+            cy="267"
+            r="35"
+            fill="var(--signature-lens-ring)"
+            stroke="var(--signature-coral)"
+            strokeWidth="2"
+          />
+          <circle
+            cx="140"
+            cy="267"
+            r="26"
+            fill="var(--signature-lens-middle)"
+            stroke="var(--signature-edge)"
+          />
+          <circle
+            cx="140"
+            cy="267"
+            r="16"
+            fill="var(--signature-lens-core)"
+            stroke="var(--signature-violet)"
+          />
+          <circle cx="135" cy="261" r="4" fill="var(--signature-highlight)" />
+          <path
+            d="m176 267 48 24"
+            stroke="var(--signature-coral)"
+            strokeOpacity=".7"
+            strokeWidth="2"
+            strokeDasharray="5 6"
           />
         </g>
 
-        <path
-          d="M236 146H252M460 168H480"
-          stroke="currentColor"
-          strokeOpacity=".36"
-          strokeDasharray="3 6"
-        />
-        <path
-          d="M45 327H112L130 311L149 341L168 318L189 327H255M421 327H475L493 309L512 341L530 327H636"
-          stroke="currentColor"
-          strokeOpacity=".6"
-          strokeWidth="2"
-        />
-        <circle cx="254" cy="327" r="4" fill="var(--signature-coral)" />
-        <circle cx="421" cy="327" r="4" fill="var(--signature-violet)" />
+        <g className="signature-labels" fill="currentColor">
+          <text x="57" y="184">
+            CAPTURE
+          </text>
+          <text x="303" y="322">
+            COMPUTE
+          </text>
+          <text x="554" y="284">
+            ANDROID
+          </text>
+          <text x="89" y="316">
+            OPTICS
+          </text>
+        </g>
       </svg>
-      <figcaption>
-        An original illustration across desktop, mobile and hardware; it is not
-        a product screenshot.
-      </figcaption>
+      <figcaption>Native software, mobile devices and hardware.</figcaption>
     </figure>
   );
 }

@@ -7,7 +7,6 @@ import { featuredProjects } from '@/data/project-studies';
 import { siteConfig } from '@/lib/site';
 import { buildMetadata } from '@/lib/metadata';
 import { getWebPageStructuredData } from '@/lib/structured-data';
-import './home.css';
 import './home-v3.css';
 
 export const metadata: Metadata = buildMetadata({
@@ -19,7 +18,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function Home() {
   return (
-    <main id="main-content" className="home-main home-v2 home-v3">
+    <main id="main-content" className="home-main home-v3">
       <StructuredData
         data={getWebPageStructuredData({
           name: 'Priyanshu Chawda — Computer Engineering student',
@@ -31,22 +30,18 @@ export default function Home() {
       />
 
       <div className="page-wrap">
-        <section
-          className="home-v2-hero home-v3-hero"
-          aria-labelledby="home-title"
-        >
-          <div className="home-v2-intro">
+        <section className="home-v3-hero" aria-labelledby="home-title">
+          <div className="home-v3-intro">
             <p className="eyebrow">Computer Engineering · Pune, India</p>
             <h1 id="home-title">
               Priyanshu <br />
               Chawda<span>.</span>
             </h1>
-            <p className="home-v2-lede">
-              I’m studying Computer Engineering (B.Tech, expected 2028). I build
-              native software, Android apps and on-device AI tools, and I like
-              finding out how they behave on real hardware.
+            <p className="home-v3-lede">
+              I’m a Computer Engineering student graduating in 2028. I build
+              native apps, explore on-device AI and test on real hardware.
             </p>
-            <div className="home-v2-actions">
+            <div className="home-v3-actions">
               <Link className="button-primary" href="/projects">
                 Explore projects <span aria-hidden="true">↗</span>
               </Link>
@@ -59,11 +54,8 @@ export default function Home() {
           <EngineeringSignature />
         </section>
 
-        <section
-          className="home-v2-work home-v3-work"
-          aria-labelledby="work-title"
-        >
-          <div className="home-v2-section-head">
+        <section className="home-v3-work" aria-labelledby="work-title">
+          <div className="home-v3-section-head">
             <div>
               <p className="eyebrow">A selection of current work</p>
               <h2 id="work-title">Projects</h2>
@@ -110,7 +102,7 @@ export default function Home() {
             <small>What I’m building and learning</small>
           </Link>
         </section>
-        <p className="home-v2-writing-link">
+        <p className="home-v3-writing-link">
           More about me on <Link href="/about">About</Link>, or browse the{' '}
           <Link href="/writing">writing archive</Link>.
         </p>
