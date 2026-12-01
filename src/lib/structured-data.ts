@@ -199,6 +199,28 @@ export function getProjectStructuredData(project: Project) {
 export function getStudyStructuredData(
   study: PortfolioStudy,
 ): WithContext<SoftwareSourceCode> {
+  const languageNames = new Set([
+    'C',
+    'C++',
+    'C++20',
+    'C#',
+    'Java',
+    'JavaScript',
+    'TypeScript',
+    'Python',
+    'Kotlin',
+    'Rust',
+    'Go',
+    'Swift',
+  ]);
+  const programmingLanguages = [
+    ...new Set(
+      study.technologies
+        .filter((technology) => languageNames.has(technology))
+        .map((technology) => (technology === 'C++20' ? 'C++' : technology)),
+    ),
+  ];
+
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
@@ -207,7 +229,9 @@ export function getStudyStructuredData(
     description: study.summary,
     url: `${siteConfig.url}/projects/${study.slug}`,
     codeRepository: study.href,
-    programmingLanguage: [...study.technologies],
+    ...(programmingLanguages.length > 0
+      ? { programmingLanguage: programmingLanguages }
+      : {}),
     author: {
       '@type': 'Person',
       '@id': `${siteConfig.url}/#person`,

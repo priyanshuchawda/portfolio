@@ -20,6 +20,29 @@ test('homepage identity, theme control, and compact navigation work', async ({
   expect(errors).toEqual([]);
 });
 
+test('skip link, theme control, and native mobile navigation work by keyboard', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const skipLink = page.getByRole('link', { name: 'Skip to main content' });
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#main-content$/);
+
+  const darkThemeButton = page.getByRole('button', { name: 'Use dark theme' });
+  await darkThemeButton.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileMenu = page.locator('.mobile-menu');
+  await mobileMenu.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(mobileMenu).toHaveJSProperty('open', true);
+});
+
 test('case study and MDX article expose expected media and content', async ({
   page,
 }) => {

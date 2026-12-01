@@ -153,7 +153,28 @@ describe('SEO indexing contract', () => {
     });
   });
 
-  test('keeps search and AI citation bots crawlable while blocking bulk scrapers', () => {
+  test('keeps the reviewed browser security headers in place', async () => {
+    const headerRules =
+      typeof nextConfig.headers === 'function'
+        ? await nextConfig.headers()
+        : [];
+    const siteRule = headerRules.find((rule) => rule.source === '/(.*)');
+    const headers = new Map(
+      siteRule?.headers.map(({ key, value }) => [key.toLowerCase(), value]),
+    );
+
+    expect(headers.get('content-security-policy')).toContain(
+      "default-src 'self'",
+    );
+    expect(headers.get('x-content-type-options')).toBe('nosniff');
+    expect(headers.get('x-frame-options')).toBe('DENY');
+    expect(headers.get('referrer-policy')).toBe(
+      'strict-origin-when-cross-origin',
+    );
+    expect(headers.get('x-xss-protection')).toBe('0');
+  });
+
+  test('separates search, training preference, and user-requested fetchers without changing permissions', () => {
     const rules = robots().rules;
     const googleRule = Array.isArray(rules)
       ? rules.find((rule) => rule.userAgent.includes('Googlebot'))
@@ -161,8 +182,14 @@ describe('SEO indexing contract', () => {
     const bingRule = Array.isArray(rules)
       ? rules.find((rule) => rule.userAgent.includes('Bingbot'))
       : undefined;
-    const aiRule = Array.isArray(rules)
+    const searchAiRule = Array.isArray(rules)
+      ? rules.find((rule) => rule.userAgent.includes('OAI-SearchBot'))
+      : undefined;
+    const trainingRule = Array.isArray(rules)
       ? rules.find((rule) => rule.userAgent.includes('GPTBot'))
+      : undefined;
+    const userFetchRule = Array.isArray(rules)
+      ? rules.find((rule) => rule.userAgent.includes('ChatGPT-User'))
       : undefined;
     const bulkRule = Array.isArray(rules)
       ? rules.find((rule) => rule.userAgent.includes('CCBot'))
@@ -173,7 +200,11 @@ describe('SEO indexing contract', () => {
 
     expect(googleRule?.allow).toBe('/');
     expect(bingRule?.allow).toBe('/');
-    expect(aiRule?.allow).toBe('/');
+    expect(searchAiRule?.allow).toBe('/');
+    expect(trainingRule?.allow).toBe('/');
+    expect(userFetchRule?.allow).toBe('/');
+    expect(searchAiRule?.userAgent).not.toContain('GPTBot');
+    expect(trainingRule?.userAgent).not.toContain('OAI-SearchBot');
     expect(googleRule?.disallow).toContain('/cdn-cgi/');
     expect(bingRule?.disallow).toContain('/cdn-cgi/');
     expect(wildcardRule?.disallow).toContain('/cdn-cgi/');
@@ -271,6 +302,16 @@ describe('SEO indexing contract', () => {
     expect(writingEntry?.lastModified).toEqual(
       new Date(writingPosts[0].updatedAt),
     );
+    expect(
+      entries.filter(
+        (entry) => entry.url === `${siteConfig.url}/projects/nimbule`,
+      ),
+    ).toHaveLength(1);
+    expect(
+      entries.find(
+        (entry) => entry.url === `${siteConfig.url}/projects/nimbule`,
+      )?.lastModified,
+    ).toBeUndefined();
   });
 
   test('generates FAQ, project list, and service catalog schema', () => {
@@ -293,6 +334,30 @@ describe('SEO indexing contract', () => {
       expect(schema.name).toBe(study.name);
       expect(schema.codeRepository).toBe(study.href);
       expect(schema.url).toBe(getProjectUrl(study.slug));
+      if (schema.programmingLanguage) {
+        expect(schema.programmingLanguage).toEqual(
+          expect.arrayContaining(
+            study.technologies.filter((technology) =>
+              [
+                'C',
+                'C++',
+                'C#',
+                'Java',
+                'JavaScript',
+                'TypeScript',
+                'Python',
+                'Kotlin',
+                'Rust',
+                'Go',
+                'Swift',
+              ].includes(technology),
+            ),
+          ),
+        );
+        expect(schema.programmingLanguage).not.toContain('Next.js');
+        expect(schema.programmingLanguage).not.toContain('OAuth');
+        expect(schema.programmingLanguage).not.toContain('Android');
+      }
     });
   });
 
@@ -501,7 +566,8 @@ describe('SEO indexing contract', () => {
       dates: '2024–2028',
       location: 'Pune, India',
     });
-    expect(aiProfile.lastUpdated).toBe(siteConfig.lastUpdated);
+    expect(aiProfile).not.toHaveProperty('lastUpdated');
+    expect(aiProfile.keyPages).toContain(`${siteConfig.url}/services`);
   });
 
   test('legacy RepoSentinel project URL redirects to the CodeAudit project URL', async () => {

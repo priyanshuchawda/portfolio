@@ -1,9 +1,9 @@
 export const projectMilestones = [
   {
-    title: 'ScreenRecorder release and performance work',
+    title: 'ScreenRecorder v0.3.17 release',
     category: 'Native systems',
     summary:
-      'The public repository documents a five-minute 1080p60 recording run and a release test suite. The result is scoped to that run; sustained 60 FPS and battery reliability are not established.',
+      'The release improves audio/video timestamp alignment after slow mux writes and reports all 164 CTest checks passed. It adds no new benchmark result.',
     href: 'https://github.com/priyanshuchawda/screen-recorder',
     label: 'Review the evidence',
   },
@@ -11,7 +11,7 @@ export const projectMilestones = [
     title: 'Retenqo v0.1.4 Android release',
     category: 'Android',
     summary:
-      'The release notes report JVM and instrumentation tests plus an Android 16 upgrade check on one device. The portfolio has not rerun those checks.',
+      'The v0.1.4 release reports 114 JVM tests, six instrumentation tests and an Android 16 upgrade check on one device.',
     href: 'https://github.com/priyanshuchawda/retenqo/releases/tag/v0.1.4',
     label: 'View release notes',
   },
@@ -19,7 +19,7 @@ export const projectMilestones = [
     title: 'CodeAudit public releases',
     category: 'Developer tools',
     summary:
-      'The public repository includes releases for a read-only MCP code-audit tool. Heuristic findings are not a substitute for a full security review.',
+      'Published releases v0.1.1–v0.1.5 for a read-only repository review tool built around MCP.',
     href: 'https://github.com/priyanshuchawda/codeaudit/releases',
     label: 'View releases',
   },

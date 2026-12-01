@@ -102,7 +102,11 @@ export default function ResumePage() {
         </div>
         <div className="resume-project-list">
           {featuredStudies.map((study) => (
-            <article className="resume-project" key={study.slug}>
+            <article
+              className="resume-project"
+              data-resume-project={study.slug}
+              key={study.slug}
+            >
               <div>
                 <h3>
                   <Link href={`/projects/${study.slug}`}>{study.name}</Link>

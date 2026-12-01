@@ -10,6 +10,7 @@ const studySchema = z.object({
   question: z.string().min(20),
   approach: z.array(z.string().min(10)).min(2),
   evidence: z.string().min(20),
+  evidenceHighlight: z.string().min(20).optional(),
   limitation: z.string().min(20),
   technologies: z.array(z.string().min(1)).min(2),
   href: z.string().url(),
@@ -73,6 +74,8 @@ export const projectStudies = z.array(studySchema).parse([
     ],
     evidence:
       'The repository reports 164 release tests and one five-minute 1080p60 run averaging about 39.5 FPS. Its hardware lab documents CPU, GPU, memory, timing and power instrumentation; the available traces have different scopes and are not a matched performance baseline. The repository test suite was not rerun for this portfolio.',
+    evidenceHighlight:
+      'The v0.3.17 release improves audio/video timestamp alignment after slow mux writes and reports all 164 CTest checks passed. The release adds no new benchmark result.',
     limitation:
       'The run does not establish sustained 60 FPS or energy efficiency. Battery-dependent motion reliability remains an open issue; broader same-controller recovery and desktop GUI validation are still required.',
     technologies: [
@@ -440,6 +443,7 @@ export const portfolioProjects = projectStudies.map((study) => ({
   technologies: study.technologies,
   summary: study.summary,
   proof: study.evidence,
+  evidenceHighlight: study.evidenceHighlight,
   evidence: study.evidence,
   href: `/projects/${study.slug}`,
   sourceUrl: study.href,

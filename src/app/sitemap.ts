@@ -24,12 +24,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === '/' ? 1 : 0.8,
   }));
 
-  const projectEntries = projects.map((project) => ({
-    url: `${siteConfig.url}/projects/${project.slug}`,
-    lastModified: new Date(project.updatedAt),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
+  const projectEntriesByUrl = new Map<string, MetadataRoute.Sitemap[number]>();
+
+  for (const project of projects) {
+    const url = `${siteConfig.url}/projects/${project.slug}`;
+    projectEntriesByUrl.set(url, {
+      url,
+      lastModified: new Date(project.updatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    });
+  }
+
+  for (const study of projectStudies) {
+    const url = `${siteConfig.url}/projects/${study.slug}`;
+    if (!projectEntriesByUrl.has(url)) {
+      projectEntriesByUrl.set(url, {
+        url,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      });
+    }
+  }
 
   const writingEntries = writingPosts.map((post) => ({
     url: `${siteConfig.url}/writing/${post.slug}`,
@@ -38,21 +54,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const existingProjectSlugs = new Set<string>(
-    projects.map((project) => project.slug),
-  );
-  const additionalProjectEntries = projectStudies
-    .filter((study) => !existingProjectSlugs.has(study.slug))
-    .map((study) => ({
-      url: `${siteConfig.url}/projects/${study.slug}`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    }));
-
-  return [
-    ...staticEntries,
-    ...projectEntries,
-    ...additionalProjectEntries,
-    ...writingEntries,
-  ];
+  return [...staticEntries, ...projectEntriesByUrl.values(), ...writingEntries];
 }

@@ -13,6 +13,7 @@ const publicPagePaths = [
   '/resume',
   '/achievements',
   '/contact',
+  '/services',
 ];
 
 export function getAiProfile() {
@@ -61,7 +62,6 @@ export function getAiProfile() {
       linkedin: profile.links.linkedin,
       github: profile.links.github,
     },
-    lastUpdated: siteConfig.lastUpdated,
   } as const;
 }
 

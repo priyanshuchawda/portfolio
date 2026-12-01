@@ -109,7 +109,9 @@ export const profile = {
         'Media Foundation',
         'Concurrency',
       ],
-      project: { label: 'ScreenRecorder', href: '/projects/screen-recorder' },
+      projects: [
+        { label: 'ScreenRecorder', href: '/projects/screen-recorder' },
+      ],
     },
     {
       title: 'Android development',
@@ -120,7 +122,11 @@ export const profile = {
         'Camera2',
         'Jetpack Compose',
       ],
-      project: { label: 'Nimbule and Android work', href: '/projects' },
+      projects: [
+        { label: 'Nimbule', href: '/projects/nimbule' },
+        { label: 'VeloxCamera', href: '/projects/velox-camera' },
+        { label: 'GemmaControl', href: '/projects/gemma-control' },
+      ],
     },
     {
       title: 'Applied AI',
@@ -130,15 +136,18 @@ export const profile = {
         'On-device inference',
         'Model evaluation',
       ],
-      project: { label: 'GemmaControl', href: '/projects/gemma-control' },
+      projects: [{ label: 'GemmaControl', href: '/projects/gemma-control' }],
     },
     {
       title: 'Web and API infrastructure',
       technologies: ['TypeScript', 'React', 'Next.js', 'MCP', 'OAuth PKCE'],
-      project: {
-        label: 'Portfolio and Google Health MCP',
-        href: '/projects/google-health-mcp',
-      },
+      projects: [
+        { label: 'Portfolio', href: '/projects/portfolio' },
+        {
+          label: 'Google Health MCP',
+          href: '/projects/google-health-mcp',
+        },
+      ],
     },
   ],
   links: {

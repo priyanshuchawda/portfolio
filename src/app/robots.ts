@@ -1,24 +1,32 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/site';
 
-const searchAndCitationBots = [
+// Keep search/citation, training-preference, and user-requested fetchers in
+// separate groups so their existing allow/deny outcomes remain explicit.
+const searchCrawlers = [
   'Googlebot',
-  'Google-Extended',
   'Bingbot',
   'Applebot',
   'OAI-SearchBot',
-  'GPTBot',
-  'ChatGPT-User',
   'PerplexityBot',
-  'Perplexity-User',
   'Claude-SearchBot',
-  'ClaudeBot',
-  'Claude-User',
   'anthropic-ai',
   'DuckAssistBot',
-  'MistralAI-User',
   'Meta-ExternalFetcher',
   'archive.org_bot',
+] as const;
+
+const trainingPreferenceTokens = [
+  'Google-Extended',
+  'GPTBot',
+  'ClaudeBot',
+] as const;
+
+const userRequestedRetrievalAgents = [
+  'ChatGPT-User',
+  'Perplexity-User',
+  'Claude-User',
+  'MistralAI-User',
 ] as const;
 
 const bulkTrainingBots = [
@@ -37,7 +45,17 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: [...searchAndCitationBots],
+        userAgent: [...searchCrawlers],
+        allow: '/',
+        disallow: ['/cdn-cgi/'],
+      },
+      {
+        userAgent: [...trainingPreferenceTokens],
+        allow: '/',
+        disallow: ['/cdn-cgi/'],
+      },
+      {
+        userAgent: [...userRequestedRetrievalAgents],
         allow: '/',
         disallow: ['/cdn-cgi/'],
       },

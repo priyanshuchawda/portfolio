@@ -50,7 +50,11 @@ export function ProjectFeature({
         <p className="project-feature-technologies">
           {project.technologies.slice(0, 4).join(' · ')}
         </p>
-        {showProof ? <p className="project-proof">{project.proof}</p> : null}
+        {showProof ? (
+          <p className="project-proof">
+            {project.evidenceHighlight ?? project.proof}
+          </p>
+        ) : null}
         <p className="project-status">{project.status}</p>
         <div className="project-feature-actions">
           <Link className="project-link" href={project.href}>

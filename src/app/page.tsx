@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ProjectFeature } from '@/components/portfolio/ProjectFeature';
+import { HomeIdentityArtwork } from '@/components/portfolio/HomeIdentityArtwork';
 import { StructuredData } from '@/components/StructuredData';
 import { projectMilestones } from '@/data/achievements';
 import { featuredProjects } from '@/data/project-studies';
@@ -33,15 +34,16 @@ export default function Home() {
       <div className="page-wrap">
         <section className="home-v3-hero" aria-labelledby="home-title">
           <div className="home-v3-intro">
-            <p className="eyebrow">Computer Engineering · Pune, India</p>
+            <p className="eyebrow">
+              Computer Engineering student · Pune, India
+            </p>
             <h1 id="home-title">Priyanshu Chawda</h1>
             <p className="home-v3-lede">
               I build native Windows software and Android apps, and explore
               on-device AI and the systems behind it.
             </p>
             <p className="home-v3-education">
-              B.Tech in Computer Engineering ·{' '}
-              {profile.educationDetails.institution} ·{' '}
+              B.Tech · {profile.educationDetails.institution} ·{' '}
               {profile.educationDetails.dates}
             </p>
             <div className="home-v3-actions">
@@ -66,6 +68,7 @@ export default function Home() {
               <a href={`mailto:${siteConfig.email}`}>Email</a>
             </nav>
           </div>
+          <HomeIdentityArtwork />
         </section>
 
         <section
@@ -87,7 +90,7 @@ export default function Home() {
               project={featuredProjects[0]}
               index={0}
               headingLevel={3}
-              showProof={false}
+              showProof
             />
           </div>
 
@@ -105,6 +108,9 @@ export default function Home() {
                   <p className="home-project-summary">{project.description}</p>
                   <p className="home-project-technologies">
                     {project.technologies.slice(0, 4).join(' · ')}
+                  </p>
+                  <p className="home-project-status">
+                    {getProjectStatusLabel(project.status)}
                   </p>
                 </div>
                 <div className="home-project-actions">
@@ -128,9 +134,13 @@ export default function Home() {
               <article className="home-skill-group" key={group.title}>
                 <h3>{group.title}</h3>
                 <p>{group.technologies.join(' · ')}</p>
-                <Link href={group.project.href}>
-                  {group.project.label} <span aria-hidden="true">↗</span>
-                </Link>
+                <div className="home-skill-project-links">
+                  {group.projects.map((project) => (
+                    <Link href={project.href} key={project.href}>
+                      {project.label} <span aria-hidden="true">↗</span>
+                    </Link>
+                  ))}
+                </div>
               </article>
             ))}
           </div>
@@ -141,20 +151,11 @@ export default function Home() {
           aria-labelledby="milestones-title"
         >
           <div className="home-v3-section-head">
-            <h2 id="milestones-title">Education &amp; milestones</h2>
+            <h2 id="milestones-title">Selected milestones</h2>
             <Link href="/achievements">All milestones</Link>
           </div>
           <div className="home-milestones-grid">
-            <article className="home-education">
-              <p className="eyebrow">Education</p>
-              <h3>{profile.educationDetails.degree}</h3>
-              <p>{profile.educationDetails.institution}</p>
-              <p>
-                {profile.educationDetails.dates} ·{' '}
-                {profile.educationDetails.location}
-              </p>
-            </article>
-            {projectMilestones.slice(0, 2).map((milestone) => (
+            {projectMilestones.map((milestone) => (
               <article className="home-milestone" key={milestone.title}>
                 <p className="eyebrow">{milestone.category}</p>
                 <h3>{milestone.title}</h3>
@@ -213,4 +214,18 @@ export default function Home() {
       </div>
     </main>
   );
+}
+
+function getProjectStatusLabel(status: string) {
+  if (/^Released/i.test(status)) {
+    return /ongoing|active/i.test(status)
+      ? 'Released · active work'
+      : 'Released';
+  }
+  if (/^Active/i.test(status) || /active engineering/i.test(status)) {
+    return 'In active development';
+  }
+  if (/^Experimental/i.test(status)) return 'Research';
+  if (/documented/i.test(status)) return 'Implementation documented';
+  return status;
 }
