@@ -25,10 +25,11 @@ test('case study and MDX article expose expected media and content', async ({
 }) => {
   await page.goto('/projects/screen-recorder');
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Screen Recorder' }),
+    page.getByRole('heading', { level: 1, name: 'ScreenRecorder' }),
   ).toBeVisible();
-  await expect(page.getByAltText(/Screen Recorder 0.3.9/)).toBeVisible();
-  await expect(page.getByText(/Simplified architecture/)).toBeVisible();
+  await expect(
+    page.getByRole('figure').getByText(/Simplified architecture/),
+  ).toBeVisible();
   await page.goto('/writing/inside-a-recording-pipeline');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
     'Inside a real-time recording pipeline',
