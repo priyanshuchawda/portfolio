@@ -12,7 +12,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContactPage() {
   return (
-    <main id="main-content" className="page-wrap">
+    <main id="main-content" className="page-wrap contact-page">
       <StructuredData
         data={getWebPageStructuredData({
           name: 'Contact Priyanshu Chawda',

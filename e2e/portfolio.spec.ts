@@ -8,14 +8,14 @@ test('homepage identity, theme control, and compact navigation work', async ({
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Priyanshu Chawda' }),
+    page.getByRole('heading', { level: 1, name: /Priyanshu Chawda/ }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: /Explore my work/i }),
+    page.getByRole('link', { name: /Explore projects/i }),
   ).toHaveAttribute('href', '/projects');
-  await page.getByLabel('Color theme').selectOption('dark');
+  await page.getByRole('button', { name: 'Use dark theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByLabel('Color theme').selectOption('light');
+  await page.getByRole('button', { name: 'Use light theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(errors).toEqual([]);
 });
@@ -75,6 +75,20 @@ test('every sitemap URL resolves to a successful page', async ({ request }) => {
   for (const path of urls) {
     const response = await request.get(path);
     expect(response.status(), `${path} should resolve`).toBe(200);
+  }
+});
+
+test('retired design-concept routes are not part of the release', async ({
+  request,
+}) => {
+  for (const path of [
+    '/design-concepts',
+    '/design-concepts/precision',
+    '/design-concepts/journal',
+    '/design-concepts/workbench',
+  ]) {
+    const response = await request.get(path);
+    expect(response.status(), `${path} should be retired`).toBe(404);
   }
 });
 

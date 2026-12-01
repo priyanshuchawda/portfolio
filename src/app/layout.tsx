@@ -6,6 +6,7 @@ import { StructuredData } from '@/components/StructuredData';
 import { siteConfig } from '@/lib/site';
 import { baseStructuredData } from '@/lib/structured-data';
 import './globals.css';
+import './brand-system.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

@@ -45,7 +45,7 @@ const experiments = [
 
 export default function LabPage() {
   return (
-    <main id="main-content" className="page-wrap">
+    <main id="main-content" className="page-wrap lab-page">
       <StructuredData
         data={getWebPageStructuredData({
           name: 'Engineering Lab — Priyanshu Chawda',

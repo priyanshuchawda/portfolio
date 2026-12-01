@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function NowPage() {
   return (
-    <main id="main-content" className="page-wrap">
+    <main id="main-content" className="page-wrap now-page">
       <StructuredData
         data={getWebPageStructuredData({
           name: 'Now — Priyanshu Chawda',

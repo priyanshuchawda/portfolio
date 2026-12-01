@@ -21,6 +21,7 @@
   ],
   "ignorePatterns": [
     "docs/portfolio-v2/M4/evidence/reports/*.json",
+    "output/playwright/**",
     "test-results/**"
   ]
 }

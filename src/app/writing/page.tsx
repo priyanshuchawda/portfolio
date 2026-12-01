@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function WritingPage() {
   return (
-    <main id="main-content" className="page-wrap">
+    <main id="main-content" className="page-wrap writing-index-page">
       <StructuredData
         data={getWebPageStructuredData({
           name: 'Technical notes by Priyanshu Chawda',

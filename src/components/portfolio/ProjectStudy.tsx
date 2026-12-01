@@ -22,7 +22,10 @@ export function ProjectStudy({ study }: { study: PortfolioStudy }) {
   };
 
   return (
-    <main id="main-content" className="page-wrap">
+    <main
+      id="main-content"
+      className={`page-wrap project-case project-case-${study.slug}`}
+    >
       <nav aria-label="Breadcrumb" className="eyebrow article-breadcrumb">
         <Link href="/">Home</Link> / <Link href="/projects">Work</Link> /{' '}
         {study.name}

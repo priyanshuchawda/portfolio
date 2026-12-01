@@ -12,7 +12,9 @@ describe('Home Page', () => {
     expect(
       screen.getByRole('heading', { name: /Priyanshu Chawda/i }),
     ).toBeDefined();
-    expect(screen.getByText(/Computer Engineering student/i)).toBeDefined();
+    expect(screen.getAllByText(/Computer Engineering/i).length).toBeGreaterThan(
+      0,
+    );
     expect(screen.getByText(/B\.Tech, expected 2028/i)).toBeDefined();
   });
 
@@ -38,16 +40,14 @@ describe('Home Page', () => {
   test('provides navigation to work, about and writing', () => {
     render(<Home />);
     expect(
-      screen.getAllByRole('link', { name: /Explore my work/i }).length,
+      screen.getAllByRole('link', { name: /Explore projects/i }).length,
     ).toBeGreaterThan(0);
     expect(
-      screen
-        .getByRole('link', { name: /Background and interests/i })
-        .getAttribute('href'),
+      screen.getByRole('link', { name: /About/i }).getAttribute('href'),
     ).toBe('/about');
     expect(
       screen
-        .getByRole('link', { name: /all technical notes/i })
+        .getByRole('link', { name: /writing archive/i })
         .getAttribute('href'),
     ).toBe('/writing');
   });

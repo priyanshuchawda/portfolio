@@ -1,40 +1,63 @@
 import { RecorderArchitecture } from './RecorderArchitecture';
 
-export function ProjectArtwork({
-  kind,
-}: {
-  kind:
-    | 'recorder'
-    | 'memory'
-    | 'protocol'
-    | 'audit'
-    | 'environment'
-    | 'assistant'
-    | 'portfolio'
-    | 'widgets'
-    | 'camera';
-}) {
+type ArtworkKind =
+  | 'recorder'
+  | 'memory'
+  | 'protocol'
+  | 'audit'
+  | 'environment'
+  | 'assistant'
+  | 'portfolio'
+  | 'widgets'
+  | 'camera';
+
+export function ProjectArtwork({ kind }: { kind: ArtworkKind }) {
   if (kind === 'portfolio') {
     return (
       <div
         className="art-portfolio"
         role="img"
-        aria-label="Portfolio architecture diagram: typed content passes through validation into statically rendered pages, metadata, RSS and structured data."
+        aria-label="Illustrative portfolio design system study showing a page layout, project previews and this website's palette; not a screenshot."
       >
-        <p className="eyebrow">Portfolio · build path</p>
-        <div className="portfolio-flow">
-          <span>Typed content</span>
-          <i>→</i>
-          <span>Validation</span>
-          <i>→</i>
-          <span>Static pages</span>
+        <p className="eyebrow">Portfolio · design system study</p>
+        <div className="portfolio-composition">
+          <div className="portfolio-window">
+            <div className="portfolio-window-top" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="portfolio-window-body">
+              <aside aria-hidden="true">
+                <b />
+                <b />
+                <b />
+                <b />
+              </aside>
+              <div className="portfolio-window-main">
+                <span>Selected work</span>
+                <strong>
+                  Software,
+                  <br />
+                  systems &amp; devices
+                </strong>
+                <div aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="portfolio-swatches" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <span>Type · color · layout</span>
+          </div>
         </div>
-        <div className="portfolio-output">
-          <span>Metadata</span>
-          <span>RSS</span>
-          <span>Structured data</span>
-        </div>
-        <small>Diagram · generated from the website architecture</small>
+        <small>Illustrative layout study · not a captured page</small>
       </div>
     );
   }
@@ -44,19 +67,32 @@ export function ProjectArtwork({
       <div
         className="art-widgets"
         role="img"
-        aria-label="Nimbule engineering diagram: device events feed widget updates, rendering and Android home-screen surfaces."
+        aria-label="Illustrative Android widget composition for Nimbule. The sample time, calendar item and music label are synthetic demonstration content, not a product screenshot."
       >
-        <p className="eyebrow">Nimbule · widget lifecycle</p>
-        <div className="widget-flow">
-          <span>Device events</span>
-          <i>→</i>
-          <span>Widget updates</span>
-          <i>→</i>
-          <span>Bitmap rendering</span>
-          <i>→</i>
-          <span>Home screen</span>
+        <p className="eyebrow">Nimbule · widget studies</p>
+        <div className="widget-composition">
+          <div className="widget-time">
+            <span>Tuesday</span>
+            <strong>10:28</strong>
+            <small>Illustrative local time</small>
+          </div>
+          <div className="widget-calendar">
+            <span>UP NEXT</span>
+            <strong>Design review</strong>
+            <small>Calendar example · synthetic</small>
+          </div>
+          <div className="widget-music">
+            <i aria-hidden="true">▶</i>
+            <span>
+              <strong>Now playing</strong>
+              <small>Sample audio · demo</small>
+            </span>
+            <b aria-hidden="true">•••</b>
+          </div>
         </div>
-        <small>Engineering diagram · not an application screenshot</small>
+        <small>
+          Illustrative widget layout · all sample content is synthetic
+        </small>
       </div>
     );
   }
@@ -66,16 +102,16 @@ export function ProjectArtwork({
       <div
         className="art-camera"
         role="img"
-        aria-label="VeloxCamera research diagram: Camera2 device capabilities inform a planned CameraX capture path. GPU image processing is future work."
+        aria-label="VeloxCamera research illustration: camera lens and sensor geometry with a device capability audit. A CameraX application and GPU image processing are future work."
       >
         <p className="eyebrow">VeloxCamera · device research</p>
         <div className="camera-lens" aria-hidden="true">
           <i />
         </div>
         <div className="camera-flow">
-          <span>Camera2 audit</span>
-          <i>→</i>
-          <span>Planned CameraX app</span>
+          <span>Camera2 capability audit</span>
+          <i aria-hidden="true">→</i>
+          <span>CameraX app · planned</span>
         </div>
         <small>GPU image processing · future work</small>
       </div>
@@ -91,7 +127,7 @@ export function ProjectArtwork({
       <div
         className="art-memory"
         role="img"
-        aria-label="Local by design, concept sketch. Keep the thread. A thought arrives. A useful next step stays close, under your control."
+        aria-label="Local by design concept sketch for a personal memory application."
       >
         <div className="memory-note">
           <small>Local by design · concept sketch</small>
@@ -142,22 +178,13 @@ export function ProjectArtwork({
       <div
         className="environment-sketch"
         role="img"
-        aria-label="Air quality concept sketch: indoor, commute and daily guidance based on source estimates; not a live reading"
+        aria-label="Air quality concept sketch based on source estimates, not a live reading."
       >
         <p className="eyebrow">Air quality · concept sketch</p>
         <div className="air-bands" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
+          {Array.from({ length: 12 }, (_, index) => (
+            <i key={index} />
+          ))}
         </div>
         <div className="air-labels">
           <span>indoor</span>
@@ -174,22 +201,21 @@ export function ProjectArtwork({
       <div
         className="assistant-sketch"
         role="img"
-        aria-label="Local assistant concept flow: INPUT notification, LOCAL MODEL suggestion, USER DECIDES confirm"
+        aria-label="Illustrative GemmaControl Android interaction showing a synthetic notification, a locally generated proposed action and an explicit user review step."
       >
-        <div>
-          <small>INPUT</small>
-          <strong>Notification</strong>
+        <div className="assistant-phone">
+          <div className="assistant-notification">
+            <span>DEMO NOTIFICATION · SYNTHETIC</span>
+            <strong>Team chat</strong>
+            <p>Could you share the notes from today?</p>
+          </div>
+          <div className="assistant-suggestion">
+            <span>LOCAL PROPOSAL</span>
+            <strong>Open notes and draft a reply?</strong>
+            <span className="assistant-review">Review action</span>
+          </div>
         </div>
-        <span aria-hidden="true">→</span>
-        <div>
-          <small>LOCAL MODEL</small>
-          <strong>Suggestion</strong>
-        </div>
-        <span aria-hidden="true">→</span>
-        <div className="assistant-approval">
-          <small>USER DECIDES</small>
-          <strong>Confirm</strong>
-        </div>
+        <small>Illustrative interaction · action requires user review</small>
       </div>
     );
   }
@@ -198,33 +224,30 @@ export function ProjectArtwork({
     <div
       className="art-health"
       role="img"
-      aria-label="Documented Google Health MCP paths: a local MCP client connects over stdio using Desktop OAuth, or a remote MCP client connects through a Cloudflare Worker using MCP OAuth; Google Health access uses a separate Google OAuth authorization."
+      aria-label="Google Health MCP connection summary: an MCP client connects through local stdio or a Cloudflare Worker, authorization uses OAuth, and Google Health access is separate. No health records are shown."
     >
       <div className="art-health-head">
-        <span>DOCUMENTED CONNECTION MODES</span>
+        <span>ACCESS BOUNDARIES</span>
         <span>NO HEALTH RECORDS</span>
       </div>
-      <div className="art-health-row">
-        <span>MCP client</span>
-        <i>→</i>
-        <span>
-          Local stdio<small>Desktop OAuth</small>
-        </span>
-        <i>→</i>
-        <span>Google Health API</span>
+      <div className="health-boundaries">
+        <div>
+          <span>01</span>
+          <strong>MCP client</strong>
+          <small>Local stdio or remote connection</small>
+        </div>
+        <div>
+          <span>02</span>
+          <strong>Authorization</strong>
+          <small>OAuth scopes · user controlled</small>
+        </div>
+        <div>
+          <span>03</span>
+          <strong>Google Health API</strong>
+          <small>Structured access · records not shown</small>
+        </div>
       </div>
-      <div className="art-health-row">
-        <span>MCP client</span>
-        <i>→</i>
-        <span>
-          Cloudflare Worker<small>MCP OAuth</small>
-        </span>
-        <i>→</i>
-        <span>
-          Google Health API<small>Google OAuth</small>
-        </span>
-      </div>
-      <small>Architecture summarized from the public repository</small>
+      <small>Connection boundaries summarized from the public repository</small>
     </div>
   );
 }

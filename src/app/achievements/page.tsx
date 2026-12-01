@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function AchievementsPage() {
   return (
-    <main id="main-content" className="page-wrap">
+    <main id="main-content" className="page-wrap achievements-page">
       <StructuredData
         data={getWebPageStructuredData({
           name: 'Milestones and engineering evidence',

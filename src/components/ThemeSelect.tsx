@@ -1,10 +1,30 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useSyncExternalStore } from 'react';
+import { Monitor, Moon, Sun } from 'lucide-react';
 
 type Theme = 'system' | 'light' | 'dark';
 
 const storageKey = 'portfolio-theme';
+const themeChanged = 'portfolio-theme-change';
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener(themeChanged, onStoreChange);
+  return () => window.removeEventListener(themeChanged, onStoreChange);
+}
+
+function getThemeSnapshot(): Theme {
+  try {
+    const saved = window.localStorage.getItem(storageKey);
+    return saved === 'light' || saved === 'dark' ? saved : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+function getServerThemeSnapshot(): Theme {
+  return 'system';
+}
 
 function applyTheme(theme: Theme) {
   if (theme === 'system') {
@@ -22,10 +42,15 @@ function applyTheme(theme: Theme) {
   } catch {
     // The selected appearance still applies when storage is unavailable.
   }
+  window.dispatchEvent(new Event(themeChanged));
 }
 
 export function ThemeSelect() {
-  const selectRef = useRef<HTMLSelectElement>(null);
+  const theme = useSyncExternalStore(
+    subscribe,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
 
   function transitionTheme(theme: Theme) {
     const transitionDocument = document as Document & {
@@ -38,34 +63,28 @@ export function ThemeSelect() {
     }
   }
 
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(storageKey);
-      if (saved === 'light' || saved === 'dark') {
-        if (selectRef.current) selectRef.current.value = saved;
-        applyTheme(saved);
-      }
-    } catch {
-      // Keep the system theme if browser storage is unavailable.
-    }
-  }, []);
+  const icons = {
+    light: <Sun aria-hidden="true" size={15} strokeWidth={1.8} />,
+    dark: <Moon aria-hidden="true" size={15} strokeWidth={1.8} />,
+    system: <Monitor aria-hidden="true" size={15} strokeWidth={1.8} />,
+  };
 
   return (
-    <label className="theme-select-label">
-      <span className="sr-only">Color theme</span>
-      <select
-        ref={selectRef}
-        className="theme-select"
-        defaultValue="system"
-        onChange={(event) => {
-          const nextTheme = event.currentTarget.value as Theme;
-          transitionTheme(nextTheme);
-        }}
-      >
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </label>
+    <div className="theme-control" role="group" aria-label="Color theme">
+      {(['light', 'dark', 'system'] as const).map((item) => (
+        <button
+          key={item}
+          type="button"
+          aria-label={
+            item === 'system' ? 'Use system theme' : `Use ${item} theme`
+          }
+          aria-pressed={theme === item}
+          title={item === 'system' ? 'System theme' : `${item} theme`}
+          onClick={() => transitionTheme(item)}
+        >
+          {icons[item]}
+        </button>
+      ))}
+    </div>
   );
 }

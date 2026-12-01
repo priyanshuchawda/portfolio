@@ -14,17 +14,18 @@ export function SiteHeader() {
           <Link href="/writing">Notes</Link>
           <Link href="/about">About</Link>
           <Link href="/now">Now</Link>
+          <Link href="/resume">Résumé</Link>
         </div>
         <details className="mobile-menu">
           <summary>
-            Menu <span aria-hidden="true">↓</span>
+            Menu <span aria-hidden="true">⌄</span>
           </summary>
           <div className="mobile-menu-panel">
             <Link href="/projects">Work</Link>
-            <Link href="/writing">Notes</Link>
             <Link href="/lab">Lab</Link>
-            <Link href="/now">Now</Link>
+            <Link href="/writing">Writing</Link>
             <Link href="/about">About</Link>
+            <Link href="/now">Now</Link>
             <Link href="/resume">Résumé</Link>
             <Link href="/contact">Contact</Link>
           </div>

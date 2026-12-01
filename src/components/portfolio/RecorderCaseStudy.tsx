@@ -3,7 +3,10 @@ import { RecorderArchitecture } from './RecorderArchitecture';
 
 export function RecorderCaseStudy() {
   return (
-    <main id="main-content" className="page-wrap">
+    <main
+      id="main-content"
+      className="page-wrap project-case project-case-screen-recorder"
+    >
       <nav
         aria-label="Breadcrumb"
         className="eyebrow"
