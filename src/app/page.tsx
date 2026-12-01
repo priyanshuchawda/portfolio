@@ -12,9 +12,9 @@ import { getWebPageStructuredData } from '@/lib/structured-data';
 import './home-v3.css';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Priyanshu Chawda — Computer Engineering student',
+  title: 'Priyanshu Chawda — Native systems & applied AI',
   description:
-    'Computer Engineering student in Pune building native Windows software, Android applications and on-device AI tools.',
+    'I build native Windows software and Android applications, and explore on-device AI and performance engineering.',
   path: '/',
 });
 
@@ -23,9 +23,9 @@ export default function Home() {
     <main id="main-content" className="home-main home-v3">
       <StructuredData
         data={getWebPageStructuredData({
-          name: 'Priyanshu Chawda — Computer Engineering student',
+          name: 'Priyanshu Chawda — Native systems & applied AI',
           description:
-            'Personal engineering portfolio of Priyanshu Chawda, a Computer Engineering student in Pune expected to graduate in 2028.',
+            'Engineering portfolio of Priyanshu Chawda, focused on native software, Android applications and on-device AI.',
           path: '/',
           type: 'ProfilePage',
         })}
@@ -34,9 +34,7 @@ export default function Home() {
       <div className="page-wrap">
         <section className="home-v3-hero" aria-labelledby="home-title">
           <div className="home-v3-intro">
-            <p className="eyebrow">
-              Computer Engineering student · Pune, India
-            </p>
+            <p className="eyebrow">Native systems · Pune, India</p>
             <h1 id="home-title">Priyanshu Chawda</h1>
             <p className="home-v3-lede">
               I build native Windows software and Android apps, and explore

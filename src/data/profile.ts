@@ -2,7 +2,7 @@ import { siteConfig } from '@/lib/site';
 
 export const profile = {
   name: siteConfig.name,
-  role: 'Computer Engineering student',
+  role: 'Software, systems and applied AI',
   location: 'Pune, India',
   educationDetails: {
     institution: 'PES Modern College of Engineering',
@@ -18,10 +18,10 @@ export const profile = {
   headline: 'Native systems · On-device AI · Performance engineering',
   philosophy: 'Build. Measure. Improve.',
   intro:
-    'I’m a Computer Engineering student in Pune. I build native Windows software and Android apps, and explore on-device AI.',
+    'I build native Windows software and Android apps, and explore on-device AI and the systems behind it.',
   trackRecordLine:
     'Selected project evidence, release notes and reported test results are linked to their sources throughout this site.',
-  bio: 'Priyanshu Chawda is a Computer Engineering student in Pune, expected to graduate in 2028. He builds native Windows software and Android applications and explores on-device AI, developer infrastructure and hardware-aware performance.',
+  bio: 'Priyanshu Chawda builds native Windows software and Android applications, and explores on-device AI, developer infrastructure and hardware-aware performance.',
   currentFocus: [
     'Native application performance',
     'Local inference and machine learning evaluation',

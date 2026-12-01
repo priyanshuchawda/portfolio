@@ -4,12 +4,11 @@ export const siteConfig = {
   url: 'https://priyanshuworks.tech',
   locale: 'en_US',
   language: 'en-US',
-  title: 'Priyanshu Chawda — Computer Engineering student & builder',
+  title: 'Priyanshu Chawda — Native systems & applied AI',
   description:
     'Native systems, on-device AI and performance engineering. I build software and study how it behaves on real hardware.',
   shortDescription:
-    'Computer Engineering student building native software, on-device AI and performance-focused applications.',
-  jobTitle: 'Computer Engineering student',
+    'Native software, on-device AI and performance-focused applications.',
   email: 'hellopriyanshu4@gmail.com',
   twitterHandle: '@priyanshuchawda',
   twitter: 'https://x.com/priyanshuchawda',

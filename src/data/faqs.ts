@@ -9,7 +9,7 @@ export const homeFaqs: FAQItem[] = [
   {
     question: 'Who is Priyanshu Chawda?',
     answer:
-      'Priyanshu Chawda is a Computer Engineering student in Pune, India, interested in native systems, Android software, developer tools, machine learning evaluation and hardware experiments.',
+      'Priyanshu Chawda builds native systems software, Android applications and developer tools, and explores applied AI and hardware experiments in Pune, India.',
   },
   {
     question: 'What does Priyanshu Chawda build?',

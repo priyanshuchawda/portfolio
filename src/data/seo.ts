@@ -2,14 +2,14 @@ import { siteConfig } from '@/lib/site';
 
 export const pageMetadata = {
   home: {
-    title: 'Priyanshu Chawda — Computer Engineering student & builder',
+    title: 'Priyanshu Chawda — Native systems & applied AI',
     description: siteConfig.description,
     path: '/',
   },
   about: {
     title: 'About Priyanshu Chawda',
     description:
-      'Meet Priyanshu Chawda, a Computer Engineering student in Pune interested in native systems, Android, developer tools and machine learning.',
+      'Meet Priyanshu Chawda, who builds software across native systems, Android, developer tools and applied AI in Pune.',
     path: '/about',
   },
   projects: {

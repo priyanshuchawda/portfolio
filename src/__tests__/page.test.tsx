@@ -13,18 +13,18 @@ describe('Home Page', () => {
     expect(
       screen.getByRole('heading', { name: /Priyanshu Chawda/i }),
     ).toBeDefined();
-    expect(screen.getAllByText(/Computer Engineering/i).length).toBeGreaterThan(
-      0,
-    );
+    expect(screen.getByText(/Native systems · Pune, India/i)).toBeDefined();
+    expect(screen.queryByText(/Computer Engineering student/i)).toBeNull();
     expect(screen.queryByText(/PES Modern College of Engineering/i)).toBeNull();
     expect(screen.queryByText(/B\.Tech/i)).toBeNull();
     expect(JSON.stringify(homeMetadata)).not.toMatch(
-      /PES Modern College of Engineering|B\.Tech/i,
+      /PES Modern College of Engineering|B\.Tech|student/i,
     );
   });
 
   test('about page omits the college name and degree label', () => {
     render(<AboutPage />);
+    expect(screen.queryByText(/student/i)).toBeNull();
     expect(screen.queryByText(/PES Modern College of Engineering/i)).toBeNull();
     expect(screen.queryByText(/B\.Tech/i)).toBeNull();
     expect(JSON.stringify(aboutMetadata)).not.toMatch(

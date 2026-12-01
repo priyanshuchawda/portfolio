@@ -26,7 +26,6 @@ export const personStructuredData = {
   url: siteConfig.url,
   email: siteConfig.email,
   image: siteConfig.profileImage,
-  jobTitle: siteConfig.jobTitle,
   description: siteConfig.description,
   sameAs: sameAsLinks,
   knowsAbout: siteConfig.knowsAbout,
@@ -35,11 +34,6 @@ export const personStructuredData = {
     name: 'Pune, India',
   },
   knowsLanguage: ['en-US', 'hi-IN'],
-  hasOccupation: {
-    '@type': 'Occupation',
-    name: siteConfig.jobTitle,
-    skills: siteConfig.knowsAbout,
-  },
 } as const;
 
 export const baseStructuredData = {

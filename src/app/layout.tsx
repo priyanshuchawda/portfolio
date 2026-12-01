@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: `${siteConfig.name} Portfolio`,
   title: {
-    default: 'Priyanshu Chawda — Computer Engineering student & builder',
+    default: 'Priyanshu Chawda — Native systems & applied AI',
     template: `%s | ${siteConfig.name}`,
   },
   description:

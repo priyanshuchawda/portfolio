@@ -8,7 +8,7 @@ import { getWebPageStructuredData } from '@/lib/structured-data';
 export const metadata: Metadata = buildMetadata({
   title: 'About | Priyanshu Chawda',
   description:
-    'A little about Priyanshu Chawda: a Computer Engineering student who enjoys building software and understanding how its parts fit together.',
+    'A little about Priyanshu Chawda and his work across native software, Android and applied AI.',
   path: '/about',
 });
 
@@ -19,7 +19,7 @@ export default function AboutPage() {
         data={getWebPageStructuredData({
           name: 'About Priyanshu Chawda',
           description:
-            'A personal introduction to Priyanshu Chawda, Computer Engineering student and software builder.',
+            'A personal introduction to Priyanshu Chawda and his work across native systems, Android and applied AI.',
           path: '/about',
         })}
       />
@@ -27,9 +27,8 @@ export default function AboutPage() {
         <p className="eyebrow">About · Pune, India</p>
         <h1 className="display">Priyanshu Chawda</h1>
         <p>
-          I’m a Computer Engineering student in Pune, expected to graduate in
-          2028. I build native Windows software and Android applications, and
-          explore on-device AI and the systems behind it.
+          I build native Windows software and Android applications, and explore
+          on-device AI and the systems behind it. I’m based in Pune, India.
         </p>
       </header>
       <section className="split-note">

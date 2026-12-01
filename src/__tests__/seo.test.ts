@@ -247,9 +247,8 @@ describe('SEO indexing contract', () => {
     expect(siteConfig.profileImage).toMatch(/^https:\/\//);
     expect(personStructuredData.image).toBe(siteConfig.profileImage);
     expect(personStructuredData.image).not.toContain('/opengraph-image');
-    expect(personStructuredData.jobTitle).toBe(siteConfig.jobTitle);
+    expect(personStructuredData).not.toHaveProperty('jobTitle');
     expect(personStructuredData.knowsAbout.length).toBeGreaterThan(0);
-    expect(personStructuredData.jobTitle).toBe('Computer Engineering student');
     expect(personStructuredData).not.toHaveProperty('alumniOf');
     expect(personStructuredData).not.toHaveProperty('hasCredential');
   });
