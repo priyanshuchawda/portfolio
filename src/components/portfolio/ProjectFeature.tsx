@@ -9,10 +9,12 @@ export function ProjectFeature({
   project,
   index,
   headingLevel = 3,
+  showProof = true,
 }: {
   project: PortfolioProject;
   index: number;
   headingLevel?: 2 | 3;
+  showProof?: boolean;
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
@@ -45,7 +47,10 @@ export function ProjectFeature({
           <Link href={project.href}>{project.name}</Link>
         </Heading>
         <p>{project.description}</p>
-        <p className="project-proof">{project.proof}</p>
+        <p className="project-feature-technologies">
+          {project.technologies.slice(0, 4).join(' · ')}
+        </p>
+        {showProof ? <p className="project-proof">{project.proof}</p> : null}
         <p className="project-status">{project.status}</p>
         <div className="project-feature-actions">
           <Link className="project-link" href={project.href}>

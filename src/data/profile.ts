@@ -4,14 +4,21 @@ export const profile = {
   name: siteConfig.name,
   role: 'Computer Engineering student',
   location: 'Pune, India',
-  education: 'B.Tech Computer Engineering, expected 2028',
+  education:
+    'B.Tech in Computer Engineering at PES Modern College of Engineering, expected 2028',
+  educationDetails: {
+    institution: 'PES Modern College of Engineering',
+    degree: 'B.Tech in Computer Engineering',
+    dates: '2024–2028',
+    location: 'Pune, India',
+  },
   headline: 'Native systems · On-device AI · Performance engineering',
   philosophy: 'Build. Measure. Improve.',
   intro:
-    'I build software and explore how it works, from native applications and Android tools to machine-learning evaluation and embedded experiments.',
+    'I’m a Computer Engineering student at PES Modern College of Engineering in Pune. I build native Windows software and Android apps, and explore on-device AI.',
   trackRecordLine:
     'Selected project evidence, release notes and reported test results are linked to their sources throughout this site.',
-  bio: 'Priyanshu Chawda is pursuing a B.Tech in Computer Engineering, with expected graduation in 2028. He is interested in native systems, Android software, developer tools, machine learning evaluation, mathematics and hardware experiments.',
+  bio: 'Priyanshu Chawda is pursuing a B.Tech in Computer Engineering at PES Modern College of Engineering in Pune, with expected graduation in 2028. He builds native Windows software and Android applications and explores on-device AI, developer infrastructure and hardware-aware performance.',
   currentFocus: [
     'Native application performance',
     'Local inference and machine learning evaluation',
@@ -90,6 +97,48 @@ export const profile = {
       title: 'Reliability Mindset',
       description:
         'I document architecture, edge cases, limitations, future improvements, and testing strategy so projects are easier to review and maintain.',
+    },
+  ],
+  technicalSkills: [
+    {
+      title: 'Systems and native software',
+      technologies: [
+        'C++20',
+        'Windows APIs',
+        'Direct3D 11',
+        'Media Foundation',
+        'Concurrency',
+      ],
+      project: { label: 'ScreenRecorder', href: '/projects/screen-recorder' },
+    },
+    {
+      title: 'Android development',
+      technologies: [
+        'Kotlin',
+        'Android SDK',
+        'Jetpack Glance',
+        'Camera2',
+        'Jetpack Compose',
+      ],
+      project: { label: 'Nimbule and Android work', href: '/projects' },
+    },
+    {
+      title: 'Applied AI',
+      technologies: [
+        'FunctionGemma',
+        'LiteRT-LM',
+        'On-device inference',
+        'Model evaluation',
+      ],
+      project: { label: 'GemmaControl', href: '/projects/gemma-control' },
+    },
+    {
+      title: 'Web and API infrastructure',
+      technologies: ['TypeScript', 'React', 'Next.js', 'MCP', 'OAuth PKCE'],
+      project: {
+        label: 'Portfolio and Google Health MCP',
+        href: '/projects/google-health-mcp',
+      },
     },
   ],
   links: {

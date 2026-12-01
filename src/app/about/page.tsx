@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StructuredData } from '@/components/StructuredData';
+import { profile } from '@/data/profile';
 import { buildMetadata } from '@/lib/metadata';
 import { getWebPageStructuredData } from '@/lib/structured-data';
 
@@ -24,77 +25,69 @@ export default function AboutPage() {
       />
       <header className="page-intro">
         <p className="eyebrow">About · Pune, India</p>
-        <h1 className="display">About me</h1>
+        <h1 className="display">Priyanshu Chawda</h1>
         <p>
-          I’m Priyanshu, a Computer Engineering student studying for a B.Tech
-          degree, with graduation expected in 2028. I build native software,
-          explore on-device AI and learn by testing systems on real hardware.
+          I’m a Computer Engineering student at{' '}
+          {profile.educationDetails.institution}, graduating in 2028. I build
+          native Windows software and Android applications, and explore
+          on-device AI and the systems behind it.
         </p>
       </header>
       <section className="split-note">
         <div>
-          <p className="eyebrow">My engineering focus</p>
-          <h2 className="display">
-            Native systems · On-device AI · Performance.
-          </h2>
+          <p className="eyebrow">Technical focus</p>
+          <h2 className="display">What I work on</h2>
         </div>
         <div className="split-note-body">
           <p>
-            That curiosity has taken me into native Windows capture and media
-            pipelines, Android apps that work with local data, developer tools,
-            and small experiments in evaluation and embedded systems.
+            My projects cover systems software, Android development, local AI
+            and API infrastructure. Each area below links to work that shows how
+            I have used it.
           </p>
-          <p>
-            I like working close to the constraints: how work is scheduled, what
-            a device exposes, where data goes and how to tell whether an
-            optimization helped. I try to keep measurements and open questions
-            visible alongside the implementation.
-          </p>
-          <div className="interest-list">
-            <span>Systems</span>
-            <span>Android</span>
-            <span>Local inference</span>
-            <span>Developer tools</span>
-            <span>Mathematics</span>
-            <span>Embedded experiments</span>
-          </div>
+          <ul className="about-skill-list">
+            {profile.technicalSkills.map((group) => (
+              <li key={group.title}>
+                <strong>{group.title}</strong>
+                <span>{group.technologies.join(' · ')}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <section className="split-note">
         <div>
-          <p className="eyebrow">The current chapter</p>
-          <h2 className="display">Computer Engineering, expected 2028.</h2>
+          <p className="eyebrow">Education</p>
+          <h2 className="display">Computer Engineering</h2>
         </div>
         <div className="split-note-body">
           <p>
-            I’m studying Computer Engineering and building a clearer public
-            record of the work I do outside class. This site is part of that
-            record: project context, decisions, experiments and the limits of
-            what I’ve measured.
+            <strong>{profile.educationDetails.degree}</strong>
+            <br />
+            {profile.educationDetails.institution}
+            <br />
+            {profile.educationDetails.dates} ·{' '}
+            {profile.educationDetails.location}
           </p>
           <p>
-            I’m drawn to teams that care about fundamentals, clear communication
-            and making software that behaves well beyond the happy path.
+            I use project write-ups to show my implementation choices, what I
+            measured, and which questions are still open.
           </p>
           <Link className="project-link" href="/resume">
-            View the concise résumé <span aria-hidden="true">↗</span>
+            View and download my résumé <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>
       <section className="reading-room">
         <div>
-          <p className="eyebrow">Where to go next</p>
-          <h2 className="display">Start with the work.</h2>
+          <p className="eyebrow">More information</p>
+          <h2 className="display">Explore the work</h2>
         </div>
         <div>
-          <p>
-            Follow a native media pipeline, browse the project index, or see
-            what I’m exploring right now.
-          </p>
           <div className="footer-links">
-            <Link href="/projects">Selected work ↗</Link>
-            <Link href="/lab">The lab ↗</Link>
-            <Link href="/now">Now ↗</Link>
+            <Link href="/projects">Projects ↗</Link>
+            <Link href="/achievements">Milestones ↗</Link>
+            <Link href="/lab">Lab ↗</Link>
+            <Link href="/contact">Contact ↗</Link>
           </div>
         </div>
       </section>

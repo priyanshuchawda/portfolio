@@ -32,8 +32,10 @@ export function getAiProfile() {
     location: profile.location,
     role: profile.role,
     education: {
-      degree: 'B.Tech Computer Engineering',
-      expectedGraduation: 2028,
+      degree: profile.educationDetails.degree,
+      institution: profile.educationDetails.institution,
+      dates: profile.educationDetails.dates,
+      location: profile.educationDetails.location,
     },
     topics: [...siteConfig.knowsAbout],
     keyPages: [...publicPagePaths, ...projectPages, ...articlePages].map(

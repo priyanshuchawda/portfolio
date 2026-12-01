@@ -7,7 +7,7 @@ import { getPortfolioStudy } from '@/data/project-studies';
 import { getProjectBySlug } from '@/data/projects';
 
 describe('Home Page', () => {
-  test('introduces Priyanshu with his confirmed degree and graduation year', () => {
+  test('introduces Priyanshu with his confirmed degree, institution, and graduation year', () => {
     render(<Home />);
     expect(
       screen.getByRole('heading', { name: /Priyanshu Chawda/i }),
@@ -16,8 +16,9 @@ describe('Home Page', () => {
       0,
     );
     expect(
-      screen.getByText(/Computer Engineering student graduating in 2028/i),
-    ).toBeDefined();
+      screen.getAllByText(/PES Modern College of Engineering/i).length,
+    ).toBeGreaterThan(0);
+    expect(screen.getAllByText(/2024–2028/).length).toBeGreaterThan(0);
   });
 
   test('shows the six flagship projects in the requested priority order', () => {
@@ -36,20 +37,24 @@ describe('Home Page', () => {
     const positions = featuredNames.map((name) => headings.indexOf(name));
     expect(positions.every((position) => position >= 0)).toBe(true);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
-    expect(screen.getByText(/39\.5 FPS/i)).toBeDefined();
+    expect(
+      screen
+        .getByRole('link', { name: /Download résumé PDF/i })
+        .getAttribute('href'),
+    ).toBe('/documents/priyanshu-chawda-resume.pdf');
   });
 
   test('provides navigation to work, about and writing', () => {
     render(<Home />);
     expect(
-      screen.getAllByRole('link', { name: /Explore projects/i }).length,
+      screen.getAllByRole('link', { name: /View selected work/i }).length,
     ).toBeGreaterThan(0);
     expect(
       screen.getByRole('link', { name: /About/i }).getAttribute('href'),
     ).toBe('/about');
     expect(
       screen
-        .getByRole('link', { name: /writing archive/i })
+        .getByRole('link', { name: /Technical notes/i })
         .getAttribute('href'),
     ).toBe('/writing');
   });

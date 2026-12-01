@@ -496,8 +496,10 @@ describe('SEO indexing contract', () => {
       );
     });
     expect(aiProfile.education).toEqual({
-      degree: 'B.Tech Computer Engineering',
-      expectedGraduation: 2028,
+      degree: 'B.Tech in Computer Engineering',
+      institution: 'PES Modern College of Engineering',
+      dates: '2024–2028',
+      location: 'Pune, India',
     });
     expect(aiProfile.lastUpdated).toBe(siteConfig.lastUpdated);
   });

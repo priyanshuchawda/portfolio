@@ -1,58 +1,26 @@
-export const achievementStats = [
-  { value: '20+', label: 'Projects shipped', href: '/projects' },
+export const projectMilestones = [
   {
-    value: '2k+',
-    label: 'GitHub commits',
-    href: 'https://github.com/priyanshuchawda',
-  },
-  { value: '250+', label: 'LeetCode solved', href: '/achievements' },
-  { value: '5+', label: 'Recognitions', href: '/achievements' },
-] as const;
-
-export const achievements = [
-  {
-    title: 'Bronze Winner - Amazon Kiro Heroes Challenge',
-    description:
-      'Placed as a Bronze Winner in Week 2 of the Amazon Kiro Heroes Challenge at national level.',
+    title: 'ScreenRecorder release and performance work',
+    category: 'Native systems',
+    summary:
+      'The public repository documents a five-minute 1080p60 recording run and a release test suite. The result is scoped to that run; sustained 60 FPS and battery reliability are not established.',
+    href: 'https://github.com/priyanshuchawda/screen-recorder',
+    label: 'Review the evidence',
   },
   {
-    title: 'Runner-Up - Build & Grow AI Hackathon',
-    description:
-      'Runner-up in the Cybersecurity Domain at the Build & Grow AI Hackathon hosted with GDG Pune.',
+    title: 'Retenqo v0.1.4 Android release',
+    category: 'Android',
+    summary:
+      'The release notes report JVM and instrumentation tests plus an Android 16 upgrade check on one device. The portfolio has not rerun those checks.',
+    href: 'https://github.com/priyanshuchawda/retenqo/releases/tag/v0.1.4',
+    label: 'View release notes',
   },
   {
-    title: 'Top 1% Shortlist - Outlier AI UI Frontend Hackathon',
-    description:
-      'Shortlisted in the top 1% for the UI Frontend Hackathon by Outlier AI and invited for freelance project opportunities.',
-  },
-  {
-    title: 'Top ~12% - Foru.ms x v0 by Vercel Hackathon',
-    description:
-      'Ranked around the top 12% in the global online Foru.ms x v0 by Vercel Hackathon.',
-  },
-  {
-    title: 'Selected Participant - Google Android UX Research Study',
-    description:
-      'Selected for a Google Android Developer UX Research Session after survey screening, phone follow-up, homework submission, and final interview scheduling.',
-  },
-  {
-    title: 'Projects shipped',
-    description:
-      'Delivered full-stack and AI tools including YouTube Flashcards, ghfind, Browser4All, and Smart Crowd Navigator.',
-  },
-  {
-    title: 'Problem-solving practice',
-    description:
-      'Built strong DSA foundations with 250+ LeetCode problems solved.',
-  },
-  {
-    title: 'Consistent GitHub activity',
-    description:
-      'Maintained 2k+ commits across learning, experiments, and shipped projects.',
-  },
-  {
-    title: 'Hackathon exposure',
-    description:
-      'Participated in 5+ hackathons to build under pressure and collaborate fast.',
+    title: 'CodeAudit public releases',
+    category: 'Developer tools',
+    summary:
+      'The public repository includes releases for a read-only MCP code-audit tool. Heuristic findings are not a substitute for a full security review.',
+    href: 'https://github.com/priyanshuchawda/codeaudit/releases',
+    label: 'View releases',
   },
 ] as const;

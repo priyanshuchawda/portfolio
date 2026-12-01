@@ -152,7 +152,7 @@ export const projectStudies = z.array(studySchema).parse([
     sections: {
       questionLabel: 'The access problem',
       questionHeading: 'Give agents useful access with clear boundaries.',
-      approachLabel: 'Authorization path',
+      approachLabel: 'My contributions',
       approachHeading: 'Make each connection and permission explicit.',
       evidenceLabel: 'Implemented paths',
       evidenceHeading: 'Local tools and authenticated remote access.',
@@ -255,7 +255,7 @@ export const projectStudies = z.array(studySchema).parse([
     sections: {
       questionLabel: 'The action boundary',
       questionHeading: 'Let a local model suggest; keep the person in control.',
-      approachLabel: 'Local execution',
+      approachLabel: 'My contributions',
       approachHeading: 'Connect notification context to confirmed actions.',
       evidenceLabel: 'Released implementation',
       evidenceHeading: 'An Android agent with a human confirmation step.',
@@ -304,7 +304,7 @@ export const projectStudies = z.array(studySchema).parse([
     sections: {
       questionLabel: 'The brief',
       questionHeading: 'Make the work easy to explore and verify.',
-      approachLabel: 'The site architecture',
+      approachLabel: 'My contributions',
       approachHeading: 'One content source, multiple views.',
       evidenceLabel: 'Local verification',
       evidenceHeading: 'What the repository can demonstrate.',
@@ -315,10 +315,9 @@ export const projectStudies = z.array(studySchema).parse([
     },
     artwork: 'portfolio',
     image: {
-      src: '/images/projects/portfolio/portfolio-home-m48.jpg',
-      alt: 'Local desktop screenshot of the portfolio homepage, showing its introduction, original systems illustration and the ScreenRecorder project preview.',
-      caption:
-        'Portfolio homepage · captured from the local production build on 1 Dec 2026',
+      src: '/images/projects/portfolio/portfolio-home-m49.jpg',
+      alt: 'Local production-build screenshot of the portfolio homepage with the Computer Engineering introduction and ScreenRecorder case study.',
+      caption: 'Portfolio homepage · local production build, 1 Dec 2026',
       width: 1200,
       height: 630,
     },
@@ -354,7 +353,7 @@ export const projectStudies = z.array(studySchema).parse([
     sections: {
       questionLabel: 'The widget problem',
       questionHeading: 'Put useful context on the home screen.',
-      approachLabel: 'Widget lifecycle',
+      approachLabel: 'My contributions',
       approachHeading: 'Coordinate updates, rendering and refresh work.',
       evidenceLabel: 'Device measurements',
       evidenceHeading: 'Use traces to find the slow or uncertain parts.',
@@ -399,7 +398,7 @@ export const projectStudies = z.array(studySchema).parse([
     sections: {
       questionLabel: 'The device question',
       questionHeading: 'What can an app actually capture on this phone?',
-      approachLabel: 'Capability research',
+      approachLabel: 'My contributions',
       approachHeading: 'Separate advertised hardware from app-visible APIs.',
       evidenceLabel: 'What the audit found',
       evidenceHeading: 'Start with the streams the firmware exposes.',
@@ -438,6 +437,7 @@ export const portfolioProjects = projectStudies.map((study) => ({
   name: study.name,
   field: study.field,
   description: study.summary,
+  technologies: study.technologies,
   summary: study.summary,
   proof: study.evidence,
   evidence: study.evidence,

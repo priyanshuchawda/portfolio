@@ -8,7 +8,7 @@ export function ProjectStudy({ study }: { study: PortfolioStudy }) {
     questionLabel: study.sections?.questionLabel ?? 'The question',
     questionHeading:
       study.sections?.questionHeading ?? 'What I wanted to understand.',
-    approachLabel: study.sections?.approachLabel ?? 'The approach',
+    approachLabel: study.sections?.approachLabel ?? 'My contributions',
     approachHeading:
       study.sections?.approachHeading ?? 'Decisions that shape the work.',
     evidenceLabel: study.sections?.evidenceLabel ?? 'Evidence',

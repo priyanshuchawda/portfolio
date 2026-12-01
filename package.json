@@ -16,6 +16,7 @@
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "seo:indexnow": "node scripts/submit-indexnow.mjs",
+    "resume:pdf": "node scripts/generate-resume-pdf.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "prepare": "husky"
