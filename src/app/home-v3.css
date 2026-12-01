@@ -35,12 +35,6 @@
   line-height: 1.55;
 }
 
-.home-v3-education {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
 .home-identity-art {
   display: grid;
   align-content: center;
@@ -582,12 +576,6 @@
 
   .home-v3-lede {
     font-size: 17px;
-  }
-
-  .home-v3-education {
-    max-width: 42ch;
-    font-size: 13px;
-    line-height: 1.55;
   }
 
   .home-v3-actions {

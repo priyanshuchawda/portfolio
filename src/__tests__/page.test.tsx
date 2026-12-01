@@ -1,13 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
-import Home from '../app/page';
+import Home, { metadata as homeMetadata } from '../app/page';
+import AboutPage, { metadata as aboutMetadata } from '../app/about/page';
 import { ProjectDetail } from '@/components/ProjectDetail';
 import { ProjectStudy } from '@/components/portfolio/ProjectStudy';
 import { getPortfolioStudy } from '@/data/project-studies';
 import { getProjectBySlug } from '@/data/projects';
 
 describe('Home Page', () => {
-  test('introduces Priyanshu with his confirmed degree, institution, and graduation year', () => {
+  test('introduces Priyanshu without publishing college or degree details', () => {
     render(<Home />);
     expect(
       screen.getByRole('heading', { name: /Priyanshu Chawda/i }),
@@ -15,10 +16,20 @@ describe('Home Page', () => {
     expect(screen.getAllByText(/Computer Engineering/i).length).toBeGreaterThan(
       0,
     );
-    expect(
-      screen.getAllByText(/PES Modern College of Engineering/i).length,
-    ).toBeGreaterThan(0);
-    expect(screen.getAllByText(/2024–2028/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/PES Modern College of Engineering/i)).toBeNull();
+    expect(screen.queryByText(/B\.Tech/i)).toBeNull();
+    expect(JSON.stringify(homeMetadata)).not.toMatch(
+      /PES Modern College of Engineering|B\.Tech/i,
+    );
+  });
+
+  test('about page omits the college name and degree label', () => {
+    render(<AboutPage />);
+    expect(screen.queryByText(/PES Modern College of Engineering/i)).toBeNull();
+    expect(screen.queryByText(/B\.Tech/i)).toBeNull();
+    expect(JSON.stringify(aboutMetadata)).not.toMatch(
+      /PES Modern College of Engineering|B\.Tech/i,
+    );
   });
 
   test('shows the six flagship projects in the requested priority order', () => {

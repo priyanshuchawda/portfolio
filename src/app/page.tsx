@@ -14,7 +14,7 @@ import './home-v3.css';
 export const metadata: Metadata = buildMetadata({
   title: 'Priyanshu Chawda — Computer Engineering student',
   description:
-    'Computer Engineering student at PES Modern College of Engineering building native Windows software, Android applications and on-device AI tools.',
+    'Computer Engineering student in Pune building native Windows software, Android applications and on-device AI tools.',
   path: '/',
 });
 
@@ -25,7 +25,7 @@ export default function Home() {
         data={getWebPageStructuredData({
           name: 'Priyanshu Chawda — Computer Engineering student',
           description:
-            'Personal engineering portfolio of Priyanshu Chawda, a Computer Engineering student at PES Modern College of Engineering in Pune, expected to graduate in 2028.',
+            'Personal engineering portfolio of Priyanshu Chawda, a Computer Engineering student in Pune expected to graduate in 2028.',
           path: '/',
           type: 'ProfilePage',
         })}
@@ -41,10 +41,6 @@ export default function Home() {
             <p className="home-v3-lede">
               I build native Windows software and Android apps, and explore
               on-device AI and the systems behind it.
-            </p>
-            <p className="home-v3-education">
-              B.Tech · {profile.educationDetails.institution} ·{' '}
-              {profile.educationDetails.dates}
             </p>
             <div className="home-v3-actions">
               <Link className="button-primary" href="#selected-projects">

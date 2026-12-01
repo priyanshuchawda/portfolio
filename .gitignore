@@ -16,7 +16,7 @@
 
 # next.js
 /.next/
-/.next-m45/
+/.next-m*/
 /out/
 
 # production

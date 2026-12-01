@@ -27,10 +27,9 @@ export default function AboutPage() {
         <p className="eyebrow">About · Pune, India</p>
         <h1 className="display">Priyanshu Chawda</h1>
         <p>
-          I’m a Computer Engineering student at{' '}
-          {profile.educationDetails.institution}, graduating in 2028. I build
-          native Windows software and Android applications, and explore
-          on-device AI and the systems behind it.
+          I’m a Computer Engineering student in Pune, expected to graduate in
+          2028. I build native Windows software and Android applications, and
+          explore on-device AI and the systems behind it.
         </p>
       </header>
       <section className="split-note">
@@ -61,12 +60,9 @@ export default function AboutPage() {
         </div>
         <div className="split-note-body">
           <p>
-            <strong>{profile.educationDetails.degree}</strong>
+            <strong>{profile.publicEducation.program}</strong>
             <br />
-            {profile.educationDetails.institution}
-            <br />
-            {profile.educationDetails.dates} ·{' '}
-            {profile.educationDetails.location}
+            {profile.publicEducation.dates} · {profile.publicEducation.location}
           </p>
           <p>
             I use project write-ups to show my implementation choices, what I

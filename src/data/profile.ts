@@ -4,21 +4,24 @@ export const profile = {
   name: siteConfig.name,
   role: 'Computer Engineering student',
   location: 'Pune, India',
-  education:
-    'B.Tech in Computer Engineering at PES Modern College of Engineering, expected 2028',
   educationDetails: {
     institution: 'PES Modern College of Engineering',
     degree: 'B.Tech in Computer Engineering',
     dates: '2024–2028',
     location: 'Pune, India',
   },
+  publicEducation: {
+    program: 'Computer Engineering',
+    dates: '2024–2028',
+    location: 'Pune, India',
+  },
   headline: 'Native systems · On-device AI · Performance engineering',
   philosophy: 'Build. Measure. Improve.',
   intro:
-    'I’m a Computer Engineering student at PES Modern College of Engineering in Pune. I build native Windows software and Android apps, and explore on-device AI.',
+    'I’m a Computer Engineering student in Pune. I build native Windows software and Android apps, and explore on-device AI.',
   trackRecordLine:
     'Selected project evidence, release notes and reported test results are linked to their sources throughout this site.',
-  bio: 'Priyanshu Chawda is pursuing a B.Tech in Computer Engineering at PES Modern College of Engineering in Pune, with expected graduation in 2028. He builds native Windows software and Android applications and explores on-device AI, developer infrastructure and hardware-aware performance.',
+  bio: 'Priyanshu Chawda is a Computer Engineering student in Pune, expected to graduate in 2028. He builds native Windows software and Android applications and explores on-device AI, developer infrastructure and hardware-aware performance.',
   currentFocus: [
     'Native application performance',
     'Local inference and machine learning evaluation',

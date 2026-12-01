@@ -33,10 +33,9 @@ export function getAiProfile() {
     location: profile.location,
     role: profile.role,
     education: {
-      degree: profile.educationDetails.degree,
-      institution: profile.educationDetails.institution,
-      dates: profile.educationDetails.dates,
-      location: profile.educationDetails.location,
+      program: profile.publicEducation.program,
+      dates: profile.publicEducation.dates,
+      location: profile.publicEducation.location,
     },
     topics: [...siteConfig.knowsAbout],
     keyPages: [...publicPagePaths, ...projectPages, ...articlePages].map(
@@ -82,7 +81,7 @@ export function getLlmsText() {
   return [
     `# ${profile.name}`,
     '',
-    `## Overview\n${profile.bio} ${profile.education}.`,
+    `## Overview\n${profile.bio}`,
     `## Engineering focus\n${profile.headline}\n\n${profile.philosophy}`,
     '',
     '## Pages',
