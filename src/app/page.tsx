@@ -1,225 +1,262 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ProjectFeature } from '@/components/portfolio/ProjectFeature';
-import { HomeIdentityArtwork } from '@/components/portfolio/HomeIdentityArtwork';
+import Image from 'next/image';
 import { StructuredData } from '@/components/StructuredData';
-import { projectMilestones } from '@/data/achievements';
-import { featuredProjects } from '@/data/project-studies';
-import { profile } from '@/data/profile';
+import { ProjectArtwork } from '@/components/portfolio/ProjectArtwork';
+import { featuredStudies, selectedStudies } from '@/data/project-studies';
+import { orderedWritingPosts } from '@/data/writing';
 import { siteConfig } from '@/lib/site';
 import { buildMetadata } from '@/lib/metadata';
 import { getWebPageStructuredData } from '@/lib/structured-data';
-import './home-v3.css';
+import './personal-home.css';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Priyanshu Chawda — Native systems & applied AI',
+  title: 'Priyanshu Chawda — Software Engineering, Systems & AI',
   description:
-    'I build native Windows software and Android applications, and explore on-device AI and performance engineering.',
+    'I build software, explore intelligent systems, and care about how things work. Selected work in native systems, visual reasoning and Android.',
   path: '/',
 });
 
 export default function Home() {
+  const [screenRecorder, pidfactory, nimbule] = featuredStudies;
+  const latestNote = orderedWritingPosts[0];
+
   return (
-    <main id="main-content" className="home-main home-v3">
+    <main id="main-content" className="personal-home">
       <StructuredData
         data={getWebPageStructuredData({
-          name: 'Priyanshu Chawda — Native systems & applied AI',
+          name: 'Priyanshu Chawda — Software Engineering, Systems & AI',
           description:
-            'Engineering portfolio of Priyanshu Chawda, focused on native software, Android applications and on-device AI.',
+            'A personal engineering website featuring native software, visual reasoning research and Android applications.',
           path: '/',
           type: 'ProfilePage',
         })}
       />
-
-      <div className="page-wrap">
-        <section className="home-v3-hero" aria-labelledby="home-title">
-          <div className="home-v3-intro">
-            <p className="eyebrow">Native systems · Pune, India</p>
+      <div className="page-wrap personal-home-wrap">
+        <section className="personal-hero" aria-labelledby="home-title">
+          <div>
+            <p className="eyebrow">Hi, I’m</p>
             <h1 id="home-title">Priyanshu Chawda</h1>
-            <p className="home-v3-lede">
-              I build native Windows software and Android apps, and explore
-              on-device AI and the systems behind it.
+            <p className="personal-hero-lede">
+              I build software, explore intelligent systems, and care about how
+              things work.
             </p>
-            <div className="home-v3-actions">
-              <Link className="button-primary" href="#selected-projects">
-                View selected work
+            <p className="personal-hero-detail">
+              My work spans native applications, visual-reasoning research and
+              Android software.
+            </p>
+            <div className="personal-actions">
+              <Link className="button-primary" href="#selected-work">
+                Explore my work
               </Link>
               <a
-                className="button-secondary"
+                className="text-link"
                 href="/documents/priyanshu-chawda-resume.pdf"
                 download
               >
-                Download résumé PDF
+                Download résumé PDF <span aria-hidden="true">↗</span>
               </a>
             </div>
-            <nav className="home-social-links" aria-label="Professional links">
+            <nav className="personal-social" aria-label="Professional links">
               <a href={siteConfig.github} target="_blank" rel="noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
+                GitHub ↗
               </a>
               <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn <span aria-hidden="true">↗</span>
+                LinkedIn ↗
               </a>
               <a href={`mailto:${siteConfig.email}`}>Email</a>
             </nav>
           </div>
-          <HomeIdentityArtwork />
+          <div className="personal-hero-mark" aria-hidden="true">
+            <span className="mark-orbit mark-orbit-one" />
+            <span className="mark-orbit mark-orbit-two" />
+            <span className="mark-node mark-node-one" />
+            <span className="mark-node mark-node-two" />
+            <span className="mark-core">
+              pc<span>.</span>
+            </span>
+            <small>Native · Android · AI</small>
+          </div>
         </section>
 
         <section
-          className="home-v3-work"
-          id="selected-projects"
+          className="personal-work"
+          id="selected-work"
           aria-labelledby="work-title"
         >
-          <div className="home-v3-section-head">
+          <div className="personal-section-heading">
             <div>
-              <h2 id="work-title">Selected projects</h2>
+              <p className="eyebrow">Selected work</p>
+              <h2 id="work-title">Projects I’ve built and studied</h2>
             </div>
             <Link href="/projects">
               All projects <span aria-hidden="true">↗</span>
             </Link>
           </div>
 
-          <div className="home-featured-project">
-            <ProjectFeature
-              project={featuredProjects[0]}
-              index={0}
-              headingLevel={3}
-              showProof
-            />
-          </div>
-
-          <div className="home-project-list" aria-label="Other flagship work">
-            {featuredProjects.slice(1).map((project) => (
-              <article
-                className={`home-project-item home-project-item-${project.slug}`}
-                key={project.slug}
-              >
-                <div className="home-project-main">
-                  <p>{project.field}</p>
-                  <h3>
-                    <Link href={project.href}>{project.name}</Link>
-                  </h3>
-                  <p className="home-project-summary">{project.description}</p>
-                  <p className="home-project-technologies">
-                    {project.technologies.slice(0, 4).join(' · ')}
-                  </p>
-                  <p className="home-project-status">
-                    {getProjectStatusLabel(project.status)}
-                  </p>
-                </div>
-                <div className="home-project-actions">
-                  <Link href={project.href}>Case study</Link>
-                  <a href={project.sourceUrl} target="_blank" rel="noreferrer">
-                    Source code <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="home-v3-skills" aria-labelledby="skills-title">
-          <div className="home-v3-section-head">
-            <h2 id="skills-title">Technical focus</h2>
-            <Link href="/about">About me</Link>
-          </div>
-          <div className="home-skills-grid">
-            {profile.technicalSkills.map((group) => (
-              <article className="home-skill-group" key={group.title}>
-                <h3>{group.title}</h3>
-                <p>{group.technologies.join(' · ')}</p>
-                <div className="home-skill-project-links">
-                  {group.projects.map((project) => (
-                    <Link href={project.href} key={project.href}>
-                      {project.label} <span aria-hidden="true">↗</span>
-                    </Link>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
-          className="home-v3-milestones"
-          aria-labelledby="milestones-title"
-        >
-          <div className="home-v3-section-head">
-            <h2 id="milestones-title">Selected milestones</h2>
-            <Link href="/achievements">All milestones</Link>
-          </div>
-          <div className="home-milestones-grid">
-            {projectMilestones.map((milestone) => (
-              <article className="home-milestone" key={milestone.title}>
-                <p className="eyebrow">{milestone.category}</p>
-                <h3>{milestone.title}</h3>
-                <p>{milestone.summary}</p>
-                <a href={milestone.href} target="_blank" rel="noreferrer">
-                  {milestone.label} <span aria-hidden="true">↗</span>
+          <article className="lead-project lead-recorder">
+            <Link
+              className="lead-project-media"
+              href="/projects/screen-recorder"
+              aria-label="View ScreenRecorder case study"
+            >
+              {screenRecorder.image ? (
+                <Image
+                  src={screenRecorder.image.src}
+                  alt={screenRecorder.image.alt}
+                  width={screenRecorder.image.width}
+                  height={screenRecorder.image.height}
+                  sizes="(max-width: 760px) 100vw, 58vw"
+                  priority
+                />
+              ) : (
+                <ProjectArtwork kind={screenRecorder.artwork} />
+              )}
+              <span className="media-open">View case study ↗</span>
+            </Link>
+            <div className="lead-project-copy">
+              <p className="eyebrow">01 · Native systems · C++20</p>
+              <h3>
+                <Link href="/projects/screen-recorder">ScreenRecorder</Link>
+              </h3>
+              <p>
+                A native Windows recorder built around GPU-aware capture,
+                real-time encoding and timing.
+              </p>
+              <p className="lead-project-proof">
+                The latest release reports 164 CTest checks passed. One
+                documented five-minute 1080p60 run averaged about 39.5 FPS.
+              </p>
+              <div className="project-links">
+                <Link href="/projects/screen-recorder">Case study</Link>
+                <a href={screenRecorder.href} target="_blank" rel="noreferrer">
+                  Source code ↗
                 </a>
+              </div>
+            </div>
+          </article>
+
+          <div className="supporting-projects">
+            <article className="support-project support-research">
+              <Link className="support-art" href="/projects/pidfactory">
+                <ProjectArtwork kind={pidfactory.artwork} />
+                <span className="support-art-cta">View PIDFactory ↗</span>
+              </Link>
+              <div className="support-copy">
+                <p className="eyebrow">02 · Research engineering</p>
+                <h3>
+                  <Link href="/projects/pidfactory">PIDFactory</Link>
+                </h3>
+                <p>
+                  Generating structured engineering diagrams for
+                  visual-reasoning model evaluation.
+                </p>
+                <Link className="text-link" href="/projects/pidfactory">
+                  Research overview ↗
+                </Link>
+              </div>
+            </article>
+            <article className="support-project support-nimbule">
+              <Link className="support-art" href="/projects/nimbule">
+                <ProjectArtwork kind={nimbule.artwork} />
+                <span className="support-art-cta">View Nimbule ↗</span>
+              </Link>
+              <div className="support-copy">
+                <p className="eyebrow">03 · Android · Kotlin</p>
+                <h3>
+                  <Link href="/projects/nimbule">Nimbule</Link>
+                </h3>
+                <p>
+                  Native home-screen widgets for weather, calendar, music and
+                  everyday context.
+                </p>
+                <Link className="text-link" href="/projects/nimbule">
+                  Project overview ↗
+                </Link>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className="other-work" aria-labelledby="other-work-title">
+          <div className="personal-section-heading">
+            <div>
+              <p className="eyebrow">More projects</p>
+              <h2 id="other-work-title">Other work</h2>
+            </div>
+            <Link href="/projects">Browse the archive ↗</Link>
+          </div>
+          <div className="other-work-list">
+            {selectedStudies.map((study) => (
+              <article key={study.slug}>
+                <span
+                  className={`project-index project-index-${study.slug}`}
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3>
+                    <Link href={`/projects/${study.slug}`}>{study.name}</Link>
+                  </h3>
+                  <p>{study.summary}</p>
+                </div>
+                <Link
+                  className="row-arrow"
+                  href={`/projects/${study.slug}`}
+                  aria-label={`View ${study.name}`}
+                >
+                  ↗
+                </Link>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="home-v3-explore" aria-labelledby="explore-title">
-          <div className="home-v3-section-head">
-            <h2 id="explore-title">More to explore</h2>
+        <section className="personal-bottom-grid">
+          <div className="notebook-card">
+            <p className="eyebrow">From my notebook</p>
+            <h2>
+              <Link href={`/writing/${latestNote.slug}`}>
+                {latestNote.title}
+              </Link>
+            </h2>
+            <p>{latestNote.summary}</p>
+            <Link className="text-link" href="/writing">
+              More writing ↗
+            </Link>
           </div>
-          <div className="home-explore-links">
-            <Link href="/lab">
-              <span>Lab &amp; experiments</span>
-              <small>Hardware, prototypes and research</small>
-              <span aria-hidden="true">↗</span>
-            </Link>
-            <Link href="/writing">
-              <span>Technical notes</span>
-              <small>Write-ups from engineering projects</small>
-              <span aria-hidden="true">↗</span>
-            </Link>
-            <Link href="/now">
-              <span>Now</span>
-              <small>Current work and learning</small>
-              <span aria-hidden="true">↗</span>
+          <div className="research-card">
+            <p className="eyebrow">Research &amp; experiments</p>
+            <h2>Questions worth testing.</h2>
+            <p>
+              Model evaluation, embedded experiments and the details behind
+              software systems.
+            </p>
+            <Link className="text-link" href="/research">
+              Explore research ↗
             </Link>
           </div>
         </section>
 
-        <section className="home-v3-contact" aria-labelledby="contact-title">
+        <section className="personal-contact" aria-labelledby="contact-title">
           <div>
             <p className="eyebrow">Contact</p>
-            <h2 id="contact-title">Get in touch</h2>
+            <h2 id="contact-title">Let’s connect.</h2>
             <p>
-              For software engineering opportunities or a conversation about
-              systems, Android and applied AI, reach me here.
+              For engineering opportunities or a conversation about software and
+              systems.
             </p>
           </div>
-          <div className="home-contact-links">
-            <a href={`mailto:${siteConfig.email}`}>Email Priyanshu</a>
+          <div>
+            <a href={`mailto:${siteConfig.email}`}>Email ↗</a>
             <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn <span aria-hidden="true">↗</span>
+              LinkedIn ↗
             </a>
             <a href={siteConfig.github} target="_blank" rel="noreferrer">
-              GitHub <span aria-hidden="true">↗</span>
+              GitHub ↗
             </a>
-            <Link href="/resume">Résumé</Link>
           </div>
         </section>
       </div>
     </main>
   );
-}
-
-function getProjectStatusLabel(status: string) {
-  if (/^Released/i.test(status)) {
-    return /ongoing|active/i.test(status)
-      ? 'Released · active work'
-      : 'Released';
-  }
-  if (/^Active/i.test(status) || /active engineering/i.test(status)) {
-    return 'In active development';
-  }
-  if (/^Experimental/i.test(status)) return 'Research';
-  if (/documented/i.test(status)) return 'Implementation documented';
-  return status;
 }

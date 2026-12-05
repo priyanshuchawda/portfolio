@@ -222,7 +222,7 @@ export function getStudyStructuredData(
     name: study.name,
     description: study.summary,
     url: `${siteConfig.url}/projects/${study.slug}`,
-    codeRepository: study.href,
+    ...(study.href ? { codeRepository: study.href } : {}),
     ...(programmingLanguages.length > 0
       ? { programmingLanguage: programmingLanguages }
       : {}),

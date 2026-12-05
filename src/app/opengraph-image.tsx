@@ -3,7 +3,7 @@ import { siteConfig } from '@/lib/site';
 import { SocialImageCard, socialImageSize } from '@/lib/social-image';
 
 /** Accessible fallback text for the default portfolio social image. */
-export const alt = `${siteConfig.name} - Computer Engineering portfolio`;
+export const alt = `${siteConfig.name} - personal engineering website`;
 /** Pixel dimensions for the default portfolio social image. */
 export const size = socialImageSize;
 /** MIME type returned by the generated social image endpoint. */
@@ -13,7 +13,7 @@ export const contentType = 'image/png';
 export default function Image() {
   return new ImageResponse(
     <SocialImageCard
-      eyebrow="Computer Engineering / Software / Experiments"
+      eyebrow="Software Engineering / Systems / AI"
       title={siteConfig.name}
       description="Software projects across native systems, Android, developer tools and computing experiments."
     />,

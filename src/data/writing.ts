@@ -317,6 +317,12 @@ export const writingPosts: WritingPost[] = [
   },
 ];
 
+export const orderedWritingPosts = [...writingPosts].sort(
+  (a, b) =>
+    Number(b.slug === 'inside-a-recording-pipeline') -
+    Number(a.slug === 'inside-a-recording-pipeline'),
+);
+
 export const writingIdeas = [
   'How I Built a Gemini Assistant with Source Grounding and Safety Checks',
   'What Makes an AI App Production-Ready Beyond Prompt Engineering',

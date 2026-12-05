@@ -1,6 +1,6 @@
 import { profile } from '@/data/profile';
-import { archivedStudies, featuredStudies } from '@/data/project-studies';
-import { writingPosts } from '@/data/writing';
+import { allStudiesByPriority } from '@/data/project-studies';
+import { orderedWritingPosts } from '@/data/writing';
 import { siteConfig } from '@/lib/site';
 
 const publicPagePaths = [
@@ -8,6 +8,7 @@ const publicPagePaths = [
   '/about',
   '/projects',
   '/writing',
+  '/research',
   '/lab',
   '/now',
   '/resume',
@@ -17,11 +18,13 @@ const publicPagePaths = [
 ];
 
 export function getAiProfile() {
-  const orderedStudies = [...featuredStudies, ...archivedStudies];
+  const orderedStudies = allStudiesByPriority;
   const projectPages = orderedStudies.map(
     (project) => `/projects/${project.slug}`,
   );
-  const articlePages = writingPosts.map((post) => `/writing/${post.slug}`);
+  const articlePages = orderedWritingPosts.map(
+    (post) => `/writing/${post.slug}`,
+  );
 
   return {
     name: profile.name,
@@ -32,11 +35,6 @@ export function getAiProfile() {
     engineeringPhilosophy: profile.philosophy,
     location: profile.location,
     role: profile.role,
-    education: {
-      program: profile.publicEducation.program,
-      dates: profile.publicEducation.dates,
-      location: profile.publicEducation.location,
-    },
     topics: [...siteConfig.knowsAbout],
     keyPages: [...publicPagePaths, ...projectPages, ...articlePages].map(
       (path) => `${siteConfig.url}${path === '/' ? '' : path}`,
@@ -44,7 +42,7 @@ export function getAiProfile() {
     projects: orderedStudies.map((project) => ({
       name: project.name,
       url: `${siteConfig.url}/projects/${project.slug}`,
-      github: project.href,
+      ...(project.href ? { github: project.href } : {}),
       ...(project.websiteUrl ? { website: project.websiteUrl } : {}),
       summary: project.summary,
       status: project.status,
@@ -68,12 +66,12 @@ export function getLlmsText() {
   const pages = publicPagePaths.map(
     (path) => `- ${siteConfig.url}${path === '/' ? '' : path}`,
   );
-  const orderedStudies = [...featuredStudies, ...archivedStudies];
+  const orderedStudies = allStudiesByPriority;
   const projectEntries = orderedStudies.map(
     (project) =>
-      `- ${project.name}: ${siteConfig.url}/projects/${project.slug} — ${project.summary}\n  Source: ${project.href}${project.websiteUrl ? `\n  Website: ${project.websiteUrl}` : ''}\n  Status: ${project.status}\n  Evidence: ${project.evidence}\n  Limits: ${project.limitation}`,
+      `- ${project.name}: ${siteConfig.url}/projects/${project.slug} — ${project.summary}${project.href ? `\n  Source: ${project.href}` : ''}${project.websiteUrl ? `\n  Website: ${project.websiteUrl}` : ''}\n  Status: ${project.status}\n  Evidence: ${project.evidence}\n  Limits: ${project.limitation}`,
   );
-  const writingEntries = writingPosts.map(
+  const writingEntries = orderedWritingPosts.map(
     (post) =>
       `- ${post.title}: ${siteConfig.url}/writing/${post.slug} — ${post.summary}`,
   );

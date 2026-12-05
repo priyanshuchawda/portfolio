@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StructuredData } from '@/components/StructuredData';
 import { pageMetadata } from '@/data/seo';
-import { getWritingPath, writingPosts } from '@/data/writing';
+import { getWritingPath, orderedWritingPosts } from '@/data/writing';
 import { buildMetadata } from '@/lib/metadata';
 import { getWebPageStructuredData } from '@/lib/structured-data';
 
@@ -32,7 +32,7 @@ export default function WritingPage() {
         </p>
       </header>
       <section className="work-list" aria-label="Published writing">
-        {writingPosts.map((post, index) => (
+        {orderedWritingPosts.map((post, index) => (
           <article key={post.slug} className="work-row">
             <span className="work-number">
               {String(index + 1).padStart(2, '0')}

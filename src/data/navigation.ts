@@ -7,18 +7,17 @@ export interface NavItem {
 
 export const mainNav: NavItem[] = [
   { label: 'Work', href: '/projects' },
-  { label: 'Notes', href: '/writing' },
-  { label: 'Lab', href: '/lab' },
-  { label: 'Now', href: '/now' },
+  { label: 'Research', href: '/research' },
+  { label: 'Writing', href: '/writing' },
   { label: 'About', href: '/about' },
   { label: 'Résumé', href: '/resume' },
-  { label: 'Contact', href: '/contact' },
 ];
 
 export const footerNav: NavItem[] = [
   { label: 'About', href: '/about' },
   { label: 'Work', href: '/projects' },
-  { label: 'Notes', href: '/writing' },
+  { label: 'Writing', href: '/writing' },
+  { label: 'Research', href: '/research' },
   { label: 'Lab', href: '/lab' },
   { label: 'Now', href: '/now' },
   { label: 'Résumé', href: '/resume' },

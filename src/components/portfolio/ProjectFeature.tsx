@@ -60,14 +60,16 @@ export function ProjectFeature({
           <Link className="project-link" href={project.href}>
             View project <span aria-hidden="true">↗</span>
           </Link>
-          <a
-            className="project-link project-source-link"
-            href={project.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Source code <span aria-hidden="true">↗</span>
-          </a>
+          {project.sourceUrl ? (
+            <a
+              className="project-link project-source-link"
+              href={project.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source code <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
           {project.websiteUrl ? (
             <a
               className="project-link project-website-link"

@@ -7,6 +7,7 @@ import { siteConfig } from '@/lib/site';
 import { baseStructuredData } from '@/lib/structured-data';
 import './globals.css';
 import './brand-system.css';
+import './personal-site.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -16,8 +17,8 @@ const geistSans = Geist({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f8fc' },
-    { media: '(prefers-color-scheme: dark)', color: '#101116' },
+    { media: '(prefers-color-scheme: light)', color: '#f8f7f4' },
+    { media: '(prefers-color-scheme: dark)', color: '#171918' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -30,11 +31,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: `${siteConfig.name} Portfolio`,
   title: {
-    default: 'Priyanshu Chawda — Native systems & applied AI',
+    default: 'Priyanshu Chawda — Software Engineering, Systems & AI',
     template: `%s | ${siteConfig.name}`,
   },
   description:
-    'I build software and like understanding how it works — from native systems and Android apps to developer tools and machine learning evaluation.',
+    'I build software across native applications, Android and applied AI, with an interest in the systems and performance behind them.',
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,

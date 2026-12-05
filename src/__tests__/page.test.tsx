@@ -13,7 +13,7 @@ describe('Home Page', () => {
     expect(
       screen.getByRole('heading', { name: /Priyanshu Chawda/i }),
     ).toBeDefined();
-    expect(screen.getByText(/Native systems · Pune, India/i)).toBeDefined();
+    expect(screen.getByText(/Hi, I’m/i)).toBeDefined();
     expect(screen.queryByText(/Computer Engineering student/i)).toBeNull();
     expect(screen.queryByText(/PES Modern College of Engineering/i)).toBeNull();
     expect(screen.queryByText(/B\.Tech/i)).toBeNull();
@@ -32,16 +32,9 @@ describe('Home Page', () => {
     );
   });
 
-  test('shows the six flagship projects in the requested priority order', () => {
+  test('leads with three projects and keeps the wider selected work discoverable', () => {
     render(<Home />);
-    const featuredNames = [
-      'ScreenRecorder',
-      'Portfolio',
-      'Nimbule',
-      'Google Health MCP',
-      'VeloxCamera',
-      'GemmaControl',
-    ];
+    const featuredNames = ['ScreenRecorder', 'PIDFactory', 'Nimbule'];
     const headings = screen
       .getAllByRole('heading')
       .map((heading) => heading.textContent?.trim());
@@ -58,15 +51,15 @@ describe('Home Page', () => {
   test('provides navigation to work, about and writing', () => {
     render(<Home />);
     expect(
-      screen.getAllByRole('link', { name: /View selected work/i }).length,
+      screen.getAllByRole('link', { name: /Explore my work/i }).length,
     ).toBeGreaterThan(0);
     expect(
-      screen.getByRole('link', { name: /About/i }).getAttribute('href'),
-    ).toBe('/about');
-    expect(
       screen
-        .getByRole('link', { name: /Technical notes/i })
+        .getByRole('link', { name: /Explore research/i })
         .getAttribute('href'),
+    ).toBe('/research');
+    expect(
+      screen.getByRole('link', { name: /More writing/i }).getAttribute('href'),
     ).toBe('/writing');
   });
 

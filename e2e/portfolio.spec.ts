@@ -11,8 +11,8 @@ test('homepage identity, theme control, and compact navigation work', async ({
     page.getByRole('heading', { level: 1, name: /Priyanshu Chawda/ }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: /View selected work/i }),
-  ).toHaveAttribute('href', '#selected-projects');
+    page.getByRole('link', { name: /Explore my work/i }),
+  ).toHaveAttribute('href', '#selected-work');
   await page.getByRole('button', { name: 'Use dark theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.getByRole('button', { name: 'Use light theme' }).click();

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StructuredData } from '@/components/StructuredData';
-import { featuredStudies } from '@/data/project-studies';
+import { resumeStudies } from '@/data/project-studies';
 import { profile } from '@/data/profile';
 import { siteConfig } from '@/lib/site';
 import { buildMetadata } from '@/lib/metadata';
@@ -101,7 +101,7 @@ export default function ResumePage() {
           <Link href="/projects">All projects</Link>
         </div>
         <div className="resume-project-list">
-          {featuredStudies.map((study) => (
+          {resumeStudies.map((study) => (
             <article
               className="resume-project"
               data-resume-project={study.slug}

@@ -6,9 +6,9 @@ import {
   archivedStudies,
   featuredProjects,
   projectStudies,
+  selectedStudies,
 } from '@/data/project-studies';
 import { projects as legacyProjects } from '@/data/projects';
-import { pageMetadata } from '@/data/seo';
 import { buildMetadata } from '@/lib/metadata';
 import {
   getBreadcrumbStructuredData,
@@ -16,19 +16,22 @@ import {
 } from '@/lib/structured-data';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Selected Work | Priyanshu Chawda',
+  title: 'Work | Priyanshu Chawda',
   description:
-    'Selected engineering projects across native Windows software, Android, developer tools and API infrastructure.',
+    'Selected engineering projects in native software, visual-reasoning research, Android and applied AI.',
   path: '/projects',
 });
 
 export default function ProjectsPage() {
   return (
-    <main id="main-content" className="page-wrap projects-page">
+    <main
+      id="main-content"
+      className="page-wrap projects-page personal-work-page"
+    >
       <StructuredData
         data={getWebPageStructuredData({
-          name: 'Selected work by Priyanshu Chawda',
-          description: pageMetadata.projects.description,
+          name: 'Engineering work by Priyanshu Chawda',
+          description: 'Selected software projects and research work.',
           path: '/projects',
         })}
       />
@@ -39,17 +42,16 @@ export default function ProjectsPage() {
         ])}
       />
       <header className="page-intro">
-        <p className="eyebrow">Projects · 2024—2026</p>
-        <h1 className="display">Projects</h1>
+        <p className="eyebrow">Selected work · software and research</p>
+        <h1 className="display">Work</h1>
         <p>
-          A selection of work across native systems, Android, developer tools
-          and machine learning. Each case study links to its source and marks
-          what has and has not been verified.
+          A few projects that show what I build, what I investigate and how I
+          approach technical problems.
         </p>
       </header>
       <section
         className="projects-exhibition flagship-exhibition"
-        aria-label="Six flagship projects"
+        aria-label="Lead projects"
       >
         {featuredProjects.map((project, index) => (
           <ProjectFeature
@@ -57,23 +59,48 @@ export default function ProjectsPage() {
             project={project}
             index={index}
             headingLevel={2}
+            showProof={index === 0}
           />
         ))}
       </section>
-      <section className="archive-section" aria-labelledby="archive-title">
-        <p className="eyebrow">Project archive</p>
-        <h2 id="archive-title" className="display">
+      <section
+        className="work-selected-more"
+        aria-labelledby="selected-more-title"
+      >
+        <p className="eyebrow">Selected additional work</p>
+        <h2 id="selected-more-title" className="display">
           Other projects
         </h2>
-        <p className="archive-intro">
-          Earlier projects remain available here. Their existing URLs are kept
-          while the evidence and write-ups are reviewed.
-        </p>
+        <div className="work-selected-list">
+          {selectedStudies.map((study) => (
+            <article key={study.slug}>
+              <span className="eyebrow">{study.field}</span>
+              <h3>
+                <Link href={`/projects/${study.slug}`}>{study.name}</Link>
+              </h3>
+              <p>{study.summary}</p>
+              <div className="project-links">
+                <Link href={`/projects/${study.slug}`}>Project overview ↗</Link>
+                {study.href ? (
+                  <a href={study.href} target="_blank" rel="noreferrer">
+                    Source code ↗
+                  </a>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="archive-section" aria-labelledby="archive-title">
+        <p className="eyebrow">Archive</p>
+        <h2 id="archive-title" className="display">
+          Earlier projects and experiments
+        </h2>
         <div className="archive-grid">
           {archivedStudies.map((study) => (
             <article key={study.slug} className="archive-item">
               <span className="eyebrow">{study.field}</span>
-              <h3 className="display">
+              <h3>
                 <Link href={`/projects/${study.slug}`}>{study.name}</Link>
               </h3>
               <p>{study.summary}</p>
@@ -89,7 +116,7 @@ export default function ProjectsPage() {
             .map((project) => (
               <article key={project.slug} className="archive-item">
                 <span className="eyebrow">{project.subtitle}</span>
-                <h3 className="display">
+                <h3>
                   <Link href={`/projects/${project.slug}`}>
                     {project.title}
                   </Link>

@@ -36,14 +36,16 @@ export function ProjectStudy({ study }: { study: PortfolioStudy }) {
         <h1 className="display study-name">{study.name}</h1>
         <h2 className="study-title">{study.title}</h2>
         <p>{study.summary}</p>
-        <a
-          className="project-link"
-          href={study.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Source code <span aria-hidden="true">↗</span>
-        </a>
+        {study.href ? (
+          <a
+            className="project-link"
+            href={study.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source code <span aria-hidden="true">↗</span>
+          </a>
+        ) : null}
         {study.websiteUrl ? (
           <a
             className="project-link"

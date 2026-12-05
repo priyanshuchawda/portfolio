@@ -4,10 +4,11 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <p>© 2026 Priyanshu Chawda · Made with care in Pune.</p>
+        <p>© 2026 Priyanshu Chawda · Pune, India.</p>
         <nav className="footer-links" aria-label="Footer navigation">
           <Link href="/projects">Work</Link>
-          <Link href="/writing">Notes</Link>
+          <Link href="/research">Research</Link>
+          <Link href="/writing">Writing</Link>
           <Link href="/lab">Lab</Link>
           <Link href="/now">Now</Link>
           <Link href="/about">About</Link>

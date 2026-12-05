@@ -13,7 +13,7 @@ const studySchema = z.object({
   evidenceHighlight: z.string().min(20).optional(),
   limitation: z.string().min(20),
   technologies: z.array(z.string().min(1)).min(2),
-  href: z.string().url(),
+  href: z.string().url().optional(),
   websiteUrl: z.string().url().optional(),
   releaseUrl: z.string().url().optional(),
   status: z.string().min(3),
@@ -42,6 +42,7 @@ const studySchema = z.object({
     'portfolio',
     'widgets',
     'camera',
+    'benchmark',
   ]),
   image: z
     .object({
@@ -96,10 +97,40 @@ export const projectStudies = z.array(studySchema).parse([
       'Develop the separate Fedora Wayland edition independently.',
     ],
     artwork: 'recorder',
+    image: {
+      src: '/images/projects/screen-recorder/app-preview.webp',
+      alt: 'ScreenRecorder Windows application window showing its idle recording controls.',
+      caption: 'ScreenRecorder · project README capture',
+      width: 932,
+      height: 225,
+    },
+  },
+  {
+    slug: 'pidfactory',
+    number: '02',
+    name: 'PIDFactory',
+    field: 'Research engineering · visual reasoning',
+    title: 'Building reproducible visual reasoning evaluations.',
+    summary:
+      'A research project exploring how generated engineering diagrams can support repeatable visual-reasoning evaluation for vision-language models.',
+    question:
+      'How can a visual-reasoning task be generated with a known underlying structure so that its answer can be checked independently?',
+    approach: [
+      'Represent engineering diagrams as structured relationships before rendering them as images.',
+      'Use the underlying structure to build questions and checkable answer rules.',
+      'Treat each model evaluation as an experiment whose task set and conditions need to be stated.',
+    ],
+    evidence:
+      'The project focuses on generating and validating visual-reasoning benchmark tasks for vision-language models. Detailed results and source materials are not linked from this public case study.',
+    limitation:
+      'This page describes the project at a high level. It does not claim broad model rankings or publish private benchmark artifacts.',
+    technologies: ['Python', 'Graph-based generation', 'Model evaluation'],
+    status: 'Research project · ongoing',
+    artwork: 'benchmark',
   },
   {
     slug: 'retenqo',
-    number: '07',
+    number: '10',
     name: 'Retenqo',
     field: 'Android · Local-first software',
     title: 'An Android app for capturing and finding personal notes.',
@@ -275,7 +306,7 @@ export const projectStudies = z.array(studySchema).parse([
   },
   {
     slug: 'portfolio',
-    number: '02',
+    number: '07',
     name: 'Portfolio',
     field: 'Web engineering · design systems · discoverability',
     title: 'A personal engineering site built as a product.',
@@ -317,13 +348,6 @@ export const projectStudies = z.array(studySchema).parse([
       futureHeading: 'Keep refining the site with the work.',
     },
     artwork: 'portfolio',
-    image: {
-      src: '/images/projects/portfolio/portfolio-home-m49.jpg',
-      alt: 'Local production-build screenshot of the portfolio homepage with the Computer Engineering introduction and ScreenRecorder case study.',
-      caption: 'Portfolio homepage · local production build, 1 Dec 2026',
-      width: 1200,
-      height: 630,
-    },
   },
   {
     slug: 'nimbule',
@@ -421,16 +445,55 @@ export const projectStudies = z.array(studySchema).parse([
 
 export const featuredStudySlugs = [
   'screen-recorder',
-  'portfolio',
+  'pidfactory',
   'nimbule',
+] as const;
+
+export const selectedStudySlugs = [
   'google-health-mcp',
-  'velox-camera',
+  'codeaudit',
   'gemma-control',
+  'velox-camera',
+  'portfolio',
 ] as const;
 
 export const featuredStudies = featuredStudySlugs.map((slug) => {
   const study = projectStudies.find((candidate) => candidate.slug === slug);
   if (!study) throw new Error(`Missing featured project content: ${slug}`);
+  return study;
+});
+
+export const selectedStudies = selectedStudySlugs.map((slug) => {
+  const study = projectStudies.find((candidate) => candidate.slug === slug);
+  if (!study) throw new Error(`Missing selected project content: ${slug}`);
+  return study;
+});
+
+export const allStudiesByPriority = [
+  ...featuredStudies,
+  ...selectedStudies,
+  ...projectStudies.filter(
+    (study) =>
+      !featuredStudySlugs.includes(
+        study.slug as (typeof featuredStudySlugs)[number],
+      ) &&
+      !selectedStudySlugs.includes(
+        study.slug as (typeof selectedStudySlugs)[number],
+      ),
+  ),
+];
+
+// Keep the existing comprehensive résumé content intact until its replacement is supplied.
+export const resumeStudies = [
+  'screen-recorder',
+  'portfolio',
+  'nimbule',
+  'google-health-mcp',
+  'velox-camera',
+  'gemma-control',
+].map((slug) => {
+  const study = projectStudies.find((candidate) => candidate.slug === slug);
+  if (!study) throw new Error(`Missing résumé project content: ${slug}`);
   return study;
 });
 
@@ -467,6 +530,9 @@ export const archivedStudies = projectStudies.filter(
   (study) =>
     !featuredStudySlugs.includes(
       study.slug as (typeof featuredStudySlugs)[number],
+    ) &&
+    !selectedStudySlugs.includes(
+      study.slug as (typeof selectedStudySlugs)[number],
     ),
 );
 

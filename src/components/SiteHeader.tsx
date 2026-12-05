@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ThemeSelect } from './ThemeSelect';
+import { mainNav } from '@/data/navigation';
 
 export function SiteHeader() {
   return (
@@ -9,24 +10,22 @@ export function SiteHeader() {
           priyanshu chawda<span className="wordmark-dot">.</span>
         </Link>
         <div className="nav-links">
-          <Link href="/projects">Work</Link>
-          <Link href="/lab">Lab</Link>
-          <Link href="/writing">Notes</Link>
-          <Link href="/about">About</Link>
-          <Link href="/now">Now</Link>
-          <Link href="/resume">Résumé</Link>
+          {mainNav.map((item) => (
+            <Link href={item.href} key={item.href}>
+              {item.label}
+            </Link>
+          ))}
         </div>
         <details className="mobile-menu">
           <summary>
             Menu <span aria-hidden="true">⌄</span>
           </summary>
           <div className="mobile-menu-panel">
-            <Link href="/projects">Work</Link>
-            <Link href="/lab">Lab</Link>
-            <Link href="/writing">Writing</Link>
-            <Link href="/about">About</Link>
-            <Link href="/now">Now</Link>
-            <Link href="/resume">Résumé</Link>
+            {mainNav.map((item) => (
+              <Link href={item.href} key={item.href}>
+                {item.label}
+              </Link>
+            ))}
             <Link href="/contact">Contact</Link>
           </div>
         </details>

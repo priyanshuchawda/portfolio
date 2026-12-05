@@ -9,7 +9,8 @@ type ArtworkKind =
   | 'assistant'
   | 'portfolio'
   | 'widgets'
-  | 'camera';
+  | 'camera'
+  | 'benchmark';
 
 export function ProjectArtwork({ kind }: { kind: ArtworkKind }) {
   if (kind === 'portfolio') {
@@ -67,32 +68,46 @@ export function ProjectArtwork({ kind }: { kind: ArtworkKind }) {
       <div
         className="art-widgets"
         role="img"
-        aria-label="Illustrative Android widget composition for Nimbule. The sample time, calendar item and music label are synthetic demonstration content, not a product screenshot."
+        aria-label="Nimbule widget categories: weather, calendar, music, commute and contextual glance information. This is a category list, not an application screenshot."
       >
-        <p className="eyebrow">Nimbule · widget studies</p>
-        <div className="widget-composition">
-          <div className="widget-time">
-            <span>Tuesday</span>
-            <strong>10:28</strong>
-            <small>Illustrative local time</small>
-          </div>
-          <div className="widget-calendar">
-            <span>UP NEXT</span>
-            <strong>Design review</strong>
-            <small>Calendar example · synthetic</small>
-          </div>
-          <div className="widget-music">
-            <i aria-hidden="true">▶</i>
-            <span>
-              <strong>Now playing</strong>
-              <small>Sample audio · demo</small>
-            </span>
-            <b aria-hidden="true">•••</b>
-          </div>
+        <p className="eyebrow">Nimbule · Android widgets</p>
+        <strong className="widget-wordmark">Useful at a glance.</strong>
+        <ul className="widget-categories">
+          <li>Weather</li>
+          <li>Calendar</li>
+          <li>Music</li>
+          <li>Commute</li>
+          <li>Context</li>
+        </ul>
+        <small>Widget categories · not a product screenshot</small>
+      </div>
+    );
+  }
+
+  if (kind === 'benchmark') {
+    return (
+      <div
+        className="art-benchmark"
+        role="img"
+        aria-label="A conceptual visual showing a structured graph translated into an engineering diagram and a checkable reasoning task. It is an explanatory method sketch, not a benchmark sample."
+      >
+        <p className="eyebrow">PIDFactory · method sketch</p>
+        <svg viewBox="0 0 720 300" aria-hidden="true">
+          <path d="M92 152h148M240 152l84-76m-84 76 84 76m0-152h126m-126 152h126m0-152 92 76m-92 76 92-76" />
+          <circle cx="92" cy="152" r="24" />
+          <circle cx="240" cy="152" r="24" />
+          <circle cx="324" cy="76" r="22" />
+          <circle cx="324" cy="228" r="22" />
+          <circle cx="450" cy="76" r="22" />
+          <circle cx="450" cy="228" r="22" />
+          <circle cx="542" cy="152" r="24" />
+        </svg>
+        <div className="benchmark-caption">
+          <span>Relations</span>
+          <span>Diagram</span>
+          <span>Reasoning task</span>
         </div>
-        <small>
-          Illustrative widget layout · all sample content is synthetic
-        </small>
+        <small>Conceptual method sketch · not a benchmark sample</small>
       </div>
     );
   }

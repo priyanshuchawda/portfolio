@@ -548,22 +548,20 @@ describe('SEO indexing contract', () => {
 
       expect(llmsText).toContain(project.name);
       expect(llmsText).toContain(projectUrl);
-      expect(llmsText).toContain(project.href);
+      if (project.href) {
+        expect(llmsText).toContain(project.href);
+      }
       expect(aiProfile.keyPages).toContain(projectUrl);
       expect(profileProject).toEqual(
         expect.objectContaining({
           name: project.name,
           url: projectUrl,
           summary: expect.any(String),
-          github: project.href,
+          ...(project.href ? { github: project.href } : {}),
         }),
       );
     });
-    expect(aiProfile.education).toEqual({
-      program: 'Computer Engineering',
-      dates: '2024–2028',
-      location: 'Pune, India',
-    });
+    expect(aiProfile).not.toHaveProperty('education');
     expect(JSON.stringify(aiProfile)).not.toMatch(
       /PES Modern College of Engineering|B\.Tech/i,
     );

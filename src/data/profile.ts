@@ -2,7 +2,7 @@ import { siteConfig } from '@/lib/site';
 
 export const profile = {
   name: siteConfig.name,
-  role: 'Software, systems and applied AI',
+  role: 'Software engineering · systems · AI',
   location: 'Pune, India',
   educationDetails: {
     institution: 'PES Modern College of Engineering',
@@ -10,36 +10,31 @@ export const profile = {
     dates: '2024–2028',
     location: 'Pune, India',
   },
-  publicEducation: {
-    program: 'Computer Engineering',
-    dates: '2024–2028',
-    location: 'Pune, India',
-  },
-  headline: 'Native systems · On-device AI · Performance engineering',
-  philosophy: 'Build. Measure. Improve.',
+  headline: 'Software engineering · systems · AI',
+  philosophy: 'Build useful software. Understand how it works.',
   intro:
-    'I build native Windows software and Android apps, and explore on-device AI and the systems behind it.',
+    'I build software, explore intelligent systems, and care about how things work.',
   trackRecordLine:
     'Selected project evidence, release notes and reported test results are linked to their sources throughout this site.',
-  bio: 'Priyanshu Chawda builds native Windows software and Android applications, and explores on-device AI, developer infrastructure and hardware-aware performance.',
+  bio: 'Priyanshu Chawda builds software across native applications, Android and applied AI, with an interest in the systems and performance behind them.',
   currentFocus: [
     'Native application performance',
     'Local inference and machine learning evaluation',
     'Developer tools and protocol infrastructure',
-    'Computer engineering and embedded experiments',
+    'Visual reasoning and model evaluation',
   ],
   nowBuilding: [
     'Building native and Android software',
     'Exploring local inference and evaluation',
-    'Studying computer engineering',
-    'Documenting technical experiments',
+    'Investigating visual reasoning benchmarks',
+    'Writing about engineering work',
   ],
   journey: [
     {
       year: '2026',
       title: 'Exploring software and systems',
       description:
-        'Learning across native applications, machine learning evaluation and computer engineering.',
+        'Learning across native applications, model evaluation and computing systems.',
       active: true,
     },
     {

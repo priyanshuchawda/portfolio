@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StructuredData } from '@/components/StructuredData';
-import { profile } from '@/data/profile';
 import { buildMetadata } from '@/lib/metadata';
 import { getWebPageStructuredData } from '@/lib/structured-data';
 
 export const metadata: Metadata = buildMetadata({
   title: 'About | Priyanshu Chawda',
   description:
-    'A little about Priyanshu Chawda and his work across native software, Android and applied AI.',
+    'About Priyanshu Chawda: an independent engineer building software across native systems, Android and applied AI.',
   path: '/about',
 });
 
@@ -19,7 +18,7 @@ export default function AboutPage() {
         data={getWebPageStructuredData({
           name: 'About Priyanshu Chawda',
           description:
-            'A personal introduction to Priyanshu Chawda and his work across native systems, Android and applied AI.',
+            'A personal introduction to Priyanshu Chawda and his approach to building software.',
           path: '/about',
         })}
       />
@@ -27,49 +26,33 @@ export default function AboutPage() {
         <p className="eyebrow">About · Pune, India</p>
         <h1 className="display">Priyanshu Chawda</h1>
         <p>
-          I build native Windows software and Android applications, and explore
-          on-device AI and the systems behind it. I’m based in Pune, India.
+          I build software, explore intelligent systems, and care about how
+          things work. My projects range from native applications and Android
+          software to model evaluation and developer infrastructure. I’m based
+          in Pune, India.
         </p>
       </header>
       <section className="split-note">
         <div>
-          <p className="eyebrow">Technical focus</p>
-          <h2 className="display">What I work on</h2>
+          <p className="eyebrow">How I work</p>
+          <h2 className="display">Build, then understand the trade-offs.</h2>
         </div>
         <div className="split-note-body">
           <p>
-            My projects cover systems software, Android development, local AI
-            and API infrastructure. Each area below links to work that shows how
-            I have used it.
-          </p>
-          <ul className="about-skill-list">
-            {profile.technicalSkills.map((group) => (
-              <li key={group.title}>
-                <strong>{group.title}</strong>
-                <span>{group.technologies.join(' · ')}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      <section className="split-note">
-        <div>
-          <p className="eyebrow">Education</p>
-          <h2 className="display">Computer Engineering</h2>
-        </div>
-        <div className="split-note-body">
-          <p>
-            <strong>{profile.publicEducation.program}</strong>
-            <br />
-            {profile.publicEducation.dates} · {profile.publicEducation.location}
+            I like making a working version, studying how it behaves, and being
+            clear about what the evidence does and does not show. The project
+            write-ups focus on decisions, implementation and the questions that
+            remain open.
           </p>
           <p>
-            I use project write-ups to show my implementation choices, what I
-            measured, and which questions are still open.
+            I’m especially interested in native software, system performance,
+            Android, model evaluation and practical uses of AI.
           </p>
-          <Link className="project-link" href="/resume">
-            View and download my résumé <span aria-hidden="true">↗</span>
-          </Link>
+          <div className="footer-links">
+            <Link href="/projects">Selected work ↗</Link>
+            <Link href="/research">Research ↗</Link>
+            <Link href="/writing">Writing ↗</Link>
+          </div>
         </div>
       </section>
       <section className="reading-room">
@@ -80,8 +63,9 @@ export default function AboutPage() {
         <div>
           <div className="footer-links">
             <Link href="/projects">Projects ↗</Link>
-            <Link href="/achievements">Milestones ↗</Link>
-            <Link href="/lab">Lab ↗</Link>
+            <Link href="/research">Research ↗</Link>
+            <Link href="/writing">Writing ↗</Link>
+            <Link href="/resume">Résumé ↗</Link>
             <Link href="/contact">Contact ↗</Link>
           </div>
         </div>

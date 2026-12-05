@@ -4,11 +4,10 @@ export const siteConfig = {
   url: 'https://priyanshuworks.tech',
   locale: 'en_US',
   language: 'en-US',
-  title: 'Priyanshu Chawda — Native systems & applied AI',
+  title: 'Priyanshu Chawda — Software Engineering, Systems & AI',
   description:
-    'Native systems, on-device AI and performance engineering. I build software and study how it behaves on real hardware.',
-  shortDescription:
-    'Native software, on-device AI and performance-focused applications.',
+    'Personal engineering website of Priyanshu Chawda: software across native systems, Android and applied AI.',
+  shortDescription: 'Software engineering, systems and applied AI.',
   email: 'hellopriyanshu4@gmail.com',
   twitterHandle: '@priyanshuchawda',
   twitter: 'https://x.com/priyanshuchawda',
@@ -17,7 +16,6 @@ export const siteConfig = {
   profileImage: 'https://avatars.githubusercontent.com/u/86182776?v=4',
   lastUpdated: '2026-12-01',
   knowsAbout: [
-    'Computer Engineering',
     'Native software engineering',
     'Performance engineering',
     'Windows application development',
